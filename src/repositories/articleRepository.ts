@@ -158,20 +158,52 @@ export async function listRelatedArticles(
 	article: ArticleWithRelations,
 	limit: number
 ): Promise<ArticleWithRelations[]> {
-	return prisma.article.findMany({
+	const safeLimit = Math.max(1, Math.min(12, limit))
+	const tagIds = article.tags.map(({ tagId }) => tagId)
+
+	// Fetch a bounded candidate pool from the same category or with shared tags.
+	// Rank by actual topical overlap instead of showing only the newest posts
+	// from the category, which can be unrelated to the current article.
+	const candidates = await prisma.article.findMany({
 		where: {
 			status: "PUBLISHED",
-			id: {
-				not: article.id,
-			},
-			categoryId: article.categoryId,
+			id: { not: article.id },
+			OR: [
+				{ categoryId: article.categoryId },
+				...(tagIds.length > 0
+					? [{ tags: { some: { tagId: { in: tagIds } } } }]
+					: []),
+			],
 		},
 		include: articleWithRelations,
-		orderBy: {
-			publishedAt: "desc",
-		},
-		take: Math.max(1, limit),
+		orderBy: { publishedAt: "desc" },
+		take: Math.max(30, safeLimit * 10),
 	})
+
+	const currentTagIds = new Set(tagIds)
+
+	return candidates
+		.map((candidate) => {
+			const sharedTags = candidate.tags.reduce(
+				(count, relation) =>
+					count + (currentTagIds.has(relation.tagId) ? 1 : 0),
+				0,
+			)
+			const sameCategory = candidate.categoryId === article.categoryId
+			return {
+				candidate,
+				score: sharedTags * 5 + (sameCategory ? 2 : 0),
+			}
+		})
+		.sort((a, b) => {
+			if (b.score !== a.score) return b.score - a.score
+			return (
+				(b.candidate.publishedAt?.getTime() ?? 0) -
+				(a.candidate.publishedAt?.getTime() ?? 0)
+			)
+		})
+		.slice(0, safeLimit)
+		.map(({ candidate }) => candidate)
 }
 
 export async function createArticle(
