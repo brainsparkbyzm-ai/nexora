@@ -66,7 +66,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 		priority: 0.7,
 	}))
 
-	const articleRoutes: MetadataRoute.Sitemap = articles.map((article) => ({
+	// Redirected duplicate content must not be advertised in the sitemap.
+	// Keep the redirect live for old links, but expose only its canonical destination.
+	const redirectedArticleSlugs = new Set([
+		"chatgpt-review-2026-is-chatgpt-still-worth-paying-for",
+	])
+
+	const articleRoutes: MetadataRoute.Sitemap = articles
+		.filter((article) => !redirectedArticleSlugs.has(article.slug))
+		.map((article) => ({
 		url: new URL(`/articles/${article.slug}`, siteConfig.url).toString(),
 		lastModified: article.updatedAt,
 		changeFrequency: "weekly",
