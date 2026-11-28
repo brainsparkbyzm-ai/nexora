@@ -86,6 +86,7 @@ const nextConfig = {
 
 	async redirects() {
 		return [
+			{ source: "/articles/chatgpt-review-2026-is-chatgpt-still-worth-paying-for", destination: "/articles/chatgpt-review-2026", permanent: true },
 			{ source: "/post", destination: "/articles", permanent: true },
 			{ source: "/ai-agents", destination: "/ai-assistants", permanent: true },
 			{ source: "/ai-tools", destination: "/tools", permanent: true },
