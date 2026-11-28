@@ -163,7 +163,7 @@ async function main() {
    }
    console.log("Existing original backup validated and kept unchanged.")
   } else {
-   writeFileSync(backupPath,JSON.stringify(backup,null,2)+"\\n",{encoding:"utf8",flag:"wx"})
+   writeFileSync(backupPath,JSON.stringify(backup,null,2)+"\n",{encoding:"utf8",flag:"wx"})
    console.log("Original backup created: "+backupPath)
   }
   await prisma.$transaction(async tx=>{
