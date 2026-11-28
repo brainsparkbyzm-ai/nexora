@@ -6,13 +6,28 @@
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs"
 import { resolve } from "node:path"
-import { PrismaClient } from "@prisma/client"
+import { PrismaClient, type Prisma } from "@prisma/client"
 import { PrismaNeon } from "@prisma/adapter-neon"
 
 const connectionString = process.env.DATABASE_URL
 if (!connectionString) throw new Error("DATABASE_URL is not configured.")
 const prisma = new PrismaClient({ adapter: new PrismaNeon({ connectionString }) })
 const backupPath = resolve(process.cwd(), "chatgpt-claude-reviews-backup-2026-11-28.json")
+
+type RefreshRow = Prisma.ArticleGetPayload<{
+ select: {
+  id: true
+  slug: true
+  title: true
+  excerpt: true
+  content: true
+  seoTitle: true
+  seoDescription: true
+  status: true
+  publishedAt: true
+  category: { select: { slug: true } }
+ }
+}>
 
 const updates = [
 {
@@ -138,7 +153,7 @@ const updates = [
 
 async function main() {
  try {
-  const rows = []
+  const rows: RefreshRow[] = []
   for (const item of updates) {
    const row = await prisma.article.findUnique({
     where: { slug: item.slug },
