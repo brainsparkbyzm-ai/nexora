@@ -35,6 +35,7 @@ type Props = {
 }
 
 const articleSeoTitles: Record<string, string> = {
+	"chatgpt-review-2026": "ChatGPT Plus Review 2026: Is It Worth It?",
 	"25-ai-automation-ideas-that-can-save-hours-every-week": "25 AI Automation Ideas to Save Time",
 	"ai-agents-explained-what-they-are-how-they-work-and-what-they-can-do": "AI Agents Explained: How They Work",
 	"ai-automation-small-business": "AI Automation for Small Businesses: 8 Ideas",
