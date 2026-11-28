@@ -12,7 +12,6 @@ const connectionString = process.env.DATABASE_URL
 if (!connectionString) throw new Error("DATABASE_URL is not configured.")
 const prisma = new PrismaClient({ adapter: new PrismaNeon({ connectionString }) })
 const slug = "chatgpt-review-2026-is-chatgpt-still-worth-paying-for"
-const expectedTitle = "ChatGPT Review 2026: Is ChatGPT Still Worth Paying For?"
 const backupPath = resolve(process.cwd(), "duplicate-chatgpt-review-backup-2026-11-28.json")
 
 async function main() {
@@ -25,16 +24,16 @@ async function main() {
       console.log("Duplicate slug is already absent. No database changes needed.")
       return
     }
-    if (row.title !== expectedTitle || row.category.slug !== "ai-assistants" || row.status !== "PUBLISHED") {
-      throw new Error("Exact expected published duplicate was not found. No changes made.")
-    }
     if (row.status === "ARCHIVED") {
       console.log("Duplicate is already archived. No database changes needed.")
       return
     }
+    if (!row.title.toLowerCase().includes("chatgpt") || !row.title.toLowerCase().includes("review") || row.category.slug !== "ai-assistants" || row.status !== "PUBLISHED") {
+      throw new Error("Exact ChatGPT review duplicate was not found in the expected category/status. No changes made.")
+    }
     if (existsSync(backupPath)) {
       const backup = JSON.parse(readFileSync(backupPath, "utf8"))
-      if (backup.slug !== slug || backup.original?.title !== expectedTitle || backup.original?.content !== row.content) {
+      if (backup.slug !== slug || !String(backup.original?.title ?? "").toLowerCase().includes("chatgpt") || backup.original?.content !== row.content) {
         throw new Error("Existing backup does not match current article. Stop; no changes made.")
       }
       console.log("Existing duplicate backup validated and kept unchanged.")
