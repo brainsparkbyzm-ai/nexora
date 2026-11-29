@@ -7,7 +7,7 @@ const COOKIE_NAME =
 type SessionPayload = {
     sub: string
     email: string
-    role: "ADMIN" | "EDITOR" | "AUTHOR"
+    role: "ADMIN"
 }
 
 async function verifySession(
@@ -17,8 +17,8 @@ async function verifySession(
 
     const secret = process.env.AUTH_SECRET
 
-    if (!secret) {
-        console.error("[middleware] AUTH_SECRET is missing")
+    if (!secret || secret.length < 16) {
+        console.error("[middleware] AUTH_SECRET is missing or too short")
         return null
     }
 
@@ -31,9 +31,7 @@ async function verifySession(
         if (
             typeof payload.sub !== "string" ||
             typeof payload.email !== "string" ||
-            !["ADMIN", "EDITOR", "AUTHOR"].includes(
-                String(payload.role),
-            )
+            payload.role !== "ADMIN"
         ) {
             return null
         }
