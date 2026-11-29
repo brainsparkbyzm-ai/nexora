@@ -80,6 +80,9 @@ export async function POST(request: NextRequest) {
 		)
 	}
 
+	if (alt.length > 300) return apiError("Alt text must be 300 characters or fewer.", 400)
+	if (file.name.length > 255) return apiError("File name is too long.", 400)
+
 	try {
 		const buffer = Buffer.from(
 			await file.arrayBuffer(),
