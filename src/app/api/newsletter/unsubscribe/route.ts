@@ -18,6 +18,10 @@ function htmlPage(title: string, message: string, token?: string, status = 200) 
 }
 
 export async function GET(request: NextRequest) {
+	const ip = getClientIp(request.headers)
+	const limit = checkRateLimit(`unsubscribe-preview:${ip}`, { windowMs: 60_000, limit: 30 })
+	if (!limit.allowed) return apiRateLimited(Math.max(1, Math.ceil((limit.resetAt - Date.now()) / 1000)))
+
 	const token = request.nextUrl.searchParams.get("token")
 	if (!token || token.length > 1024 || !isValidUnsubscribeToken(token)) {
 		return htmlPage("Invalid unsubscribe link", "This link is invalid. You can contact NEXORA if you need help.", undefined, 400)
@@ -29,6 +33,10 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
+	const ip = getClientIp(request.headers)
+	const limit = checkRateLimit(`unsubscribe-confirm:${ip}`, { windowMs: 60_000, limit: 10 })
+	if (!limit.allowed) return apiRateLimited(Math.max(1, Math.ceil((limit.resetAt - Date.now()) / 1000)))
+
 	let token: string | null = null
 	try {
 		const contentType = request.headers.get("content-type") ?? ""
