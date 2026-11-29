@@ -1,10 +1,10 @@
 import "@/styles/globals.css"
 import type { Metadata } from "next"
-import Script from "next/script"
 
 import { Header } from "@/components/layout/Header"
 import { Footer } from "@/components/layout/Footer"
 import CookieConsent from "@/components/monetization/CookieConsent"
+import { ConsentAwareAdsense } from "@/components/monetization/ConsentAwareAdsense"
 
 import { siteConfig } from "@/config/site"
 import {
@@ -103,16 +103,8 @@ export default async function RootLayout({
 				{/* Cookie Consent */}
 				<CookieConsent />
 
-				{/* Google AdSense */}
-				{adsEnabled && adsenseClientId ? (
-					<Script
-						id="nexora-adsense"
-						async
-						strategy="afterInteractive"
-						crossOrigin="anonymous"
-						src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClientId}`}
-					/>
-				) : null}
+				{/* Google AdSense: load only after explicit non-essential consent. */}
+				<ConsentAwareAdsense enabled={adsEnabled} clientId={adsenseClientId ?? ""} />
 			</body>
 		</html>
 	)
