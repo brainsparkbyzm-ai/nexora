@@ -2,7 +2,9 @@ import { afterEach, describe, expect, it, vi } from "vitest"
 import { enforceRequestRateLimit } from "./requestRateLimit"
 
 describe("enforceRequestRateLimit", () => {
-  afterEach(() => vi.useRealTimers())
+  afterEach(() => {
+    vi.useRealTimers()
+  })
 
   it("allows requests under the limit and returns 429 with Retry-After when exceeded", async () => {
     vi.useFakeTimers()
