@@ -23,7 +23,7 @@ export function Pagination({
 				href={hrefFor(Math.max(1, page - 1))}
 				aria-disabled={page <= 1}
 				className={cx(
-					"rounded-md border border-nexora-border px-3 py-2 text-caption text-nexora-muted transition-colors hover:border-nexora-blue hover:text-nexora-text",
+					"min-h-11 min-w-11 rounded-md border border-nexora-border px-3 py-3 text-caption text-nexora-muted transition-colors hover:border-nexora-blue hover:text-nexora-text",
 					page <= 1 && "pointer-events-none opacity-40",
 				)}
 			>
