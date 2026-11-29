@@ -7,7 +7,6 @@ describe("checkRateLimit", () => {
   it("allows requests up to the configured limit and blocks the next one", () => {
     vi.useFakeTimers()
     vi.setSystemTime(new Date("2026-11-29T12:00:00.000Z"))
-
     expect(checkRateLimit("test-limit-a", { limit: 2, windowMs: 60_000 })).toMatchObject({ allowed: true, remaining: 1 })
     expect(checkRateLimit("test-limit-a", { limit: 2, windowMs: 60_000 })).toMatchObject({ allowed: true, remaining: 0 })
     expect(checkRateLimit("test-limit-a", { limit: 2, windowMs: 60_000 })).toMatchObject({ allowed: false, remaining: 0 })
@@ -28,15 +27,19 @@ describe("checkRateLimit", () => {
 })
 
 describe("getClientIp", () => {
-  it("prefers x-real-ip when present", () => {
-    expect(getClientIp(new Headers({ "x-real-ip": "203.0.113.10", "x-forwarded-for": "198.51.100.5" }))).toBe("203.0.113.10")
+  it("prefers the Cloudflare client IP header", () => {
+    expect(getClientIp(new Headers({ "cf-connecting-ip": "203.0.113.10", "x-real-ip": "198.51.100.5" }))).toBe("203.0.113.10")
   })
 
-  it("uses the right-most forwarded address as fallback", () => {
-    expect(getClientIp(new Headers({ "x-forwarded-for": "198.51.100.5, 203.0.113.20" }))).toBe("203.0.113.20")
+  it("uses the Vercel real IP header when Cloudflare is absent", () => {
+    expect(getClientIp(new Headers({ "x-real-ip": "203.0.113.20" }))).toBe("203.0.113.20")
   })
 
-  it("returns unknown when no IP header is present", () => {
-    expect(getClientIp(new Headers())).toBe("unknown")
+  it("ignores untrusted forwarded-for values", () => {
+    expect(getClientIp(new Headers({ "x-forwarded-for": "198.51.100.5, 203.0.113.20" }))).toBe("unknown")
+  })
+
+  it("rejects malformed edge IP headers", () => {
+    expect(getClientIp(new Headers({ "x-real-ip": "not-an-ip" }))).toBe("unknown")
   })
 })
