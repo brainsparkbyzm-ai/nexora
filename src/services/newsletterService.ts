@@ -41,7 +41,11 @@ function readUnsubscribeToken(token: string): string | null {
 	if (parts.length !== 3 || parts.some((part) => !part || !/^[A-Za-z0-9_-]+$/.test(part))) return null
 
 	try {
-		const [ivPart, ciphertextPart, tagPart] = parts
+		const ivPart = parts[0]
+		const ciphertextPart = parts[1]
+		const tagPart = parts[2]
+		if (!ivPart || !ciphertextPart || !tagPart) return null
+
 		const iv = Buffer.from(ivPart, "base64url")
 		const ciphertext = Buffer.from(ciphertextPart, "base64url")
 		const tag = Buffer.from(tagPart, "base64url")
