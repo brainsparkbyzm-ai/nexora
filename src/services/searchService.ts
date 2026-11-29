@@ -35,9 +35,9 @@ export type SearchResult = {
 }
 
 export async function searchContent(filters: SearchFilters): Promise<SearchResult> {
-	const page = Math.max(1, filters.page ?? 1)
+	const page = Math.min(1000, Math.max(1, Math.floor(filters.page ?? 1)))
 	const pageSize = Math.min(50, Math.max(1, filters.pageSize ?? 10))
-	const q = filters.query.trim()
+	const q = filters.query.trim().slice(0, 120)
 	const type = filters.type ?? "all"
 
 	if (!q) return { articles: [], tools: [], categories: [], totalCount: 0, page, pageSize }
