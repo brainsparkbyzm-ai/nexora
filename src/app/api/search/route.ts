@@ -12,7 +12,10 @@ export async function GET(request: NextRequest) {
 	if (query.length > 120) return apiError("Search query must be 120 characters or fewer.", 400)
 	if (query.length < 2) return apiSuccess({ items: [] })
 
-	const pageSize = Math.min(20, Number(request.nextUrl.searchParams.get("pageSize") ?? "6") || 6)
+	const requestedPageSize = Number(request.nextUrl.searchParams.get("pageSize") ?? "6")
+	const pageSize = Number.isFinite(requestedPageSize)
+		? Math.min(20, Math.max(1, Math.floor(requestedPageSize)))
+		: 6
 	const result = await searchContent({ query, type: "all", page: 1, pageSize })
 
 	const items = [
