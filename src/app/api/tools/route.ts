@@ -38,6 +38,10 @@ export async function POST(request: NextRequest) {
 		return apiError("Invalid JSON body.")
 	}
 
+	if (!body || typeof body !== "object" || Array.isArray(body)) {
+		return apiError("Invalid tool payload.", 400)
+	}
+
 	const name = typeof body.name === "string" ? body.name.trim() : ""
 	const categoryId =
 		typeof body.categoryId === "string" ? body.categoryId.trim() : ""
@@ -66,6 +70,23 @@ export async function POST(request: NextRequest) {
 	}
 	if (typeof body.affiliateUrl === "string" && body.affiliateUrl.length > 2048) {
 		return apiError("Affiliate URL is too long.", 400)
+	}
+	if (body.affiliateUrl !== undefined && body.affiliateUrl !== null && body.affiliateUrl !== "") {
+		if (typeof body.affiliateUrl !== "string") return apiError("Affiliate URL must be a valid URL.", 400)
+		try {
+			const affiliateUrl = new URL(body.affiliateUrl)
+			if (affiliateUrl.protocol !== "https:" && affiliateUrl.protocol !== "http:") {
+				return apiError("Affiliate URL must use http or https.", 400)
+			}
+		} catch {
+			return apiError("Affiliate URL must be a valid URL.", 400)
+		}
+	}
+	for (const field of ["pros", "cons", "features"] as const) {
+		const value = body[field]
+		if (value !== undefined && (!Array.isArray(value) || value.length > 30 || value.some((item) => typeof item !== "string" || item.length > 300))) {
+			return apiError(`${field} must contain at most 30 short text items.`, 400)
+		}
 	}
 
 	const tool = await prisma.tool.create({
