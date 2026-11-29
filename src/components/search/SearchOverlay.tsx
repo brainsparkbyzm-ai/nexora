@@ -49,6 +49,7 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
 					animate={{ opacity: 1 }}
 					exit={{ opacity: 0 }}
 					transition={{ duration: 0.2 }}
+					id="nexora-search-dialog"
 					className="fixed inset-0 z-50 flex items-start justify-center bg-nexora-bg/90 px-4 pt-24 backdrop-blur-sm"
 					role="dialog"
 					aria-modal="true"
