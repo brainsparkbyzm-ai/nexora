@@ -1,7 +1,9 @@
+import { createHmac, timingSafeEqual } from "node:crypto"
 import { z } from "zod"
 import * as newsletterRepo from "@/repositories/newsletterRepository"
 import { sendEmail, newsletterWelcomeEmail } from "@/lib/email"
 import { track } from "@/lib/analytics"
+import { siteConfig } from "@/config/site"
 
 export const subscribeSchema = z.object({
 	email: z.string().email(),
@@ -13,6 +15,41 @@ export type SubscribeResult = {
 	message: string
 	fieldErrors?: Record<string, string[] | undefined>
 	alreadySubscribed?: boolean
+}
+
+function getUnsubscribeSecret() {
+	const secret = process.env.AUTH_SECRET
+	if (!secret || secret.length < 32) {
+		throw new Error("AUTH_SECRET must contain at least 32 characters to sign newsletter unsubscribe links.")
+	}
+	return secret
+}
+
+export function createUnsubscribeToken(email: string) {
+	const normalizedEmail = email.trim().toLowerCase()
+	const encodedEmail = Buffer.from(normalizedEmail).toString("base64url")
+	const signature = createHmac("sha256", getUnsubscribeSecret())
+		.update(encodedEmail)
+		.digest("base64url")
+	return `${encodedEmail}.${signature}`
+}
+
+function readUnsubscribeToken(token: string): string | null {
+	const [encodedEmail, signature, extra] = token.split(".")
+	if (!encodedEmail || !signature || extra !== undefined) return null
+
+	try {
+		const expected = createHmac("sha256", getUnsubscribeSecret())
+			.update(encodedEmail)
+			.digest()
+		const supplied = Buffer.from(signature, "base64url")
+		if (supplied.length !== expected.length || !timingSafeEqual(expected, supplied)) return null
+
+		const email = Buffer.from(encodedEmail, "base64url").toString("utf8")
+		return z.string().email().safeParse(email).success ? email : null
+	} catch {
+		return null
+	}
 }
 
 export async function subscribeToNewsletter(
@@ -28,10 +65,9 @@ export async function subscribeToNewsletter(
 		}
 	}
 
-	const { email, firstName } = parsed.data
-
-	const existing =
-		await newsletterRepo.findSubscriberByEmail(email)
+	const email = parsed.data.email.trim().toLowerCase()
+	const firstName = parsed.data.firstName
+	const existing = await newsletterRepo.findSubscriberByEmail(email)
 
 	if (existing) {
 		return {
@@ -43,11 +79,15 @@ export async function subscribeToNewsletter(
 
 	await newsletterRepo.createSubscriber(email)
 
+	const token = createUnsubscribeToken(email)
+	const unsubscribeUrl = new URL("/api/newsletter/unsubscribe", siteConfig.url)
+	unsubscribeUrl.searchParams.set("token", token)
+
 	try {
 		await sendEmail({
 			to: email,
 			subject: "Welcome to NEXORA",
-			html: newsletterWelcomeEmail(firstName),
+			html: newsletterWelcomeEmail(firstName, unsubscribeUrl.toString()),
 		})
 	} catch {
 		// Email delivery failure must not fail signup.
@@ -60,34 +100,14 @@ export async function subscribeToNewsletter(
 
 	return {
 		success: true,
-		message:
-			"You're subscribed! Check your inbox for a welcome email.",
+		message: "You're subscribed! Check your inbox for a welcome email.",
 	}
 }
 
-/**
- * Current Prisma schema does not contain an unsubscribe state
- * such as `unsubscribedAt`.
- *
- * The API route still expects this exported function, so keep
- * the service contract without calling a nonexistent repository
- * method.
- */
-export async function unsubscribeFromNewsletter(
-	email: string,
-) {
-	const existing =
-		await newsletterRepo.findSubscriberByEmail(email)
+export async function unsubscribeFromNewsletterToken(token: string) {
+	const email = readUnsubscribeToken(token)
+	if (!email) return { success: false as const }
 
-	if (!existing) {
-		return {
-			status: "unsubscribed" as const,
-		}
-	}
-
-	// The current database schema has no unsubscribe flag.
-	// Therefore there is no database mutation to perform here.
-	return {
-		status: "unsubscribed" as const,
-	}
+	await newsletterRepo.unsubscribeSubscriber(email)
+	return { success: true as const }
 }
