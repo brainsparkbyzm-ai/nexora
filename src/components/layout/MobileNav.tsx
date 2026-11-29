@@ -15,14 +15,27 @@ export function MobileNav({ open, onClose }: { open: boolean; onClose: () => voi
 	useEffect(() => {
 		if (!open) return
 		const previousOverflow = document.body.style.overflow
+		const previouslyFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null
 		document.body.style.overflow = "hidden"
+		const focusable = () => Array.from(document.querySelectorAll<HTMLElement>("#nexora-mobile-nav a[href], #nexora-mobile-nav button:not([disabled])"))
 		const onKeyDown = (e: KeyboardEvent) => {
 			if (e.key === "Escape") onClose()
+			if (e.key === "Tab") {
+				const items = focusable()
+				const first = items[0]
+				const last = items[items.length - 1]
+				if (!first || !last) return
+				if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus() }
+				else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus() }
+			}
 		}
+		const initialFocus = window.setTimeout(() => focusable()[0]?.focus(), 0)
 		window.addEventListener("keydown", onKeyDown)
 		return () => {
 			document.body.style.overflow = previousOverflow
+			window.clearTimeout(initialFocus)
 			window.removeEventListener("keydown", onKeyDown)
+			previouslyFocused?.focus()
 		}
 	}, [open, onClose])
 
@@ -34,6 +47,7 @@ export function MobileNav({ open, onClose }: { open: boolean; onClose: () => voi
 					animate={{ opacity: 1 }}
 					exit={{ opacity: 0 }}
 					transition={{ duration: 0.24 }}
+					id="nexora-mobile-nav"
 					className="fixed inset-0 z-50 bg-nexora-bg/95 backdrop-blur-glass lg:hidden"
 					role="dialog"
 					aria-modal="true"
@@ -53,7 +67,7 @@ export function MobileNav({ open, onClose }: { open: boolean; onClose: () => voi
 								<X size={24} aria-hidden="true" />
 							</button>
 						</div>
-						<nav className="flex flex-1 flex-col gap-1" aria-label="Mobile">
+						<nav className="min-h-0 flex-1 flex flex-col gap-1 overflow-y-auto overscroll-contain pr-2" aria-label="Mobile">
 							{mobileNav.map((item) => (
 								<Link
 									key={item.href}
