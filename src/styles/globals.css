@@ -1342,6 +1342,7 @@ select:focus {
 .prose-nexora figure { margin: 1.75em auto; max-width: 100%; }
 .prose-nexora table { display: block; width: 100%; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
 .prose-nexora th,
+.prose-nexora th,
 .prose-nexora td { padding: 0.7rem 0.85rem; border: 1px solid var(--nexora-border); text-align: left; vertical-align: top; }
 .prose-nexora th { color: var(--nexora-white); font-weight: 700; background: rgba(254,254,254,0.06); }
 .prose-nexora code { overflow-wrap: anywhere; }
