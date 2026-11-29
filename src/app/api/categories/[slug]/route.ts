@@ -7,7 +7,7 @@ export async function GET(
     { params }: { params: Promise<{ slug: string }> },
 ) {
     const { slug } = await params
-    const limited = enforceRequestRateLimit(request, `api-category:${slug.slice(0, 100)}`, { windowMs: 60_000, limit: 40 })
+    const limited = enforceRequestRateLimit(request, "api-category-detail", { windowMs: 60_000, limit: 40 })
     if (limited) return limited
 
     const category = await findCategoryBySlug(slug)
