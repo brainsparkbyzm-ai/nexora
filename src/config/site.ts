@@ -136,6 +136,7 @@ export const footerNav = {
 		{ label: "AI Image", href: "/ai-image" },
 		{ label: "Comparisons", href: "/tools" },
 		{ label: "Search", href: "/search" },
+		{ label: "RSS Feed", href: "/feed.xml" },
 	] satisfies NavItem[],
 
 	company: [
