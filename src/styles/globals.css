@@ -1331,6 +1331,7 @@ select:focus {
 .prose-nexora ul,
 .prose-nexora ol { margin: 0 0 1.5em; padding-left: 1.5em; }
 .prose-nexora ul,
+.prose-nexora ul,
 .prose-nexora ol { padding-left: 1.5em; list-style-position: outside; text-align: left; }
 .prose-nexora ul { list-style-type: disc; }
 .prose-nexora ol { list-style-type: decimal; }
@@ -1341,6 +1342,7 @@ select:focus {
 .prose-nexora video { display: block; width: 100%; height: auto; max-width: 100%; margin: 1.75em auto; border-radius: 12px; }
 .prose-nexora figure { margin: 1.75em auto; max-width: 100%; }
 .prose-nexora table { display: block; width: 100%; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
+.prose-nexora th,
 .prose-nexora th,
 .prose-nexora td { padding: 0.7rem 0.85rem; border: 1px solid var(--nexora-border); text-align: left; vertical-align: top; }
 .prose-nexora th { color: var(--nexora-white); font-weight: 700; background: rgba(254,254,254,0.06); }
