@@ -18,11 +18,20 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
 	useEffect(() => {
 		if (!open) return
 		const previousOverflow = document.body.style.overflow
+		const previouslyFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null
 		document.body.style.overflow = "hidden"
 		const focusTimer = window.setTimeout(() => inputRef.current?.focus(), 50)
 
 		function onKeyDown(event: KeyboardEvent) {
 			if (event.key === "Escape") onClose()
+			if (event.key === "Tab") {
+				const items = Array.from(document.querySelectorAll<HTMLElement>("#nexora-search-dialog input:not([disabled]), #nexora-search-dialog button:not([disabled])"))
+				const first = items[0]
+				const last = items[items.length - 1]
+				if (!first || !last) return
+				if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus() }
+				else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus() }
+			}
 		}
 		window.addEventListener("keydown", onKeyDown)
 
@@ -30,6 +39,7 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
 			document.body.style.overflow = previousOverflow
 			window.clearTimeout(focusTimer)
 			window.removeEventListener("keydown", onKeyDown)
+			previouslyFocused?.focus()
 		}
 	}, [open, onClose])
 
