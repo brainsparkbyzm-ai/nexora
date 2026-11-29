@@ -1,12 +1,23 @@
 import type { NextRequest } from "next/server"
 import { apiError, apiSuccess } from "@/lib/apiResponse"
 import { requireRole } from "@/lib/auth"
-import { getSiteSettings, upsertSiteSettings } from "@/services/settingsService"
+import { getSiteSettings, upsertSiteSettings } from "@/services/settingsService"\nimport { z } from "zod"
 
 export async function GET() {
 	const settings = await getSiteSettings()
 	return apiSuccess(settings)
 }
+
+const settingsSchema = z.object({
+	siteName: z.string().trim().min(1).max(100).optional(),
+	description: z.string().max(500).optional(),
+	defaultSeoTitle: z.string().max(70).optional(),
+	defaultSeoDescription: z.string().max(200).optional(),
+	socialLinks: z.record(z.string(), z.string().url().max(2048)).optional(),
+	newsletterEnabled: z.boolean().optional(),
+	adsEnabled: z.boolean().optional(),
+	affiliateEnabled: z.boolean().optional(),
+}).strict()
 
 export async function PUT(request: NextRequest) {
 	const session = await requireRole("ADMIN")
@@ -19,6 +30,11 @@ export async function PUT(request: NextRequest) {
 		return apiError("Invalid JSON body.")
 	}
 
-	const settings = await upsertSiteSettings(body)
+	const parsed = settingsSchema.safeParse(body)
+	if (!parsed.success) {
+		return apiError("Invalid settings payload.", 400, parsed.error.flatten().fieldErrors)
+	}
+
+	const settings = await upsertSiteSettings(parsed.data)
 	return apiSuccess(settings)
 }
