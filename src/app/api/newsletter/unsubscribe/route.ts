@@ -1,5 +1,6 @@
 import type { NextRequest } from "next/server"
-import { apiError, apiRateLimited, apiSuccess } from "@/lib/apiResponse"\nimport { checkRateLimit, getClientIp } from "@/lib/rateLimit"
+import { apiError, apiRateLimited, apiSuccess } from "@/lib/apiResponse"
+import { checkRateLimit, getClientIp } from "@/lib/rateLimit"
 import {
 	isValidUnsubscribeToken,
 	unsubscribeFromNewsletterToken,
