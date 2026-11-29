@@ -38,7 +38,9 @@ jobs:
         continue-on-error: true
         run: |
           npm audit --json > npm-audit.json || true
-          node -e 'const a=require("./npm-audit.json"); console.log("Audit totals:", JSON.stringify(a.metadata?.vulnerabilities ?? {})); for (const [name, item] of Object.entries(a.vulnerabilities ?? {})) console.log(name + " | " + item.severity + " | direct=" + item.isDirect + " | fix=" + JSON.stringify(item.fixAvailable))'
+          node -e 'const a=require("./npm-audit.json"); console.log("All dependency audit totals:", JSON.stringify(a.metadata?.vulnerabilities ?? {})); for (const [name, item] of Object.entries(a.vulnerabilities ?? {})) console.log(name + " | " + item.severity + " | direct=" + item.isDirect + " | fix=" + JSON.stringify(item.fixAvailable))'
+          npm audit --omit=dev --json > npm-audit-production.json || true
+          node -e 'const a=require("./npm-audit-production.json"); console.log("Production dependency audit totals:", JSON.stringify(a.metadata?.vulnerabilities ?? {})); for (const [name, item] of Object.entries(a.vulnerabilities ?? {})) console.log("PROD " + name + " | " + item.severity + " | direct=" + item.isDirect + " | fix=" + JSON.stringify(item.fixAvailable))'
       - name: Type check
         run: npm run typecheck
       - name: Run tests
