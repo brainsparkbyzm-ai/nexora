@@ -1,0 +1,53 @@
+name: Dependency Security Updates
+
+on:
+  push:
+    branches:
+      - security/dependency-patches-2026-11-29
+
+permissions:
+  contents: write
+
+jobs:
+  patch-and-verify:
+    if: "!contains(github.event.head_commit.message, 'chore(deps): apply compatible security patches')"
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      DATABASE_URL: postgresql://ci:ci@127.0.0.1:5432/nexora?schema=public
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Apply non-breaking security fixes
+        run: npm audit fix --ignore-scripts --no-fund || true
+      - name: Install updated lockfile exactly
+        run: npm ci
+      - name: Generate Prisma Client
+        run: npx prisma generate
+      - name: Type check
+        run: npm run typecheck
+      - name: Run unit tests
+        run: npm test
+      - name: Report remaining audit findings
+        continue-on-error: true
+        run: |
+          npm audit --json > audit.json || true
+          node -e 'const a=require("./audit.json"); console.log("Remaining audit totals:", JSON.stringify(a.metadata?.vulnerabilities ?? {})); for (const [name, item] of Object.entries(a.vulnerabilities ?? {})) console.log(name + " | " + item.severity + " | fix=" + JSON.stringify(item.fixAvailable))'
+          npm audit --omit=dev --json > audit-production.json || true
+          node -e 'const a=require("./audit-production.json"); console.log("Remaining production audit totals:", JSON.stringify(a.metadata?.vulnerabilities ?? {})); for (const [name, item] of Object.entries(a.vulnerabilities ?? {})) console.log("PROD " + name + " | " + item.severity + " | fix=" + JSON.stringify(item.fixAvailable))'
+      - name: Commit compatible dependency patches
+        run: |
+          if ! git diff --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add package.json package-lock.json
+            git commit -m "chore(deps): apply compatible security patches"
+            git push
+          else
+            echo "No dependency changes to commit."
+          fi
