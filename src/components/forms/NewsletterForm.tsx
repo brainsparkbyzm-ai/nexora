@@ -12,10 +12,12 @@ export function NewsletterForm({
 }) {
 	const [email, setEmail] = useState("")
 	const [status, setStatus] = useState<"idle" | "loading" | "success" | "error" | "duplicate">("idle")
+	const [feedback, setFeedback] = useState("")
 
 	async function onSubmit(e: FormEvent) {
 		e.preventDefault()
 		setStatus("loading")
+		setFeedback("")
 		try {
 			const res = await fetch("/api/newsletter/subscribe", {
 				method: "POST",
@@ -24,17 +26,25 @@ export function NewsletterForm({
 			})
 			const data = await res.json()
 			if (!res.ok) {
+				setFeedback(typeof data.message === "string" ? data.message : "Something went wrong. Please try again.")
 				setStatus("error")
 				return
 			}
-			setStatus(data.status === "already_subscribed" ? "duplicate" : "success")
+			if (data.status === "already_subscribed") {
+				setFeedback(typeof data.message === "string" ? data.message : "You're already subscribed.")
+				setStatus("duplicate")
+				return
+			}
+			setFeedback(typeof data.message === "string" ? data.message : "You're subscribed.")
+			setStatus("success")
 		} catch {
+			setFeedback("We couldn't reach the newsletter service. Please try again.")
 			setStatus("error")
 		}
 	}
 
 	if (status === "success") {
-		return <p className={cx("text-small text-nexora-cyan", className)}>You&apos;re subscribed. Welcome to NEXORA.</p>
+		return <p role="status" aria-live="polite" className={cx("text-small text-nexora-cyan", className)}>{feedback}</p>
 	}
 
 	return (
@@ -47,9 +57,12 @@ export function NewsletterForm({
 					id={`newsletter-email-${placement}`}
 					type="email"
 					required
+					autoComplete="email"
 					value={email}
 					onChange={(e) => setEmail(e.target.value)}
 					placeholder="you@company.com"
+					aria-invalid={status === "error"}
+					aria-describedby={status === "error" || status === "duplicate" ? `newsletter-feedback-${placement}` : undefined}
 					className="min-w-0 flex-1 rounded-md border border-nexora-border bg-nexora-surface px-3 py-2.5 text-small text-nexora-text placeholder:text-nexora-muted-2 focus:border-nexora-blue"
 				/>
 				<button
@@ -60,11 +73,8 @@ export function NewsletterForm({
 					{status === "loading" ? "Subscribing…" : "Subscribe"}
 				</button>
 			</div>
-			{status === "duplicate" ? (
-				<p className="text-caption text-nexora-muted">You&apos;re already subscribed.</p>
-			) : null}
-			{status === "error" ? (
-				<p className="text-caption text-nexora-danger">Something went wrong. Please try again.</p>
+			{status === "duplicate" || status === "error" ? (
+				<p id={`newsletter-feedback-${placement}`} role="status" aria-live="polite" className={cx("text-caption", status === "error" ? "text-nexora-danger" : "text-nexora-muted")}>{feedback}</p>
 			) : null}
 		</form>
 	)
