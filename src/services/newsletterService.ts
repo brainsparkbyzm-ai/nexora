@@ -1,4 +1,4 @@
-import { createHmac, timingSafeEqual } from "node:crypto"
+import { createCipheriv, createDecipheriv, createHash, randomBytes } from "node:crypto"
 import { z } from "zod"
 import * as newsletterRepo from "@/repositories/newsletterRepository"
 import { sendEmail, newsletterWelcomeEmail } from "@/lib/email"
@@ -17,35 +17,39 @@ export type SubscribeResult = {
 	alreadySubscribed?: boolean
 }
 
-function getUnsubscribeSecret() {
+function getUnsubscribeKey() {
 	const secret = process.env.AUTH_SECRET
 	if (!secret || secret.length < 16) {
-		throw new Error("AUTH_SECRET must contain at least 16 characters to sign newsletter unsubscribe links.")
+		throw new Error("AUTH_SECRET must contain at least 16 characters to protect newsletter unsubscribe links.")
 	}
-	return secret
+	return createHash("sha256").update(secret).digest()
 }
 
 export function createUnsubscribeToken(email: string) {
-	const normalizedEmail = email.trim().toLowerCase()
-	const encodedEmail = Buffer.from(normalizedEmail).toString("base64url")
-	const signature = createHmac("sha256", getUnsubscribeSecret())
-		.update(encodedEmail)
-		.digest("base64url")
-	return `${encodedEmail}.${signature}`
+	const iv = randomBytes(12)
+	const cipher = createCipheriv("aes-256-gcm", getUnsubscribeKey(), iv)
+	const ciphertext = Buffer.concat([
+		cipher.update(email.trim().toLowerCase(), "utf8"),
+		cipher.final(),
+	])
+	const tag = cipher.getAuthTag()
+	return [iv, ciphertext, tag].map((part) => part.toString("base64url")).join(".")
 }
 
 function readUnsubscribeToken(token: string): string | null {
-	const [encodedEmail, signature, extra] = token.split(".")
-	if (!encodedEmail || !signature || extra !== undefined) return null
+	const parts = token.split(".")
+	if (parts.length !== 3 || parts.some((part) => !part || !/^[A-Za-z0-9_-]+$/.test(part))) return null
 
 	try {
-		const expected = createHmac("sha256", getUnsubscribeSecret())
-			.update(encodedEmail)
-			.digest()
-		const supplied = Buffer.from(signature, "base64url")
-		if (supplied.length !== expected.length || !timingSafeEqual(expected, supplied)) return null
+		const [ivPart, ciphertextPart, tagPart] = parts
+		const iv = Buffer.from(ivPart, "base64url")
+		const ciphertext = Buffer.from(ciphertextPart, "base64url")
+		const tag = Buffer.from(tagPart, "base64url")
+		if (iv.length !== 12 || tag.length !== 16 || ciphertext.length > 512) return null
 
-		const email = Buffer.from(encodedEmail, "base64url").toString("utf8")
+		const decipher = createDecipheriv("aes-256-gcm", getUnsubscribeKey(), iv)
+		decipher.setAuthTag(tag)
+		const email = Buffer.concat([decipher.update(ciphertext), decipher.final()]).toString("utf8")
 		return z.string().email().safeParse(email).success ? email : null
 	} catch {
 		return null
