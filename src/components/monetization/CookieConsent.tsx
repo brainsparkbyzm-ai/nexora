@@ -10,6 +10,7 @@ const CONSENT_VERSION = "1.0"
 
 export default function CookieConsent() {
 	const [visible, setVisible] = useState(false)
+	const [savedChoice, setSavedChoice] = useState<ConsentChoice | null>(null)
 
 	useEffect(() => {
 		try {
@@ -24,6 +25,8 @@ export default function CookieConsent() {
 
 			if (parsed?.version !== CONSENT_VERSION) {
 				setVisible(true)
+			} else if (parsed?.choice === "accepted" || parsed?.choice === "rejected") {
+				setSavedChoice(parsed.choice)
 			}
 		} catch {
 			setVisible(true)
@@ -44,6 +47,7 @@ export default function CookieConsent() {
 			// Consent UI must never break the website.
 		}
 
+		setSavedChoice(choice)
 		setVisible(false)
 
 		// Notify other client-side components that consent changed.
@@ -54,7 +58,18 @@ export default function CookieConsent() {
 		)
 	}
 
-	if (!visible) return null
+	if (!visible) {
+		return (
+			<button
+				type="button"
+				onClick={() => setVisible(true)}
+				className="fixed bottom-3 left-3 z-[9998] rounded-full border border-nexora-border bg-nexora-surface px-4 py-2 text-xs font-medium text-nexora-text shadow-lg transition hover:bg-nexora-bg focus:outline-none focus:ring-2 focus:ring-nexora-text/30"
+				aria-label="Reopen privacy and cookie settings"
+			>
+				Privacy settings{savedChoice === "rejected" ? " · Non-essential rejected" : savedChoice === "accepted" ? " · Accepted" : ""}
+			</button>
+		)
+	}
 
 	return (
 		<div
