@@ -49,6 +49,14 @@ const nextConfig = {
 						value: "nosniff",
 					},
 					{
+						key: "Strict-Transport-Security",
+						value: "max-age=31536000",
+					},
+					{
+						key: "X-Permitted-Cross-Domain-Policies",
+						value: "none",
+					},
+					{
 						key: "X-Frame-Options",
 						value: "DENY",
 					},
