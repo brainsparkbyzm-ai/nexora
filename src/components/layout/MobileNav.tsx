@@ -15,14 +15,27 @@ export function MobileNav({ open, onClose }: { open: boolean; onClose: () => voi
 	useEffect(() => {
 		if (!open) return
 		const previousOverflow = document.body.style.overflow
+		const previouslyFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null
 		document.body.style.overflow = "hidden"
+		const focusable = () => Array.from(document.querySelectorAll<HTMLElement>("#nexora-mobile-nav a[href], #nexora-mobile-nav button:not([disabled])"))
 		const onKeyDown = (e: KeyboardEvent) => {
 			if (e.key === "Escape") onClose()
+			if (e.key === "Tab") {
+				const items = focusable()
+				const first = items[0]
+				const last = items[items.length - 1]
+				if (!first || !last) return
+				if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus() }
+				else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus() }
+			}
 		}
+		const initialFocus = window.setTimeout(() => focusable()[0]?.focus(), 0)
 		window.addEventListener("keydown", onKeyDown)
 		return () => {
 			document.body.style.overflow = previousOverflow
+			window.clearTimeout(initialFocus)
 			window.removeEventListener("keydown", onKeyDown)
+			previouslyFocused?.focus()
 		}
 	}, [open, onClose])
 
