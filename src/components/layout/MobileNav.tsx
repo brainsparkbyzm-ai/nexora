@@ -54,7 +54,7 @@ export function MobileNav({ open, onClose }: { open: boolean; onClose: () => voi
 								<X size={24} aria-hidden="true" />
 							</button>
 						</div>
-						<nav className="flex flex-1 flex-col gap-1" aria-label="Mobile">
+						<nav className="min-h-0 flex-1 flex flex-col gap-1 overflow-y-auto overscroll-contain pr-2" aria-label="Mobile">
 							{mobileNav.map((item) => (
 								<Link
 									key={item.href}
