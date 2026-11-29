@@ -17,8 +17,8 @@ export async function sendEmail(input: SendEmailInput): Promise<{ ok: boolean; e
 	const from = process.env.EMAIL_FROM || "NEXORA <newsletter@nexora.ai>"
 
 	if (!apiKey) {
-		console.info(`[email:${provider}] (no API key set) would send to ${input.to}: ${input.subject}`)
-		return { ok: true }
+		console.warn(`[email:${provider}] not sent: provider API key is not configured.`)
+		return { ok: false, error: "Email provider is not configured." }
 	}
 
 	try {
