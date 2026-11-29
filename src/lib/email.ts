@@ -25,7 +25,8 @@ export async function sendEmail(input: SendEmailInput): Promise<{ ok: boolean; e
 		switch (provider) {
 			case "resend": {
 				const resend = new Resend(apiKey)
-				await resend.emails.send({ from, to: input.to, subject: input.subject, html: input.html })
+				const result = await resend.emails.send({ from, to: input.to, subject: input.subject, html: input.html })
+				if (result.error) return { ok: false, error: result.error.message }
 				return { ok: true }
 			}
 			default:
