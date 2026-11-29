@@ -34,6 +34,7 @@ export function MobileNav({ open, onClose }: { open: boolean; onClose: () => voi
 					animate={{ opacity: 1 }}
 					exit={{ opacity: 0 }}
 					transition={{ duration: 0.24 }}
+					id="nexora-mobile-nav"
 					className="fixed inset-0 z-50 bg-nexora-bg/95 backdrop-blur-glass lg:hidden"
 					role="dialog"
 					aria-modal="true"
