@@ -50,6 +50,24 @@ export async function POST(request: NextRequest) {
 		)
 	}
 
+	if (name.length > 120 || categoryId.length > 128 || websiteUrl.length > 2048) {
+		return apiError("Tool name, category or website URL exceeds the allowed length.", 400)
+	}
+	try {
+		const parsedWebsite = new URL(websiteUrl)
+		if (parsedWebsite.protocol !== "https:" && parsedWebsite.protocol !== "http:") {
+			return apiError("websiteUrl must use http or https.", 400)
+		}
+	} catch {
+		return apiError("websiteUrl must be a valid URL.", 400)
+	}
+	if (typeof body.description === "string" && body.description.length > 5000) {
+		return apiError("Description is too long.", 400)
+	}
+	if (typeof body.affiliateUrl === "string" && body.affiliateUrl.length > 2048) {
+		return apiError("Affiliate URL is too long.", 400)
+	}
+
 	const tool = await prisma.tool.create({
 		data: {
 			name,
