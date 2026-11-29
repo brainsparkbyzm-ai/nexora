@@ -1,4 +1,5 @@
 import "@/styles/globals.css"
+import "@/styles/responsive-polish.css"
 import type { Metadata } from "next"
 
 import { Header } from "@/components/layout/Header"
