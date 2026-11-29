@@ -104,16 +104,8 @@ export default async function RootLayout({
 				{/* Cookie Consent */}
 				<CookieConsent />
 
-				{/* Google AdSense */}
-				{adsEnabled && adsenseClientId ? (
-					<Script
-						id="nexora-adsense"
-						async
-						strategy="afterInteractive"
-						crossOrigin="anonymous"
-						src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClientId}`}
-					/>
-				) : null}
+				{/* Google AdSense loads only after explicit advertising consent. */}
+				{adsEnabled && adsenseClientId ? <ConsentGatedAdSense clientId={adsenseClientId} /> : null}
 			</body>
 		</html>
 	)
