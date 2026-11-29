@@ -19,11 +19,13 @@ export async function GET(request: NextRequest) {
 			return apiError("Invalid article status.", 400)
 		}
 
-		// Non-public article states must never be exposed to ordinary
-		// authenticated users. Only an administrator may request them.
-		const session = await requireRole("ADMIN")
-		if (!session) {
-			return apiError("Unauthorized. Admin role is required to view non-public articles.", 401)
+		// Public PUBLISHED filtering remains available to everyone.
+		// Only non-public states require an administrator session.
+		if (requestedStatus !== "PUBLISHED") {
+			const session = await requireRole("ADMIN")
+			if (!session) {
+				return apiError("Unauthorized. Admin role is required to view non-public articles.", 401)
+			}
 		}
 
 		status = requestedStatus as (typeof allowedStatuses)[number]
