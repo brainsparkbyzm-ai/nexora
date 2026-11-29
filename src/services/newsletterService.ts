@@ -104,6 +104,10 @@ export async function subscribeToNewsletter(
 	}
 }
 
+export function isValidUnsubscribeToken(token: string) {
+	return readUnsubscribeToken(token) !== null
+}
+
 export async function unsubscribeFromNewsletterToken(token: string) {
 	const email = readUnsubscribeToken(token)
 	if (!email) return { success: false as const }
