@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest"
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
 const mocks = vi.hoisted(() => ({
   findSubscriberByEmail: vi.fn(),
@@ -27,7 +27,14 @@ import {
   unsubscribeFromNewsletterToken,
 } from "./newsletterService"
 
+const originalAuthSecret = process.env.AUTH_SECRET
+
 describe("newsletter unsubscribe tokens", () => {
+  afterEach(() => {
+    if (originalAuthSecret === undefined) delete process.env.AUTH_SECRET
+    else process.env.AUTH_SECRET = originalAuthSecret
+  })
+
   beforeEach(() => {
     vi.clearAllMocks()
     process.env.AUTH_SECRET = "test-secret-with-at-least-32-characters"
@@ -42,11 +49,15 @@ describe("newsletter unsubscribe tokens", () => {
 
   it("rejects modified tokens and tokens signed with another secret", () => {
     const token = createUnsubscribeToken("test@example.com")
-    const [iv, ciphertext, tag] = token.split(".")
+    const parts = token.split(".")
+    const iv = parts[0]!
+    const ciphertext = parts[1]!
+    const tag = parts[2]!
     process.env.AUTH_SECRET = "a-different-secret-with-at-least-32-chars"
     expect(isValidUnsubscribeToken(token)).toBe(false)
     process.env.AUTH_SECRET = "test-secret-with-at-least-32-characters"
-    expect(isValidUnsubscribeToken(`${iv}.${ciphertext}.${tag.slice(0, -1)}A`)).toBe(false)
+    const changedTag = (tag[0] === "A" ? "B" : "A") + tag.slice(1)
+    expect(isValidUnsubscribeToken(`${iv}.${ciphertext}.${changedTag}`)).toBe(false)
   })
 
   it("removes the subscriber only after a valid token is confirmed", async () => {
