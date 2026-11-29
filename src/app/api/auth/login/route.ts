@@ -47,7 +47,7 @@ export async function POST(request: NextRequest) {
     if (!email || !password) {
         return apiError("Email and password are required.")
     }
-    if (email.length > 254 || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
+    if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         return apiError("Please enter a valid email address.", 400)
     }
     if (password.length > 128) return apiError("Password is too long.", 400)
