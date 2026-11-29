@@ -44,8 +44,8 @@ export function checkRateLimit(
 /** Best-effort client identifier from request headers (works behind most proxies/CDNs). */
 export function getClientIp(headers: Headers): string {
 	return (
-		headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-		headers.get("x-real-ip") ||
+		headers.get("x-real-ip")?.trim() ||
+		headers.get("x-forwarded-for")?.split(",").at(-1)?.trim() ||
 		"unknown"
 	)
 }
