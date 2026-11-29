@@ -9,6 +9,7 @@
 type Bucket = { count: number; resetAt: number }
 
 const buckets = new Map<string, Bucket>()
+const MAX_BUCKETS_BEFORE_CLEANUP = 10_000
 
 export type RateLimitResult = { allowed: boolean; remaining: number; resetAt: number }
 
@@ -17,6 +18,13 @@ export function checkRateLimit(
 	options: { limit: number; windowMs: number },
 ): RateLimitResult {
 	const now = Date.now()
+	// Opportunistically discard expired IP buckets so long-lived server instances
+	// do not retain abandoned keys indefinitely under high-cardinality traffic.
+	if (buckets.size > MAX_BUCKETS_BEFORE_CLEANUP) {
+		for (const [bucketKey, bucket] of buckets) {
+			if (bucket.resetAt <= now) buckets.delete(bucketKey)
+		}
+	}
 	const existing = buckets.get(key)
 
 	if (!existing || existing.resetAt <= now) {
