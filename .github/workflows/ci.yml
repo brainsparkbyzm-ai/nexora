@@ -38,9 +38,11 @@ jobs:
         continue-on-error: true
         run: |
           npm audit --json > npm-audit.json || true
-          node -e 'const a=require("./npm-audit.json"); console.log("All dependency audit totals:", JSON.stringify(a.metadata?.vulnerabilities ?? {})); for (const [name, item] of Object.entries(a.vulnerabilities ?? {})) console.log(name + " | " + item.severity + " | direct=" + item.isDirect + " | fix=" + JSON.stringify(item.fixAvailable))'
+          node -e 'const a=require("./npm-audit.json"); console.log("All dependency audit totals:", JSON.stringify(a.metadata?.vulnerabilities ?? {})); for (const [name, item] of Object.entries(a.vulnerabilities ?? {})) console.log(name + " | " + item.severity + " | range=" + item.range + " | via=" + JSON.stringify(item.via) + " | fix=" + JSON.stringify(item.fixAvailable))'
           npm audit --omit=dev --json > npm-audit-production.json || true
-          node -e 'const a=require("./npm-audit-production.json"); console.log("Production dependency audit totals:", JSON.stringify(a.metadata?.vulnerabilities ?? {})); for (const [name, item] of Object.entries(a.vulnerabilities ?? {})) console.log("PROD " + name + " | " + item.severity + " | direct=" + item.isDirect + " | fix=" + JSON.stringify(item.fixAvailable))'
+          npm audit fix --dry-run --json > npm-audit-fix-plan.json || true
+          node -e 'const p=require("./npm-audit-fix-plan.json"); console.log("Audit fix dry-run:", JSON.stringify(p.audit?.metadata?.vulnerabilities ?? p.metadata?.vulnerabilities ?? {}), "added=" + p.added + " removed=" + p.removed + " changed=" + p.changed)'
+          node -e 'const a=require("./npm-audit-production.json"); console.log("Production dependency audit totals:", JSON.stringify(a.metadata?.vulnerabilities ?? {})); for (const [name, item] of Object.entries(a.vulnerabilities ?? {})) console.log("PROD " + name + " | " + item.severity + " | range=" + item.range + " | via=" + JSON.stringify(item.via) + " | fix=" + JSON.stringify(item.fixAvailable))'
       - name: Type check
         run: npm run typecheck
       - name: Run tests
