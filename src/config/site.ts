@@ -108,6 +108,7 @@ export const siteConfig = {
 export const primaryNav: NavItem[] = [
 	{ label: "All Articles", href: "/articles" },
 	{ label: "AI Assistants", href: "/ai-assistants" },
+	{ label: "Agent Builders", href: "/ai-agent-builders" },
 	{ label: "Automation", href: "/automation" },
 	{ label: "AI Tools", href: "/tools" },
 	{ label: "AI Writing", href: "/ai-writing" },
@@ -125,6 +126,7 @@ export const footerNav = {
 	explore: [
 		{ label: "All Articles", href: "/articles" },
 		{ label: "AI Assistants", href: "/ai-assistants" },
+		{ label: "Agent Builders", href: "/ai-agent-builders" },
 		{ label: "Automation", href: "/automation" },
 		{ label: "AI Tools", href: "/tools" },
 		{ label: "Future of Work", href: "/future-of-work" },
