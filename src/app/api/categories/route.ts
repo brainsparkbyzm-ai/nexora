@@ -1,11 +1,16 @@
-import { apiError, apiSuccess } from "@/lib/apiResponse"
+import { apiError, apiRateLimited, apiSuccess } from "@/lib/apiResponse"
+import { checkRateLimit, getClientIp } from "@/lib/rateLimit"
 import { requireRole } from "@/lib/auth"
 import { listCategories } from "@/repositories/categoryRepository"
 import { prisma } from "@/lib/prisma"
 import { slugify } from "@/lib/utils"
 import type { NextRequest } from "next/server"
 
-export async function GET() {
+export async function GET(request: NextRequest) {
+	const ip = getClientIp(request.headers)
+	const rateLimit = checkRateLimit(`categories:${ip}`, { windowMs: 60_000, limit: 60 })
+	if (!rateLimit.allowed) return apiRateLimited(Math.max(1, Math.ceil((rateLimit.resetAt - Date.now()) / 1000)))
+
 	const categories = await listCategories()
 	return apiSuccess(categories)
 }
