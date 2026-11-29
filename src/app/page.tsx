@@ -38,6 +38,7 @@ type QuickLink = {
 }
 
 const quickLinks: QuickLink[] = [
+	{ label: "AI Agent Builders", href: "/ai-agent-builders" },
 	{ label: "AI Assistants", href: "/ai-assistants" },
 	{ label: "Automation", href: "/automation" },
 	{ label: "AI Tools", href: "/tools" },
