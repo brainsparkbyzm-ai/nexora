@@ -8,8 +8,9 @@ export async function GET(request: NextRequest) {
 	const rateLimit = checkRateLimit(`search:${ip}`, { windowMs: 10_000, limit: 20 })
 	if (!rateLimit.allowed) return apiRateLimited(Math.max(1, Math.ceil((rateLimit.resetAt - Date.now()) / 1000)))
 
-	const query = request.nextUrl.searchParams.get("q") ?? ""
-	if (query.trim().length < 2) return apiSuccess({ items: [] })
+	const query = (request.nextUrl.searchParams.get("q") ?? "").trim()
+	if (query.length > 120) return apiError("Search query must be 120 characters or fewer.", 400)
+	if (query.length < 2) return apiSuccess({ items: [] })
 
 	const pageSize = Math.min(20, Number(request.nextUrl.searchParams.get("pageSize") ?? "6") || 6)
 	const result = await searchContent({ query, type: "all", page: 1, pageSize })
