@@ -1,7 +1,8 @@
 import type { NextRequest } from "next/server"
 import { apiError, apiSuccess } from "@/lib/apiResponse"
 import { requireRole } from "@/lib/auth"
-import { getSiteSettings, upsertSiteSettings } from "@/services/settingsService"\nimport { z } from "zod"
+import { getSiteSettings, upsertSiteSettings } from "@/services/settingsService"
+import { z } from "zod"
 
 export async function GET() {
 	const settings = await getSiteSettings()
