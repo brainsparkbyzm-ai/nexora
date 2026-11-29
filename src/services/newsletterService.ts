@@ -89,12 +89,14 @@ export async function subscribeToNewsletter(
 
 	await newsletterRepo.createSubscriber(email)
 
+	let welcomeEmailSent = false
 	try {
-		await sendEmail({
+		const delivery = await sendEmail({
 			to: email,
 			subject: "Welcome to NEXORA",
 			html: newsletterWelcomeEmail(firstName, unsubscribeUrl.toString()),
 		})
+		welcomeEmailSent = delivery.ok
 	} catch {
 		// Email delivery failure must not fail signup.
 	}
@@ -106,7 +108,9 @@ export async function subscribeToNewsletter(
 
 	return {
 		success: true,
-		message: "You're subscribed! Check your inbox for a welcome email.",
+		message: welcomeEmailSent
+			? "You're subscribed! Check your inbox for a welcome email."
+			: "You're subscribed, but the welcome email could not be sent. Please try again later.",
 	}
 }
 
