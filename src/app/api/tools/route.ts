@@ -1,18 +1,23 @@
 import type { NextRequest } from "next/server"
-import { apiError, apiSuccess } from "@/lib/apiResponse"
+import { apiError, apiRateLimited, apiSuccess } from "@/lib/apiResponse"
+import { checkRateLimit, getClientIp } from "@/lib/rateLimit"
 import { requireRole } from "@/lib/auth"
 import { listToolsDirectory } from "@/services/toolService"
 import { prisma } from "@/lib/prisma"
 import { slugify } from "@/lib/utils"
 
 export async function GET(request: NextRequest) {
+	const ip = getClientIp(request.headers)
+	const rateLimit = checkRateLimit(`tools-directory:${ip}`, { windowMs: 60_000, limit: 60 })
+	if (!rateLimit.allowed) return apiRateLimited(Math.max(1, Math.ceil((rateLimit.resetAt - Date.now()) / 1000)))
+
 	const params = request.nextUrl.searchParams
 
 	const result = await listToolsDirectory({
 		categorySlug: params.get("category") ?? undefined,
 		featuredOnly: params.get("featured") === "true",
-		page: Number(params.get("page") ?? "1") || 1,
-		pageSize: Math.min(50, Number(params.get("pageSize") ?? "20") || 20),
+		page: Math.min(1000, Math.max(1, Number(params.get("page") ?? "1") || 1)),
+		pageSize: Math.min(50, Math.max(1, Number(params.get("pageSize") ?? "20") || 20)),
 	})
 
 	return apiSuccess(result)
