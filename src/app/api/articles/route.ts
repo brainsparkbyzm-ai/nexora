@@ -1,6 +1,6 @@
 import type { NextRequest } from "next/server"
 import { apiError, apiSuccess } from "@/lib/apiResponse"
-import { requireRole } from "@/lib/auth"
+import { getCurrentUser, requireRole } from "@/lib/auth"
 import { listArticles } from "@/repositories/articleRepository"
 import {
 	createArticle,
@@ -8,24 +8,18 @@ import {
 } from "@/services/articleService"
 
 export async function GET(request: NextRequest) {
+	const user = await getCurrentUser()
 	const params = request.nextUrl.searchParams
-	const requestedStatus = params.get("status")
-	let status: "PUBLISHED" | "DRAFT" | "ARCHIVED" = "PUBLISHED"
-
-	if (requestedStatus && requestedStatus !== "PUBLISHED") {
-		const session = await requireRole("ADMIN")
-		if (!session) return apiError("Unauthorized. Admin role is required.", 401)
-		if (requestedStatus !== "DRAFT" && requestedStatus !== "ARCHIVED") {
-			return apiError("Invalid article status.", 400)
-		}
-		status = requestedStatus
-	}
+	const status = user ? (params.get("status") as any) : "PUBLISHED"
 
 	const result = await listArticles({
-		status,
-		categorySlug: params.get("category")?.slice(0, 100) ?? undefined,
-		page: Math.min(1000, Math.max(1, Number(params.get("page") ?? "1") || 1)),
-		pageSize: Math.min(50, Math.max(1, Number(params.get("pageSize") ?? "20") || 20)),
+		status: status ?? undefined,
+		categorySlug: params.get("category") ?? undefined,
+		page: Number(params.get("page") ?? "1") || 1,
+		pageSize: Math.min(
+			50,
+			Number(params.get("pageSize") ?? "20") || 20,
+		),
 	})
 
 	return apiSuccess(result)
