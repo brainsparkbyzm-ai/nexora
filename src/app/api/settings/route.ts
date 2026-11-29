@@ -13,7 +13,7 @@ const settingsSchema = z.object({
 	description: z.string().max(500).optional(),
 	defaultSeoTitle: z.string().max(70).optional(),
 	defaultSeoDescription: z.string().max(200).optional(),
-	socialLinks: z.record(z.string(), z.string().url().max(2048)).optional(),
+	socialLinks: z.record(z.string(), z.string().url().max(2048).refine((value) => value.startsWith("https://") || value.startsWith("http://"))).refine((value) => Object.keys(value).length <= 20).optional(),
 	newsletterEnabled: z.boolean().optional(),
 	adsEnabled: z.boolean().optional(),
 	affiliateEnabled: z.boolean().optional(),
