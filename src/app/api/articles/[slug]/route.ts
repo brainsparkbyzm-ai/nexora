@@ -16,7 +16,7 @@ type RouteContext = { params: Promise<{ slug: string }> }
 
 export async function GET(request: NextRequest, { params }: RouteContext) {
 	const { slug } = await params
-	const limited = enforceRequestRateLimit(request, `api-article-detail:${slug.slice(0, 120)}`, { windowMs: 60_000, limit: 30 })
+	const limited = enforceRequestRateLimit(request, "api-article-detail", { windowMs: 60_000, limit: 30 })
 	if (limited) return limited
 
 	const article = await getArticleForReading(slug)
