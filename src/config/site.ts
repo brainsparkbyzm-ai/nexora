@@ -108,7 +108,6 @@ export const siteConfig = {
 export const primaryNav: NavItem[] = [
 	{ label: "All Articles", href: "/articles" },
 	{ label: "AI Assistants", href: "/ai-assistants" },
-	{ label: "Agent Builders", href: "/ai-agent-builders" },
 	{ label: "Automation", href: "/automation" },
 	{ label: "AI Tools", href: "/tools" },
 	{ label: "AI Writing", href: "/ai-writing" },
@@ -118,6 +117,7 @@ export const primaryNav: NavItem[] = [
 
 export const mobileNav: NavItem[] = [
 	...primaryNav,
+	{ label: "Agent Builders", href: "/ai-agent-builders" },
 	{ label: "AI Image", href: "/ai-image" },
 	{ label: "About", href: "/about" },
 ]
