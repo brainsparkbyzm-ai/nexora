@@ -1,11 +1,11 @@
 import "@/styles/globals.css"
 import "@/styles/responsive-polish.css"
 import type { Metadata } from "next"
-import Script from "next/script"
 
 import { Header } from "@/components/layout/Header"
 import { Footer } from "@/components/layout/Footer"
 import CookieConsent from "@/components/monetization/CookieConsent"
+import { ConsentGatedAdSense } from "@/components/monetization/ConsentGatedAdSense"
 
 import { siteConfig } from "@/config/site"
 import {
