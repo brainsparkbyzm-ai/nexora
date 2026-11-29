@@ -19,8 +19,8 @@ export type SubscribeResult = {
 
 function getUnsubscribeSecret() {
 	const secret = process.env.AUTH_SECRET
-	if (!secret || secret.length < 32) {
-		throw new Error("AUTH_SECRET must contain at least 32 characters to sign newsletter unsubscribe links.")
+	if (!secret || secret.length < 16) {
+		throw new Error("AUTH_SECRET must contain at least 16 characters to sign newsletter unsubscribe links.")
 	}
 	return secret
 }
@@ -77,11 +77,13 @@ export async function subscribeToNewsletter(
 		}
 	}
 
-	await newsletterRepo.createSubscriber(email)
-
+	// Validate signing configuration before persisting a new subscription.
+	// The application session system uses the same 16-character minimum.
 	const token = createUnsubscribeToken(email)
 	const unsubscribeUrl = new URL("/api/newsletter/unsubscribe", siteConfig.url)
 	unsubscribeUrl.searchParams.set("token", token)
+
+	await newsletterRepo.createSubscriber(email)
 
 	try {
 		await sendEmail({
