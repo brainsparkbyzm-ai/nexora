@@ -1,19 +1,36 @@
 import type { NextRequest } from "next/server"
 import { apiError, apiSuccess } from "@/lib/apiResponse"
-import { getCurrentUser, requireRole } from "@/lib/auth"
+import { requireRole } from "@/lib/auth"
 import { listArticles } from "@/repositories/articleRepository"
 import {
 	createArticle,
 	type CreateArticleInput,
 } from "@/services/articleService"
 
+const allowedStatuses = ["DRAFT", "PUBLISHED", "ARCHIVED"] as const
+
 export async function GET(request: NextRequest) {
-	const user = await getCurrentUser()
 	const params = request.nextUrl.searchParams
-	const status = user ? (params.get("status") as any) : "PUBLISHED"
+	const requestedStatus = params.get("status")
+	let status: (typeof allowedStatuses)[number] = "PUBLISHED"
+
+	if (requestedStatus !== null) {
+		if (!allowedStatuses.includes(requestedStatus as (typeof allowedStatuses)[number])) {
+			return apiError("Invalid article status.", 400)
+		}
+
+		// Non-public article states must never be exposed to ordinary
+		// authenticated users. Only an administrator may request them.
+		const session = await requireRole("ADMIN")
+		if (!session) {
+			return apiError("Unauthorized. Admin role is required to view non-public articles.", 401)
+		}
+
+		status = requestedStatus as (typeof allowedStatuses)[number]
+	}
 
 	const result = await listArticles({
-		status: status ?? undefined,
+		status,
 		categorySlug: params.get("category") ?? undefined,
 		page: Number(params.get("page") ?? "1") || 1,
 		pageSize: Math.min(
