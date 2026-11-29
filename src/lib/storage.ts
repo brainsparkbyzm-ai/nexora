@@ -31,7 +31,13 @@ export async function uploadMedia(input: {
 	contentType: string
 	filename: string
 }): Promise<{ key: string; url: string }> {
-	const extension = input.filename.split(".").pop() || "bin"
+	const extensionByMime: Record<string, string> = {
+		"image/jpeg": "jpg",
+		"image/png": "png",
+		"image/webp": "webp",
+		"image/avif": "avif",
+	}
+	const extension = extensionByMime[input.contentType] ?? "bin"
 	const key = `uploads/${new Date().getFullYear()}/${nanoid(12)}.${extension}`
 
 	await getClient().send(
@@ -66,7 +72,6 @@ export const ALLOWED_MEDIA_MIME_TYPES = [
 	"image/png",
 	"image/webp",
 	"image/avif",
-	"image/svg+xml",
 ] as const
 
 export const MAX_UPLOAD_BYTES = 10 * 1024 * 1024 // 10MB
