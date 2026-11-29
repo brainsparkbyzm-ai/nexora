@@ -14,10 +14,10 @@ export async function GET(request: NextRequest) {
 	const params = request.nextUrl.searchParams
 
 	const result = await listToolsDirectory({
-		categorySlug: params.get("category") ?? undefined,
+		categorySlug: params.get("category")?.slice(0, 100) ?? undefined,
 		featuredOnly: params.get("featured") === "true",
-		page: Math.min(1000, Math.max(1, Number(params.get("page") ?? "1") || 1)),
-		pageSize: Math.min(50, Math.max(1, Number(params.get("pageSize") ?? "20") || 20)),
+		page: Math.min(1000, Math.max(1, Math.floor(Number(params.get("page") ?? "1") || 1))),
+		pageSize: Math.min(50, Math.max(1, Math.floor(Number(params.get("pageSize") ?? "20") || 20))),
 	})
 
 	return apiSuccess(result)
