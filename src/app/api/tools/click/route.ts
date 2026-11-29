@@ -17,7 +17,7 @@ export async function POST(request: NextRequest) {
 	const toolId = typeof (body as { toolId?: unknown })?.toolId === "string" ? (body as { toolId: string }).toolId : ""
 	const source = typeof (body as { source?: unknown })?.source === "string" ? (body as { source: string }).source : undefined
 	if (!toolId || toolId.length > 128 || !/^[A-Za-z0-9_-]+$/.test(toolId)) return apiError("A valid toolId is required.", 400)
-	if (source !== undefined && (source.length > 80 || /[\\r\\n\\0]/.test(source))) return apiError("Invalid click source.", 400)
+	if (source !== undefined && (source.length > 80 || /[\r\n\0]/.test(source))) return apiError("Invalid click source.", 400)
 
 	await resolveAffiliateClick(toolId, source)
 	return apiSuccess({ status: "tracked" })
