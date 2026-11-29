@@ -1,5 +1,5 @@
 import type { NextRequest } from "next/server"
-import { apiError, apiSuccess } from "@/lib/apiResponse"
+import { apiError, apiRateLimited, apiSuccess } from "@/lib/apiResponse"\nimport { checkRateLimit, getClientIp } from "@/lib/rateLimit"
 import {
 	isValidUnsubscribeToken,
 	unsubscribeFromNewsletterToken,
@@ -18,7 +18,7 @@ function htmlPage(title: string, message: string, token?: string, status = 200) 
 
 export async function GET(request: NextRequest) {
 	const token = request.nextUrl.searchParams.get("token")
-	if (!token || !isValidUnsubscribeToken(token)) {
+	if (!token || token.length > 1024 || !isValidUnsubscribeToken(token)) {
 		return htmlPage("Invalid unsubscribe link", "This link is invalid. You can contact NEXORA if you need help.", undefined, 400)
 	}
 
@@ -45,7 +45,7 @@ export async function POST(request: NextRequest) {
 		return apiError("Invalid unsubscribe request.", 400)
 	}
 
-	if (!token) return apiError("A valid unsubscribe token is required.", 400)
+	if (!token || token.length > 1024) return apiError("A valid unsubscribe token is required.", 400)
 	const result = await unsubscribeFromNewsletterToken(token)
 	if (!result.success) return apiError("This unsubscribe link is invalid.", 400)
 
