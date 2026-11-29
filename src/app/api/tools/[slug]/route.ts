@@ -7,7 +7,7 @@ export async function GET(
     { params }: { params: Promise<{ slug: string }> },
 ) {
     const { slug } = await params
-    const limited = enforceRequestRateLimit(request, `api-tool:${slug.slice(0, 100)}`, { windowMs: 60_000, limit: 30 })
+    const limited = enforceRequestRateLimit(request, "api-tool-detail", { windowMs: 60_000, limit: 30 })
     if (limited) return limited
 
     const tool = await getToolReview(slug)
