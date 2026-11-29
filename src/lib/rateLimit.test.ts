@@ -2,7 +2,9 @@ import { afterEach, describe, expect, it, vi } from "vitest"
 import { checkRateLimit, getClientIp } from "./rateLimit"
 
 describe("checkRateLimit", () => {
-  afterEach(() => vi.useRealTimers())
+  afterEach(() => {
+    vi.useRealTimers()
+  })
 
   it("allows requests up to the configured limit and blocks the next one", () => {
     vi.useFakeTimers()
