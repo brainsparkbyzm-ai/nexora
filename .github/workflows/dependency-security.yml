@@ -23,6 +23,8 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - name: Regenerate lockfile for updated direct versions
+        run: npm install --package-lock-only --ignore-scripts --no-fund
       - name: Apply non-breaking security fixes
         run: npm audit fix --ignore-scripts --no-fund || true
       - name: Install updated lockfile exactly
