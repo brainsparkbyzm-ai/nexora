@@ -51,7 +51,7 @@ export type ToolReviewViewModel = {
 	}
 	reviewBodyHtml: string | null
 	faq: FaqItem[]
-	lastReviewed: Date
+	profileUpdatedAt: Date
 	alternatives: ToolCardData[]
 	relatedArticles: ArticleCardData[]
 }
@@ -117,8 +117,7 @@ export async function getToolReview(
 		reviewBodyHtml: null,
 		faq: [],
 
-		lastReviewed:
-			tool.lastReviewedAt ?? tool.updatedAt,
+		profileUpdatedAt: tool.updatedAt,
 
 		alternatives: alternatives.map(
 			(alt): ToolCardData => ({
