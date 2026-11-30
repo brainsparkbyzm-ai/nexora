@@ -48,11 +48,14 @@ const siteUrl =
 const normalizedSiteUrl = (() => {
 	try {
 		const url = new URL(siteUrl)
-		// Production serves the www hostname; normalize the apex host so
-		// canonicals, sitemap entries, robots.txt and structured data agree.
-		if (url.hostname.toLowerCase() === "nexorahub.space") {
-			url.hostname = "www.nexorahub.space"
-		}
+		// NEXORA has one public canonical origin. Never leak a Vercel preview,
+		// apex alias, or custom environment host into sitemaps and JSON-LD.
+		url.protocol = "https:"
+		url.hostname = "www.nexorahub.space"
+		url.port = ""
+		url.pathname = "/"
+		url.search = ""
+		url.hash = ""
 		return url.toString().replace(/\/$/, "")
 	} catch {
 		return "https://www.nexorahub.space"
