@@ -1,4 +1,5 @@
 import type { NextRequest } from "next/server"
+import { matchesImageSignature } from "@/lib/mediaValidation"
 import {
 	apiError,
 	apiSuccess,
@@ -80,10 +81,14 @@ export async function POST(request: NextRequest) {
 		)
 	}
 
+	if (alt.length > 300) return apiError("Alt text must be 300 characters or fewer.", 400)
+	if (file.name.length > 255) return apiError("File name is too long.", 400)
+
 	try {
-		const buffer = Buffer.from(
-			await file.arrayBuffer(),
-		)
+		const buffer = Buffer.from(await file.arrayBuffer())
+		if (!matchesImageSignature(file.type, buffer)) {
+			return apiError("The file contents do not match the selected image type.", 415)
+		}
 
 		const uploaded = await uploadMedia({
 			buffer,
