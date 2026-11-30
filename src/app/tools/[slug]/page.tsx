@@ -92,7 +92,7 @@ export default async function ToolReviewPage({ params }: Props) {
 				}}
 			/>
 
-			<main className="mx-auto w-full max-w-hero px-4">
+			<div className="mx-auto w-full max-w-hero px-4">
 				{/* Breadcrumb-style context */}
 				<div className="mb-8 flex flex-wrap items-center gap-2 text-caption text-nexora-muted">
 					<span>AI Tools</span>
@@ -405,7 +405,7 @@ export default async function ToolReviewPage({ params }: Props) {
 						</div>
 					</aside>
 				</div>
-			</main>
+			</div>
 		</div>
 	)
 }
