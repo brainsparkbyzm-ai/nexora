@@ -252,8 +252,8 @@ export default async function ToolReviewPage({ params }: Props) {
 							</section>
 						) : null}
 
-						{/* Review */}
-						{tool.reviewBodyHtml ? (
+						{/* Editorial review */}
+						{tool.reviewSummary || tool.reviewBodyHtml ? (
 							<section className="nexora-glass rounded-card border border-nexora-border p-6 sm:p-8">
 								<div className="mb-7">
 									<span className="text-caption font-semibold uppercase tracking-[0.14em] text-nexora-turquoise">
@@ -265,14 +265,19 @@ export default async function ToolReviewPage({ params }: Props) {
 									</h2>
 								</div>
 
-								<div
-									className="prose-nexora"
-									dangerouslySetInnerHTML={{
-										__html: sanitizeHtml(
-											tool.reviewBodyHtml,
-										),
-									}}
-								/>
+								{tool.reviewSummary ? (
+									<p className="mb-5 text-body leading-7 text-nexora-muted">
+										{tool.reviewSummary}
+									</p>
+								) : null}
+								{tool.reviewBodyHtml ? (
+									<div
+										className="prose-nexora"
+										dangerouslySetInnerHTML={{
+											__html: sanitizeHtml(tool.reviewBodyHtml),
+										}}
+									/>
+								) : null}
 							</section>
 						) : null}
 
