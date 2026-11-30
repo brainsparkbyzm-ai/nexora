@@ -51,7 +51,7 @@ export async function listTools(filter: {
 	const [items, total] = await Promise.all([
 		prisma.tool.findMany({
 			where,
-			include: toolWithRelations,
+			include: { category: true },
 			orderBy: {
 				name: "asc",
 			},
