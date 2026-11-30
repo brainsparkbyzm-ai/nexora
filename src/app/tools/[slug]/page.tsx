@@ -5,7 +5,7 @@ import { AffiliateButton } from "@/components/tools/AffiliateButton"
 import { ToolCard } from "@/components/tools/ToolCard"
 import { ArticleGrid } from "@/components/article/ArticleGrid"
 
-import { formatRating, formatDate } from "@/lib/utils"
+import { formatDate } from "@/lib/utils"
 import { getToolReview } from "@/services/toolService"
 import {
 	buildMetadata,
@@ -47,8 +47,6 @@ export default async function ToolReviewPage({ params }: Props) {
 	if (!tool) {
 		notFound()
 	}
-
-	const rating = formatRating(tool.rating)
 
 	return (
 		<div className="nexora-page relative min-h-screen overflow-hidden pb-24 pt-8 sm:pt-12">
@@ -140,22 +138,6 @@ export default async function ToolReviewPage({ params }: Props) {
 											{tool.description}
 										</p>
 									</div>
-
-									{rating ? (
-										<div className="shrink-0 rounded-card border border-nexora-vanilla/20 bg-nexora-vanilla/5 px-5 py-4 text-center shadow-glow">
-											<div className="text-caption uppercase tracking-wide text-nexora-muted">
-												NEXORA Score
-											</div>
-
-											<div className="mt-1 text-h3 font-bold text-nexora-vanilla">
-												★ {rating}
-												<span className="text-small font-medium text-nexora-muted">
-													{" "}
-													/ 5
-												</span>
-											</div>
-										</div>
-									) : null}
 								</div>
 
 								{tool.bestFor ? (
@@ -372,9 +354,9 @@ export default async function ToolReviewPage({ params }: Props) {
 						{/* Review metadata */}
 						<div className="mt-8 rounded-card border border-nexora-border bg-nexora-surface/20 px-5 py-4">
 							<p className="text-caption leading-6 text-nexora-muted-2">
-								Last reviewed{" "}
+								Profile record updated{" "}
 								<span className="text-nexora-muted">
-									{formatDate(tool.lastReviewed)}
+									{formatDate(tool.profileUpdatedAt)}
 								</span>
 								. This editorial summary is not a claim of independent hands-on testing. Features and pricing may change; confirm current details with the provider.
 							</p>
