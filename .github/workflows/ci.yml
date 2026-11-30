@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
@@ -38,29 +38,11 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: npm
-      - name: Refresh package lock for Prisma 7
-        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
-      - name: Commit refreshed lockfile to this PR branch
-        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'security/prisma7-migration-2026-11-30'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add package-lock.json
-          if git diff --cached --quiet; then
-            echo "Lockfile already current."
-          else
-            git commit -m "ci: refresh lockfile for Prisma 7"
-            git fetch origin "${GITHUB_HEAD_REF}"
-            git merge --no-edit "origin/${GITHUB_HEAD_REF}"
-            git push origin "HEAD:${GITHUB_HEAD_REF}"
-          fi
       - name: Install dependencies
         run: npm ci
       - name: Generate Prisma Client
@@ -72,11 +54,11 @@ jobs:
         run: |
           npm audit --json > npm-audit.json || true
           node -e 'const a=require("./npm-audit.json"); console.log("All dependency audit totals:", JSON.stringify(a.metadata?.vulnerabilities ?? {})); for (const [name, item] of Object.entries(a.vulnerabilities ?? {})) console.log(name + " | " + item.severity + " | range=" + item.range + " | fix=" + JSON.stringify(item.fixAvailable))'
-          npm audit --omit=dev --json > npm-audit-production.json || true
+          npm audit --omit=dev --omit=peer --json > npm-audit-production.json || true
           node -e 'const a=require("./npm-audit-production.json"); console.log("Production dependency audit totals:", JSON.stringify(a.metadata?.vulnerabilities ?? {})); for (const [name, item] of Object.entries(a.vulnerabilities ?? {})) console.log("PROD " + name + " | " + item.severity + " | range=" + item.range + " | fix=" + JSON.stringify(item.fixAvailable))'
       - name: Block critical production vulnerabilities
         run: |
-          node -e 'const a=require("./npm-audit-production.json"); if (!a.metadata?.vulnerabilities) throw new Error("Production audit report is missing"); const n=a.metadata.vulnerabilities.critical ?? 0; if (n > 0) throw new Error("Production dependencies contain " + n + " critical vulnerabilities"); console.log("No critical production vulnerabilities.")'
+          node -e 'const a=require("./npm-audit-production.json"); if (!a.metadata?.vulnerabilities) throw new Error("Production audit report is missing"); const high=a.metadata.vulnerabilities.high ?? 0; const critical=a.metadata.vulnerabilities.critical ?? 0; if (high + critical > 0) throw new Error("Production dependencies contain " + high + " high and " + critical + " critical vulnerabilities"); console.log("No high or critical production runtime vulnerabilities.")'
       - name: Type check
         run: npm run typecheck
       - name: Run tests
