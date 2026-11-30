@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - security/dependency-patches-2026-11-29
+  pull_request:
+    branches:
+      - main
 
 permissions:
   contents: write
