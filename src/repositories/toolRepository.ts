@@ -3,6 +3,7 @@ import { Prisma } from "@prisma/client"
 
 const toolWithRelations = {
 	category: true,
+	review: true,
 } satisfies Prisma.ToolInclude
 
 export type ToolWithRelations = Prisma.ToolGetPayload<{
