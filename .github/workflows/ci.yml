@@ -16,9 +16,25 @@ concurrency:
 jobs:
   validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: ci
+          POSTGRES_PASSWORD: ci
+          POSTGRES_DB: nexora
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U ci -d nexora"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
     env:
       DATABASE_URL: postgresql://ci:ci@127.0.0.1:5432/nexora?schema=public
+      AUTH_SECRET: ci-only-secret-at-least-32-characters-long
+      NEXT_PUBLIC_SITE_URL: https://www.nexorahub.space
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -31,6 +47,8 @@ jobs:
         run: npm ci
       - name: Generate Prisma Client
         run: npx prisma generate
+      - name: Prepare isolated CI database
+        run: npx prisma db push --skip-generate
       - name: Audit dependency vulnerabilities
         continue-on-error: true
         run: |
@@ -42,3 +60,5 @@ jobs:
         run: npm run typecheck
       - name: Run tests
         run: npm test -- --passWithNoTests
+      - name: Production build
+        run: npm run build
