@@ -20,7 +20,7 @@ export async function findSubscriberByEmail(email: string) {
 }
 
 export async function unsubscribeSubscriber(email: string) {
-	return prisma.newsletterSubscriber.delete({
+	return prisma.newsletterSubscriber.deleteMany({
 		where: {
 			email,
 		},
@@ -34,4 +34,3 @@ export async function listSubscribers() {
 		},
 	})
 }
-
