@@ -17,6 +17,14 @@ describe("sanitizeHtml", () => {
 		expect(html).toContain('alt="Example"')
 	})
 
+	it("removes third-party iframe embeds from editorial content", () => {
+		const html = sanitizeHtml('<iframe src="https://attacker.example/embed" allow="camera; microphone"></iframe><p>Safe text</p>')
+
+		expect(html).not.toContain("<iframe")
+		expect(html).not.toContain("attacker.example")
+		expect(html).toContain("<p>Safe text</p>")
+	})
+
 	it("rejects javascript URLs in links", () => {
 		const html = sanitizeHtml('<a href="javascript:alert(1)">Open link</a>')
 
