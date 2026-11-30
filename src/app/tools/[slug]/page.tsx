@@ -12,6 +12,7 @@ import {
 	breadcrumbSchema,
 	softwareApplicationSchema,
 	faqSchema,
+	serializeJsonLd,
 } from "@/lib/seo"
 import { sanitizeHtml } from "@/lib/sanitize"
 
@@ -67,7 +68,7 @@ export default async function ToolReviewPage({ params }: Props) {
 			<script
 				type="application/ld+json"
 				dangerouslySetInnerHTML={{
-					__html: JSON.stringify([
+					__html: serializeJsonLd([
 						breadcrumbSchema([
 							{
 								name: "Home",
