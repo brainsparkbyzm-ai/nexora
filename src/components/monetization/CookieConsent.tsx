@@ -34,7 +34,21 @@ export default function CookieConsent() {
 	}, [])
 
 	function saveConsent(choice: ConsentChoice) {
+		let previousChoice: ConsentChoice | null = null
+		let savedSuccessfully = false
+
 		try {
+			const previous = localStorage.getItem(CONSENT_KEY)
+			if (previous) {
+				const parsed = JSON.parse(previous)
+				if (
+					parsed?.version === CONSENT_VERSION &&
+					(parsed?.choice === "accepted" || parsed?.choice === "rejected")
+				) {
+					previousChoice = parsed.choice
+				}
+			}
+
 			localStorage.setItem(
 				CONSENT_KEY,
 				JSON.stringify({
@@ -43,6 +57,7 @@ export default function CookieConsent() {
 					timestamp: new Date().toISOString(),
 				}),
 			)
+			savedSuccessfully = true
 		} catch {
 			// Consent UI must never break the website.
 		}
@@ -56,6 +71,11 @@ export default function CookieConsent() {
 				detail: { choice },
 			}),
 		)
+
+		// Reload after withdrawal so an already-loaded advertising script stops running.
+		if (savedSuccessfully && previousChoice === "accepted" && choice === "rejected") {
+			window.location.reload()
+		}
 	}
 
 	if (!visible) {
