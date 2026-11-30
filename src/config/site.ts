@@ -51,6 +51,8 @@ const normalizedSiteUrl = (() => {
 		url.protocol = "https:"
 		url.hostname = "www.nexorahub.space"
 		url.port = ""
+		url.username = ""
+		url.password = ""
 		url.pathname = "/"
 		url.search = ""
 		url.hash = ""
