@@ -20,6 +20,8 @@ export function buildMetadata(input: SeoInput): Metadata {
 	url.protocol = "https:"
 	url.hostname = "www.nexorahub.space"
 	url.port = ""
+	url.username = ""
+	url.password = ""
 
 	const canonicalUrl = url.toString()
 	const image = input.image ?? siteConfig.seoDefaults.defaultOgImage
