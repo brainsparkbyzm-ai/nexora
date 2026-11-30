@@ -127,9 +127,10 @@ export async function listAlternativeTools(
 			category: true,
 		},
 		take: Math.max(1, limit),
-		orderBy: {
-			rating: "desc",
-		},
+		orderBy: [
+			{ featured: "desc" },
+			{ name: "asc" },
+		],
 	})
 }
 
