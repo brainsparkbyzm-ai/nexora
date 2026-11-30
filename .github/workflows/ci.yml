@@ -44,7 +44,7 @@ jobs:
           node-version: 24
           cache: npm
       - name: Refresh package lock for CI adapter
-        run: npm install --package-lock-only --ignore-scripts
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
       - name: Upload generated package lock
         uses: actions/upload-artifact@v4
         with:
