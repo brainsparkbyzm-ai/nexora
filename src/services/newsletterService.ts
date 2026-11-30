@@ -1,5 +1,5 @@
 import { createCipheriv, createDecipheriv, createHash, randomBytes } from "node:crypto"
-import { z } from "zod"
+import { z } from "zod/v3"
 import * as newsletterRepo from "@/repositories/newsletterRepository"
 import { sendEmail, newsletterWelcomeEmail } from "@/lib/email"
 import { track } from "@/lib/analytics"
