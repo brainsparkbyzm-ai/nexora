@@ -1,25 +1,46 @@
 import { isIP } from "node:net"
 
 /**
- * Best-effort fixed-window limiter. In-memory state is per server instance;
- * production deployments with multiple instances should use a shared store.
+ * Best-effort fixed-window limiter. State is local to each server instance;
+ * production deployments with multiple instances must use a shared store.
  */
 type Bucket = { count: number; resetAt: number }
 
 const buckets = new Map<string, Bucket>()
-const MAX_BUCKETS_BEFORE_CLEANUP = 10_000
+const MAX_BUCKETS = 10_000
+let callsSinceCleanup = 0
 
 export type RateLimitResult = { allowed: boolean; remaining: number; resetAt: number }
+
+function pruneBuckets(now: number) {
+  for (const [bucketKey, bucket] of buckets) {
+    if (bucket.resetAt <= now) buckets.delete(bucketKey)
+  }
+
+  // Keep memory bounded even during sustained high-cardinality traffic.
+  // Oldest buckets are discarded first; shared storage is still required
+  // for consistent limits across serverless instances.
+  if (buckets.size >= MAX_BUCKETS) {
+    const toRemove = Math.max(1, Math.ceil(MAX_BUCKETS * 0.1))
+    let removed = 0
+    for (const bucketKey of buckets.keys()) {
+      buckets.delete(bucketKey)
+      removed += 1
+      if (removed >= toRemove) break
+    }
+  }
+}
 
 export function checkRateLimit(
   key: string,
   options: { limit: number; windowMs: number },
 ): RateLimitResult {
   const now = Date.now()
-  if (buckets.size > MAX_BUCKETS_BEFORE_CLEANUP) {
-    for (const [bucketKey, bucket] of buckets) {
-      if (bucket.resetAt <= now) buckets.delete(bucketKey)
-    }
+
+  callsSinceCleanup += 1
+  if (callsSinceCleanup >= 128 || buckets.size >= MAX_BUCKETS) {
+    callsSinceCleanup = 0
+    pruneBuckets(now)
   }
 
   const existing = buckets.get(key)
@@ -38,9 +59,8 @@ export function checkRateLimit(
 }
 
 /**
- * Only trust edge-provided client IP headers. X-Forwarded-For is deliberately
- * ignored because clients can spoof its left-most value and proxy chains make
- * selecting an address ambiguous.
+ * Trust only edge-provided client IP headers. X-Forwarded-For is ignored
+ * because its left-most value can be supplied by the client.
  */
 export function getClientIp(headers: Headers): string {
   const candidate = headers.get("cf-connecting-ip")?.trim()
