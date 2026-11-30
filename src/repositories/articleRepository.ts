@@ -8,6 +8,12 @@ type ArticleStatus = NonNullable<Prisma.ArticleWhereInput["status"]>
  * Services and API routes call these functions instead of prisma.article.* directly.
  */
 
+const canonicalArticleRedirectSlugs = [
+	"chatgpt-review-2026-is-chatgpt-still-worth-paying-for",
+	"zapier-vs-make-vs-n8n-which-automation-platform-is-best",
+	"claude-review-2026-is-it-better-than-chatgpt",
+]
+
 const articleWithRelations = {
 	author: true,
 	category: true,
@@ -77,6 +83,9 @@ export async function listArticles(
 
 	const where: Prisma.ArticleWhereInput = {
 		status: filter.status ?? "PUBLISHED",
+		...((filter.status ?? "PUBLISHED") === "PUBLISHED"
+			? { slug: { notIn: canonicalArticleRedirectSlugs } }
+			: {}),
 	}
 
 	if (filter.categorySlug) {
@@ -167,6 +176,7 @@ export async function listRelatedArticles(
 	const candidates = await prisma.article.findMany({
 		where: {
 			status: "PUBLISHED",
+			slug: { notIn: canonicalArticleRedirectSlugs },
 			id: { not: article.id },
 			OR: [
 				{ categoryId: article.categoryId },
