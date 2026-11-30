@@ -33,14 +33,12 @@ export type HomepageSectionConfig = {
 }
 
 /**
- * Production site URL.
+ * Canonical public origin.
  *
- * Set NEXT_PUBLIC_SITE_URL in your deployment environment.
- * Example:
- * https://your-domain.com
- *
- * The fallback keeps local development and builds from crashing when the
- * environment variable has not been configured yet.
+ * NEXORA has one production hostname: https://www.nexorahub.space.
+ * NEXT_PUBLIC_SITE_URL remains accepted for deployment compatibility, but
+ * its host and path are normalized below so preview URLs cannot become
+ * sitemap, structured-data, or share-link origins.
  */
 const siteUrl =
 	process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://www.nexorahub.space"
