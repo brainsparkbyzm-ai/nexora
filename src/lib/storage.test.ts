@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { isAllowedMediaFile, MAX_UPLOAD_BYTES } from "./storage"
+import { isAllowedMediaFile, MAX_UPLOAD_BYTES } from "./mediaUploadRules"
 
 describe("isAllowedMediaFile", () => {
   it("accepts supported images within the Vercel-safe upload limit", () => {
