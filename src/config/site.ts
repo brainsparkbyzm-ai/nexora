@@ -99,7 +99,7 @@ export const siteConfig = {
 			"NEXORA — AI Agents, Automation & the Future of Work",
 
 		defaultDescription:
-			"In-depth AI agent guides, automation workflows, tool reviews and comparisons for people building the future of work.",
+			"In-depth AI agent guides, automation workflows, software comparisons and practical tool profiles for people building the future of work.",
 
 		defaultOgImage: "/og/default-og.png",
 	},
@@ -198,7 +198,7 @@ export const defaultHomepageSections: HomepageSectionConfig[] = [
 	{
 		key: "toolReviews",
 		enabled: true,
-		title: "AI Tool Reviews",
+		title: "AI Tool Profiles",
 	},
 
 	{
