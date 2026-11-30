@@ -24,7 +24,8 @@ export async function sendEmail(input: SendEmailInput): Promise<{ ok: boolean; e
 	try {
 		switch (provider) {
 			case "resend": {
-				const resend = new Resend(apiKey)
+				// Resend 6 retains the existing emails.send API used by the newsletter service.
+const resend = new Resend(apiKey)
 				const result = await resend.emails.send({ from, to: input.to, subject: input.subject, html: input.html })
 				if (result.error) return { ok: false, error: result.error.message }
 				return { ok: true }
