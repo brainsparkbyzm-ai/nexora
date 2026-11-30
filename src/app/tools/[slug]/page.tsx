@@ -83,9 +83,7 @@ export default async function ToolReviewPage({ params }: Props) {
 								path: `/tools/${tool.slug}`,
 							},
 						]),
-						...(tool.rating != null
-							? [softwareApplicationSchema(tool)]
-							: []),
+						softwareApplicationSchema(tool),
 						...(tool.faq.length > 0
 							? [faqSchema(tool.faq)]
 							: []),
