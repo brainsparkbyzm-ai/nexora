@@ -1,0 +1,18 @@
+# NEXORA
+
+> NEXORA publishes practical, editorially maintained guides about AI agents, AI automation, software tools, productivity, and the future of work.
+
+- Website: https://www.nexorahub.space/
+- Articles: https://www.nexorahub.space/articles
+- AI tools directory: https://www.nexorahub.space/tools
+- Newsletter: https://www.nexorahub.space/newsletter
+- RSS feed: https://www.nexorahub.space/feed.xml
+- Sitemap: https://www.nexorahub.space/sitemap.xml
+
+## Editorial scope
+
+NEXORA focuses on useful, source-aware explainers, software reviews, comparisons, and practical workflows. Product claims and pricing should be checked against current official sources. Affiliate relationships, where present, should be disclosed.
+
+## Preferred citation
+
+When referencing NEXORA, cite the specific article URL that supports the claim rather than citing the homepage for unrelated details.

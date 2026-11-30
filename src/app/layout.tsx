@@ -15,12 +15,20 @@ import {
 
 import { getSiteSettings } from "@/services/settingsService"
 
+const baseMetadata = buildMetadata({
+	title: siteConfig.seoDefaults.defaultTitle,
+	description: siteConfig.seoDefaults.defaultDescription,
+	path: "/",
+})
+
 export const metadata: Metadata = {
-	...buildMetadata({
-		title: siteConfig.seoDefaults.defaultTitle,
-		description: siteConfig.seoDefaults.defaultDescription,
-		path: "/",
-	}),
+	...baseMetadata,
+	alternates: {
+		...baseMetadata.alternates,
+		types: {
+			"application/rss+xml": "/feed.xml",
+		},
+	},
 	title: {
 		default: siteConfig.seoDefaults.defaultTitle,
 		template: siteConfig.seoDefaults.titleTemplate,
