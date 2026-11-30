@@ -2,6 +2,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import Link from "next/link"
 
 type ConsentChoice = "accepted" | "rejected"
 
@@ -96,19 +97,19 @@ export default function CookieConsent() {
 						</p>
 
 						<p className="mt-2 text-sm text-nexora-muted">
-							<a
+							<Link
 								href="/cookies"
 								className="font-medium underline underline-offset-4 hover:opacity-80"
 							>
 								Cookie Policy
-							</a>
+							</Link>
 							{" · "}
-							<a
+							<Link
 								href="/privacy"
 								className="font-medium underline underline-offset-4 hover:opacity-80"
 							>
 								Privacy Policy
-							</a>
+							</Link>
 						</p>
 					</div>
 
