@@ -3,7 +3,7 @@ import type { Metadata } from "next"
 import { ArticleGrid } from "@/components/article/ArticleGrid"
 import { SectionHeader } from "@/components/ui/SectionHeader"
 import { listLatestArticles } from "@/services/articleService"
-import { buildMetadata, breadcrumbSchema } from "@/lib/seo"
+import { buildMetadata, breadcrumbSchema, serializeJsonLd } from "@/lib/seo"
 
 export const revalidate = 300
 
@@ -31,7 +31,7 @@ export default async function ArticlesPage() {
 			<script
 				type="application/ld+json"
 				dangerouslySetInnerHTML={{
-					__html: JSON.stringify(
+					__html: serializeJsonLd(
 						breadcrumbSchema([
 							{ name: "Home", path: "/" },
 							{ name: "Articles", path: "/articles" },
