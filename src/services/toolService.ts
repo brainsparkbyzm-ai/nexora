@@ -99,10 +99,10 @@ export async function getToolReview(
 		description: tool.description,
 		websiteUrl: tool.websiteUrl,
 		pricing: tool.pricing,
-		rating: tool.rating ?? tool.review?.rating ?? null,
+		rating: null,
 
-		pros: parseStringArray(tool.pros ?? tool.review?.pros),
-		cons: parseStringArray(tool.cons ?? tool.review?.cons),
+		pros: parseStringArray(tool.review?.pros ?? tool.pros),
+		cons: parseStringArray(tool.review?.cons ?? tool.cons),
 		bestFor: tool.bestFor,
 		features: parseStringArray(tool.features),
 
