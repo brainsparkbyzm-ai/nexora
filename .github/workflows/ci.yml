@@ -55,6 +55,8 @@ jobs:
             echo "Lockfile already current."
           else
             git commit -m "ci: refresh lockfile for Zod 4"
+            git fetch origin "${GITHUB_HEAD_REF}"
+            git merge --no-edit "origin/${GITHUB_HEAD_REF}"
             git push origin "HEAD:${GITHUB_HEAD_REF}"
           fi
       - name: Install dependencies
