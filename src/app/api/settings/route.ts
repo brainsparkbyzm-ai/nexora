@@ -3,7 +3,7 @@ import { apiError, apiSuccess } from "@/lib/apiResponse"
 import { enforceRequestRateLimit } from "@/lib/requestRateLimit"
 import { requireRole } from "@/lib/auth"
 import { getSiteSettings, upsertSiteSettings } from "@/services/settingsService"
-import { z } from "zod"
+import { z } from "zod/v3"
 
 export async function GET(request: NextRequest) {
 	const limited = enforceRequestRateLimit(request, "api-settings", { windowMs: 60_000, limit: 60 })
