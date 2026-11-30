@@ -1,7 +1,7 @@
 import Link from "next/link"
 import type { Metadata } from "next"
 
-import { buildMetadata, breadcrumbSchema, faqSchema } from "@/lib/seo"
+import { buildMetadata, breadcrumbSchema, faqSchema, serializeJsonLd } from "@/lib/seo"
 
 export const revalidate = 3600
 
@@ -93,7 +93,7 @@ export default function AiAgentBuildersPage() {
     <article className="relative min-h-screen overflow-hidden pb-24 pt-8 sm:pt-12">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }}
       />
 
       <div className="mx-auto flex w-full max-w-content flex-col gap-10 px-4 sm:gap-14">

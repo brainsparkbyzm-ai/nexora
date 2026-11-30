@@ -12,6 +12,7 @@ import {
 	buildMetadata,
 	organizationSchema,
 	websiteSchema,
+	serializeJsonLd,
 } from "@/lib/seo"
 
 import { getSiteSettings } from "@/services/settingsService"
@@ -62,7 +63,7 @@ export default async function RootLayout({
 				<script
 					type="application/ld+json"
 					dangerouslySetInnerHTML={{
-						__html: JSON.stringify(organizationSchema()),
+						__html: serializeJsonLd(organizationSchema()),
 					}}
 				/>
 
@@ -70,7 +71,7 @@ export default async function RootLayout({
 				<script
 					type="application/ld+json"
 					dangerouslySetInnerHTML={{
-						__html: JSON.stringify(websiteSchema()),
+						__html: serializeJsonLd(websiteSchema()),
 					}}
 				/>
 

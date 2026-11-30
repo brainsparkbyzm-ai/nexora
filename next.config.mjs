@@ -1,14 +1,20 @@
 /** @type {import('next').NextConfig} */
+// Vercel preview deployments must never compete with the public production origin.
+const previewNoindexHeaders =
+	process.env.VERCEL_ENV === "preview"
+		? [{ key: "X-Robots-Tag", value: "noindex, nofollow" }]
+		: []
+
 const nextConfig = {
 	reactStrictMode: true,
 
 	serverExternalPackages: [
-	"@prisma/client",
-],
+		"@prisma/client",
+	],
 
 	outputFileTracingIncludes: {
-	"*": ["node_modules/.prisma/client/**/*"],
-},
+		"*": ["node_modules/.prisma/client/**/*"],
+	},
 
 	images: {
 		formats: ["image/avif", "image/webp"],
@@ -66,9 +72,9 @@ const nextConfig = {
 					},
 					{
 						key: "Permissions-Policy",
-						value:
-							"camera=(), microphone=(), geolocation=()",
+						value: "camera=(), microphone=(), geolocation=()",
 					},
+					...previewNoindexHeaders,
 				],
 			},
 			{
@@ -94,7 +100,15 @@ const nextConfig = {
 
 	async redirects() {
 		return [
+			{
+				source: "/:path*",
+				has: [{ type: "host", value: "nexorahub.space" }],
+				destination: "https://www.nexorahub.space/:path*",
+				permanent: true,
+			},
 			{ source: "/articles/chatgpt-review-2026-is-chatgpt-still-worth-paying-for", destination: "/articles/chatgpt-review-2026", permanent: true },
+			{ source: "/articles/zapier-vs-make-vs-n8n-which-automation-platform-is-best", destination: "/articles/zapier-vs-make-vs-n8n", permanent: true },
+			{ source: "/articles/claude-review-2026-is-it-better-than-chatgpt", destination: "/articles/claude-review-2026-better-than-chatgpt", permanent: true },
 			{ source: "/post", destination: "/articles", permanent: true },
 			{ source: "/ai-agents", destination: "/ai-assistants", permanent: true },
 			{ source: "/ai-tools", destination: "/tools", permanent: true },
@@ -106,4 +120,3 @@ const nextConfig = {
 }
 
 export default nextConfig
-

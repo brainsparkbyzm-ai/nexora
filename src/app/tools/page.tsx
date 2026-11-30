@@ -14,7 +14,7 @@ export const revalidate = 600
 export const metadata: Metadata = buildMetadata({
 	title: "AI Tool Directory",
 	description:
-		"Independently reviewed AI agents, automation platforms and productivity tools.",
+		"Explore AI agents, automation platforms and productivity tools. Compare key features, listed pricing, strengths and limitations before visiting providers.",
 	path: "/tools",
 })
 
@@ -107,16 +107,17 @@ export default async function ToolsDirectoryPage({
 							</span>
 
 							<h1 className="nexora-glow-text mt-5 text-h1 text-nexora-text">
-								The Best AI Tools,{" "}
+								Explore AI Tools{" "}
 								<span className="nexora-gradient-text">
-									Reviewed
+									Directory
 								</span>
 							</h1>
 
 							<p className="mx-auto mt-5 max-w-2xl text-body leading-relaxed text-nexora-muted">
-								Independently tested AI agents, automation
-								platforms and productivity software — with
-								clear pros, cons and pricing.
+								Browse AI agents, automation platforms and
+								productivity software with concise product
+								summaries, key features and editorial pros and cons.
+								Plans and pricing can change, so confirm current details with each provider.
 							</p>
 
 							<div className="mx-auto mt-7 h-px w-24 bg-gradient-to-r from-transparent via-nexora-turquoise to-transparent" />

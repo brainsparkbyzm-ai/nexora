@@ -5,13 +5,14 @@ import { AffiliateButton } from "@/components/tools/AffiliateButton"
 import { ToolCard } from "@/components/tools/ToolCard"
 import { ArticleGrid } from "@/components/article/ArticleGrid"
 
-import { formatRating, formatDate } from "@/lib/utils"
+import { formatDate } from "@/lib/utils"
 import { getToolReview } from "@/services/toolService"
 import {
 	buildMetadata,
 	breadcrumbSchema,
 	softwareApplicationSchema,
 	faqSchema,
+	serializeJsonLd,
 } from "@/lib/seo"
 import { sanitizeHtml } from "@/lib/sanitize"
 
@@ -34,7 +35,7 @@ export async function generateMetadata({
 	}
 
 	return buildMetadata({
-		title: `${tool.name} Review — Pricing, Pros & Cons`,
+		title: `${tool.name}: Features, Pricing & Alternatives`,
 		description: tool.description,
 		path: `/tools/${tool.slug}`,
 	})
@@ -47,8 +48,6 @@ export default async function ToolReviewPage({ params }: Props) {
 	if (!tool) {
 		notFound()
 	}
-
-	const rating = formatRating(tool.rating)
 
 	return (
 		<div className="nexora-page relative min-h-screen overflow-hidden pb-24 pt-8 sm:pt-12">
@@ -69,7 +68,7 @@ export default async function ToolReviewPage({ params }: Props) {
 			<script
 				type="application/ld+json"
 				dangerouslySetInnerHTML={{
-					__html: JSON.stringify([
+					__html: serializeJsonLd([
 						breadcrumbSchema([
 							{
 								name: "Home",
@@ -84,9 +83,7 @@ export default async function ToolReviewPage({ params }: Props) {
 								path: `/tools/${tool.slug}`,
 							},
 						]),
-						...(tool.rating != null
-							? [softwareApplicationSchema(tool)]
-							: []),
+						softwareApplicationSchema(tool),
 						...(tool.faq.length > 0
 							? [faqSchema(tool.faq)]
 							: []),
@@ -94,7 +91,7 @@ export default async function ToolReviewPage({ params }: Props) {
 				}}
 			/>
 
-			<main className="mx-auto w-full max-w-hero px-4">
+			<div className="mx-auto w-full max-w-hero px-4">
 				{/* Breadcrumb-style context */}
 				<div className="mb-8 flex flex-wrap items-center gap-2 text-caption text-nexora-muted">
 					<span>AI Tools</span>
@@ -122,7 +119,7 @@ export default async function ToolReviewPage({ params }: Props) {
 							<div className="relative">
 								<div className="mb-5 flex flex-wrap items-center gap-3">
 									<span className="nexora-badge rounded-pill border border-nexora-turquoise/20 bg-nexora-turquoise/5 px-3 py-1.5 text-caption font-semibold uppercase tracking-[0.12em] text-nexora-turquoise">
-										AI Tool Review
+										AI Tool Overview
 									</span>
 
 									<span className="rounded-pill border border-nexora-border bg-nexora-surface/40 px-3 py-1.5 text-caption text-nexora-muted">
@@ -140,22 +137,6 @@ export default async function ToolReviewPage({ params }: Props) {
 											{tool.description}
 										</p>
 									</div>
-
-									{rating ? (
-										<div className="shrink-0 rounded-card border border-nexora-vanilla/20 bg-nexora-vanilla/5 px-5 py-4 text-center shadow-glow">
-											<div className="text-caption uppercase tracking-wide text-nexora-muted">
-												NEXORA Rating
-											</div>
-
-											<div className="mt-1 text-h3 font-bold text-nexora-vanilla">
-												★ {rating}
-												<span className="text-small font-medium text-nexora-muted">
-													{" "}
-													/ 5
-												</span>
-											</div>
-										</div>
-									) : null}
 								</div>
 
 								{tool.bestFor ? (
@@ -270,8 +251,8 @@ export default async function ToolReviewPage({ params }: Props) {
 							</section>
 						) : null}
 
-						{/* Review */}
-						{tool.reviewBodyHtml ? (
+						{/* Editorial review */}
+						{tool.reviewSummary || tool.reviewBodyHtml ? (
 							<section className="nexora-glass rounded-card border border-nexora-border p-6 sm:p-8">
 								<div className="mb-7">
 									<span className="text-caption font-semibold uppercase tracking-[0.14em] text-nexora-turquoise">
@@ -283,14 +264,19 @@ export default async function ToolReviewPage({ params }: Props) {
 									</h2>
 								</div>
 
-								<div
-									className="prose-nexora"
-									dangerouslySetInnerHTML={{
-										__html: sanitizeHtml(
-											tool.reviewBodyHtml,
-										),
-									}}
-								/>
+								{tool.reviewSummary ? (
+									<p className="mb-5 text-body leading-7 text-nexora-muted">
+										{tool.reviewSummary}
+									</p>
+								) : null}
+								{tool.reviewBodyHtml ? (
+									<div
+										className="prose-nexora"
+										dangerouslySetInnerHTML={{
+											__html: sanitizeHtml(tool.reviewBodyHtml),
+										}}
+									/>
+								) : null}
 							</section>
 						) : null}
 
@@ -372,12 +358,11 @@ export default async function ToolReviewPage({ params }: Props) {
 						{/* Review metadata */}
 						<div className="mt-8 rounded-card border border-nexora-border bg-nexora-surface/20 px-5 py-4">
 							<p className="text-caption leading-6 text-nexora-muted-2">
-								Last reviewed{" "}
+								Profile record updated{" "}
 								<span className="text-nexora-muted">
-									{formatDate(tool.lastReviewed)}
+									{formatDate(tool.profileUpdatedAt)}
 								</span>
-								. Ratings reflect independent NEXORA
-								testing, not vendor claims.
+								. This editorial summary is not a claim of independent hands-on testing. Features and pricing may change; confirm current details with the provider.
 							</p>
 						</div>
 					</div>
@@ -401,28 +386,10 @@ export default async function ToolReviewPage({ params }: Props) {
 
 								<div className="my-6 h-px bg-nexora-border" />
 
-								<div className="mb-6 space-y-3 text-small text-nexora-muted">
-									<div className="flex items-center justify-between gap-4">
-										<span>Independent review</span>
-										<span className="text-nexora-success">
-											✓
-										</span>
-									</div>
-
-									<div className="flex items-center justify-between gap-4">
-										<span>Pros & cons</span>
-										<span className="text-nexora-success">
-											✓
-										</span>
-									</div>
-
-									<div className="flex items-center justify-between gap-4">
-										<span>Pricing checked</span>
-										<span className="text-nexora-success">
-											✓
-										</span>
-									</div>
-								</div>
+								<div className="mb-6 rounded-md border border-nexora-border bg-nexora-surface/40 p-4 text-small leading-6 text-nexora-muted">
+													<p className="font-semibold text-nexora-text">Editorial overview</p>
+													<p className="mt-2">This profile summarizes product information and editorial pros and cons; it does not claim independent hands-on testing. Confirm current plans and pricing with the provider.</p>
+												</div>
 
 								<AffiliateButton
 									toolId={tool.id}
@@ -442,7 +409,7 @@ export default async function ToolReviewPage({ params }: Props) {
 						</div>
 					</aside>
 				</div>
-			</main>
+			</div>
 		</div>
 	)
 }

@@ -3,6 +3,7 @@ import { Prisma } from "@prisma/client"
 
 const toolWithRelations = {
 	category: true,
+	review: true,
 } satisfies Prisma.ToolInclude
 
 export type ToolWithRelations = Prisma.ToolGetPayload<{
@@ -50,7 +51,7 @@ export async function listTools(filter: {
 	const [items, total] = await Promise.all([
 		prisma.tool.findMany({
 			where,
-			include: toolWithRelations,
+			include: { category: true },
 			orderBy: {
 				name: "asc",
 			},
@@ -126,9 +127,10 @@ export async function listAlternativeTools(
 			category: true,
 		},
 		take: Math.max(1, limit),
-		orderBy: {
-			rating: "desc",
-		},
+		orderBy: [
+			{ featured: "desc" },
+			{ name: "asc" },
+		],
 	})
 }
 

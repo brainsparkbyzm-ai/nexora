@@ -192,7 +192,7 @@ async function main() {
   for (const item of updates) {
    const verify=await prisma.article.findUnique({where:{slug:item.slug},select:{slug:true,title:true,content:true,seoTitle:true,seoDescription:true,status:true,category:{select:{slug:true}}}})
    if (!verify || verify.title!==item.title || verify.content!==item.content || verify.status!=="PUBLISHED" || verify.category.slug!==item.category) throw new Error("Post-update verification failed for "+item.slug+". Keep backup and inspect.")
-   console.log("Verified: "+item.slug+" ("+item.content.replace(/<[^>]*>/g," ").split(/\\s+/).filter(Boolean).length+" words approx.)")
+   console.log("Verified: "+item.slug+" ("+item.content.replace(/<[^>]*>/g," ").split(/\s+/).filter(Boolean).length+" words approx.)")
   }
   console.log("Both articles refreshed. Revisions created; slugs, status, category, tags, tools, publish dates and hero images preserved.")
   console.log("Backup kept at: "+backupPath)

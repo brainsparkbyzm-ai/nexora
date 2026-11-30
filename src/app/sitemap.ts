@@ -71,6 +71,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 	// Keep the redirect live for old links, but expose only its canonical destination.
 	const redirectedArticleSlugs = new Set([
 		"chatgpt-review-2026-is-chatgpt-still-worth-paying-for",
+		"zapier-vs-make-vs-n8n-which-automation-platform-is-best",
+		"claude-review-2026-is-it-better-than-chatgpt",
 	])
 
 	const articleRoutes: MetadataRoute.Sitemap = articles

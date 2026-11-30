@@ -36,12 +36,6 @@ export function ToolCard({ tool }: { tool: ToolCardData }) {
 					<span>{tool.pricing}</span>
 				) : null}
 
-				{tool.rating !== null && tool.rating !== undefined ? (
-					<>
-						<span aria-hidden="true">·</span>
-						<span>★ {tool.rating}</span>
-					</>
-				) : null}
 
 				{tool.bestFor ? (
 					<>

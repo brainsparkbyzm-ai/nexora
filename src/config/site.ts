@@ -33,14 +33,12 @@ export type HomepageSectionConfig = {
 }
 
 /**
- * Production site URL.
+ * Canonical public origin.
  *
- * Set NEXT_PUBLIC_SITE_URL in your deployment environment.
- * Example:
- * https://your-domain.com
- *
- * The fallback keeps local development and builds from crashing when the
- * environment variable has not been configured yet.
+ * NEXORA has one production hostname: https://www.nexorahub.space.
+ * NEXT_PUBLIC_SITE_URL remains accepted for deployment compatibility, but
+ * its host and path are normalized below so preview URLs cannot become
+ * sitemap, structured-data, or share-link origins.
  */
 const siteUrl =
 	process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://www.nexorahub.space"
@@ -48,11 +46,16 @@ const siteUrl =
 const normalizedSiteUrl = (() => {
 	try {
 		const url = new URL(siteUrl)
-		// Production serves the www hostname; normalize the apex host so
-		// canonicals, sitemap entries, robots.txt and structured data agree.
-		if (url.hostname.toLowerCase() === "nexorahub.space") {
-			url.hostname = "www.nexorahub.space"
-		}
+		// NEXORA has one public canonical origin. Never leak a Vercel preview,
+		// apex alias, or custom environment host into sitemaps and JSON-LD.
+		url.protocol = "https:"
+		url.hostname = "www.nexorahub.space"
+		url.port = ""
+		url.username = ""
+		url.password = ""
+		url.pathname = "/"
+		url.search = ""
+		url.hash = ""
 		return url.toString().replace(/\/$/, "")
 	} catch {
 		return "https://www.nexorahub.space"
@@ -99,7 +102,7 @@ export const siteConfig = {
 			"NEXORA — AI Agents, Automation & the Future of Work",
 
 		defaultDescription:
-			"In-depth AI agent guides, automation workflows, tool reviews and comparisons for people building the future of work.",
+			"In-depth AI agent guides, automation workflows, software comparisons and practical tool profiles for people building the future of work.",
 
 		defaultOgImage: "/og/default-og.png",
 	},
@@ -198,7 +201,7 @@ export const defaultHomepageSections: HomepageSectionConfig[] = [
 	{
 		key: "toolReviews",
 		enabled: true,
-		title: "AI Tool Reviews",
+		title: "AI Tool Profiles",
 	},
 
 	{

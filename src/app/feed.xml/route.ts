@@ -3,6 +3,12 @@ import { siteConfig } from "@/config/site"
 
 export const revalidate = 300
 
+const redirectedArticleSlugs = [
+  "chatgpt-review-2026-is-chatgpt-still-worth-paying-for",
+  "zapier-vs-make-vs-n8n-which-automation-platform-is-best",
+  "claude-review-2026-is-it-better-than-chatgpt",
+]
+
 function xml(value: string) {
   return value.replace(/[<>&'"]/g, (char) => ({
     "<": "&lt;", ">": "&gt;", "&": "&amp;", "'": "&apos;", '"': "&quot;",
@@ -11,7 +17,7 @@ function xml(value: string) {
 
 export async function GET() {
   const articles = await prisma.article.findMany({
-    where: { status: "PUBLISHED" },
+    where: { status: "PUBLISHED", slug: { notIn: redirectedArticleSlugs } },
     orderBy: { publishedAt: "desc" },
     take: 50,
     select: { title: true, excerpt: true, slug: true, publishedAt: true, updatedAt: true },

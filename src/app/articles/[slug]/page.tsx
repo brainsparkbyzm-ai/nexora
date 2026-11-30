@@ -21,6 +21,7 @@ import {
 	buildMetadata,
 	articleSchema,
 	breadcrumbSchema,
+	serializeJsonLd,
 } from "@/lib/seo"
 
 import { siteConfig } from "@/config/site"
@@ -142,7 +143,7 @@ export default async function ArticlePage({ params }: Props) {
 			<script
 				type="application/ld+json"
 				dangerouslySetInnerHTML={{
-					__html: JSON.stringify([
+					__html: serializeJsonLd([
 						articleSchema({
 							...article,
 							authorName: article.author.name,
@@ -304,7 +305,7 @@ export default async function ArticlePage({ params }: Props) {
 					</div>
 
 					{/* Article body */}
-					<main
+					<div
 						className="prose-nexora mt-8"
 						dangerouslySetInnerHTML={{
 							__html: sanitizeHtml(article.content),

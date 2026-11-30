@@ -49,9 +49,10 @@ export type ToolReviewViewModel = {
 		name: string
 		slug: string
 	}
+	reviewSummary: string | null
 	reviewBodyHtml: string | null
 	faq: FaqItem[]
-	lastReviewed: Date
+	profileUpdatedAt: Date
 	alternatives: ToolCardData[]
 	relatedArticles: ArticleCardData[]
 }
@@ -98,10 +99,10 @@ export async function getToolReview(
 		description: tool.description,
 		websiteUrl: tool.websiteUrl,
 		pricing: tool.pricing,
-		rating: tool.rating,
+		rating: null,
 
-		pros: parseStringArray(tool.pros),
-		cons: parseStringArray(tool.cons),
+		pros: parseStringArray(tool.review?.pros ?? tool.pros),
+		cons: parseStringArray(tool.review?.cons ?? tool.cons),
 		bestFor: tool.bestFor,
 		features: parseStringArray(tool.features),
 
@@ -114,11 +115,11 @@ export async function getToolReview(
 			slug: tool.category.slug,
 		},
 
-		reviewBodyHtml: null,
+		reviewSummary: tool.review?.summary ?? null,
+		reviewBodyHtml: tool.review?.content ?? null,
 		faq: [],
 
-		lastReviewed:
-			tool.lastReviewedAt ?? tool.updatedAt,
+		profileUpdatedAt: tool.updatedAt,
 
 		alternatives: alternatives.map(
 			(alt): ToolCardData => ({
