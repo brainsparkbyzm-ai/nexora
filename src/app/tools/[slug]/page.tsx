@@ -34,7 +34,7 @@ export async function generateMetadata({
 	}
 
 	return buildMetadata({
-		title: `${tool.name} Review — Pricing, Pros & Cons`,
+		title: `${tool.name}: Features, Pricing & Alternatives`,
 		description: tool.description,
 		path: `/tools/${tool.slug}`,
 	})
@@ -122,7 +122,7 @@ export default async function ToolReviewPage({ params }: Props) {
 							<div className="relative">
 								<div className="mb-5 flex flex-wrap items-center gap-3">
 									<span className="nexora-badge rounded-pill border border-nexora-turquoise/20 bg-nexora-turquoise/5 px-3 py-1.5 text-caption font-semibold uppercase tracking-[0.12em] text-nexora-turquoise">
-										AI Tool Review
+										AI Tool Overview
 									</span>
 
 									<span className="rounded-pill border border-nexora-border bg-nexora-surface/40 px-3 py-1.5 text-caption text-nexora-muted">
@@ -144,7 +144,7 @@ export default async function ToolReviewPage({ params }: Props) {
 									{rating ? (
 										<div className="shrink-0 rounded-card border border-nexora-vanilla/20 bg-nexora-vanilla/5 px-5 py-4 text-center shadow-glow">
 											<div className="text-caption uppercase tracking-wide text-nexora-muted">
-												NEXORA Rating
+												NEXORA Score
 											</div>
 
 											<div className="mt-1 text-h3 font-bold text-nexora-vanilla">
@@ -376,8 +376,7 @@ export default async function ToolReviewPage({ params }: Props) {
 								<span className="text-nexora-muted">
 									{formatDate(tool.lastReviewed)}
 								</span>
-								. Ratings reflect independent NEXORA
-								testing, not vendor claims.
+								. This editorial summary is not a claim of independent hands-on testing. Features and pricing may change; confirm current details with the provider.
 							</p>
 						</div>
 					</div>
@@ -401,28 +400,10 @@ export default async function ToolReviewPage({ params }: Props) {
 
 								<div className="my-6 h-px bg-nexora-border" />
 
-								<div className="mb-6 space-y-3 text-small text-nexora-muted">
-									<div className="flex items-center justify-between gap-4">
-										<span>Independent review</span>
-										<span className="text-nexora-success">
-											✓
-										</span>
-									</div>
-
-									<div className="flex items-center justify-between gap-4">
-										<span>Pros & cons</span>
-										<span className="text-nexora-success">
-											✓
-										</span>
-									</div>
-
-									<div className="flex items-center justify-between gap-4">
-										<span>Pricing checked</span>
-										<span className="text-nexora-success">
-											✓
-										</span>
-									</div>
-								</div>
+								<div className="mb-6 rounded-md border border-nexora-border bg-nexora-surface/40 p-4 text-small leading-6 text-nexora-muted">
+													<p className="font-semibold text-nexora-text">Editorial overview</p>
+													<p className="mt-2">This profile summarizes product information and editorial pros and cons; it does not claim independent hands-on testing. Confirm current plans and pricing with the provider.</p>
+												</div>
 
 								<AffiliateButton
 									toolId={tool.id}
