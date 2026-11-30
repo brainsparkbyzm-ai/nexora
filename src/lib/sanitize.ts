@@ -8,7 +8,7 @@ import DOMPurify from "isomorphic-dompurify"
  * pages are sanitized on the server, not just in the browser.
  *
  * Allows the standard rich-text formatting/embed tags the editor UI can
- * produce, plus safe media/iframe attributes for embedded tweets/YouTube,
+ * produce, plus safe media attributes; third-party iframes are deliberately excluded,
  * and strips everything else (scripts, inline event handlers, style/base
  * tags, javascript: URLs, etc).
  */
@@ -23,11 +23,11 @@ export function sanitizeHtml(html: string): string {
 			"a", "img", "figure", "figcaption",
 			"blockquote", "code", "pre",
 			"table", "thead", "tbody", "tr", "th", "td",
-			"iframe", "span", "div",
+			"span", "div",
 		],
 		ALLOWED_ATTR: [
 			"href", "target", "rel", "src", "alt", "title", "width", "height",
-			"class", "loading", "allow", "allowfullscreen", "frameborder",
+			"class", "loading",
 		],
 		ALLOWED_URI_REGEXP: /^(?:(?:https?|mailto):|[^a-z]|[a-z+.-]+(?:[^a-z+.:-]|$))/i,
 	})
