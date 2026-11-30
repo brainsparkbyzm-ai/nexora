@@ -1,4 +1,10 @@
 /** @type {import('next').NextConfig} */
+// Vercel preview deployments must never compete with the public production origin.
+const previewNoindexHeaders =
+	process.env.VERCEL_ENV === "preview"
+		? [{ key: "X-Robots-Tag", value: "noindex, nofollow" }]
+		: []
+
 const nextConfig = {
 	reactStrictMode: true,
 
@@ -69,6 +75,7 @@ const nextConfig = {
 						value:
 							"camera=(), microphone=(), geolocation=()",
 					},
+					...previewNoindexHeaders,
 				],
 			},
 			{
