@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 import { buildMetadata } from "@/lib/seo"
 
 export const metadata: Metadata = buildMetadata({
@@ -72,7 +73,7 @@ export default function PrivacyPolicyPage() {
 				enabled on our website.
 			</p>
 			<p>
-				For more information, please see our <a href="/cookies">Cookie Policy</a>.
+				For more information, please see our <Link href="/cookies">Cookie Policy</Link>.
 			</p>
 
 			<h2>3. Advertising</h2>
@@ -137,7 +138,7 @@ export default function PrivacyPolicyPage() {
 				cost to you.
 			</p>
 			<p>
-				Please see our <a href="/affiliate-disclosure">Affiliate Disclosure</a>{" "}
+				Please see our <Link href="/affiliate-disclosure">Affiliate Disclosure</Link>{" "}
 				for more information.
 			</p>
 
@@ -196,7 +197,7 @@ export default function PrivacyPolicyPage() {
 			<p>
 				If you have questions about this Privacy Policy or NEXORA's
 				privacy practices, please visit our{" "}
-				<a href="/contact">Contact page</a>.
+				<Link href="/contact">Contact page</Link>.
 			</p>
 		</div>
 	)
