@@ -59,6 +59,8 @@ jobs:
       - name: Block high/critical production runtime vulnerabilities
         run: |
           node -e 'const a=require("./npm-audit-production.json"); const l=require("./package-lock.json"); if (!a.metadata?.vulnerabilities) throw new Error("Production audit report is missing"); const optional=new Set(Object.entries(l.packages ?? {}).filter(([p,v])=>p.startsWith("node_modules/") && v.devOptional).map(([p])=>p.slice("node_modules/".length))); const blocked=[]; const excluded=[]; for (const [name,v] of Object.entries(a.vulnerabilities ?? {})) { if (optional.has(name)) excluded.push(name + ":" + v.severity); else if (v.severity === "high" || v.severity === "critical") blocked.push(name + ":" + v.severity); } console.log("Dev-optional peer/build tooling advisories:", excluded.join(", ") || "none"); console.log("Non-optional production high/critical findings:", blocked.join(", ") || "none"); if (blocked.length) throw new Error("High/critical production runtime vulnerabilities found: " + blocked.join(", "));'
+      - name: Lint
+        run: npm run lint
       - name: Type check
         run: npm run typecheck
       - name: Run tests
