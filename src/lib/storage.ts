@@ -1,8 +1,6 @@
 import { S3Client, PutObjectCommand, DeleteObjectCommand } from "@aws-sdk/client-s3"
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner"
 import { nanoid } from "nanoid"
-import { ALLOWED_MEDIA_MIME_TYPES, MAX_UPLOAD_BYTES, isAllowedMediaFile } from "@/lib/mediaUploadRules"
-
 export { ALLOWED_MEDIA_MIME_TYPES, MAX_UPLOAD_BYTES, isAllowedMediaFile } from "@/lib/mediaUploadRules"
 
 /**
