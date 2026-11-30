@@ -304,7 +304,7 @@ export default async function ArticlePage({ params }: Props) {
 					</div>
 
 					{/* Article body */}
-					<main
+					<div
 						className="prose-nexora mt-8"
 						dangerouslySetInnerHTML={{
 							__html: sanitizeHtml(article.content),
