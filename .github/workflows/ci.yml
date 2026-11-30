@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
@@ -43,20 +43,6 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - name: Refresh package lock for CI adapter
-        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
-      - name: Commit refreshed lockfile to this PR branch
-        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'ci/production-build-smoke-2026-11-30'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add package-lock.json
-          if git diff --cached --quiet; then
-            echo "Lockfile already current."
-          else
-            git commit -m "ci: refresh lockfile for local PostgreSQL adapter"
-            git push origin "HEAD:${GITHUB_HEAD_REF}"
-          fi
       - name: Install dependencies
         run: npm ci
       - name: Generate Prisma Client
