@@ -77,10 +77,13 @@ export function Header() {
                     <button
                         type="button"
                         aria-label="Search"
+                        aria-haspopup="dialog"
+                        aria-expanded={searchOpen}
+                        aria-controls="nexora-search-dialog"
                         onClick={() => setSearchOpen(true)}
                         className="
                             nexora-button
-                            group rounded-full p-2.5
+                            group rounded-full p-3
                             text-nexora-muted
                             border border-transparent
                             hover:border-nexora-turquoise/20
@@ -128,6 +131,9 @@ export function Header() {
                     <button
                         type="button"
                         aria-label="Open menu"
+                        aria-haspopup="dialog"
+                        aria-expanded={mobileOpen}
+                        aria-controls="nexora-mobile-nav"
                         onClick={() => setMobileOpen(true)}
                         className="
                             nexora-button

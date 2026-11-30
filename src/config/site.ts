@@ -117,6 +117,7 @@ export const primaryNav: NavItem[] = [
 
 export const mobileNav: NavItem[] = [
 	...primaryNav,
+	{ label: "Agent Builders", href: "/ai-agent-builders" },
 	{ label: "AI Image", href: "/ai-image" },
 	{ label: "About", href: "/about" },
 ]
@@ -125,6 +126,7 @@ export const footerNav = {
 	explore: [
 		{ label: "All Articles", href: "/articles" },
 		{ label: "AI Assistants", href: "/ai-assistants" },
+		{ label: "Agent Builders", href: "/ai-agent-builders" },
 		{ label: "Automation", href: "/automation" },
 		{ label: "AI Tools", href: "/tools" },
 		{ label: "Future of Work", href: "/future-of-work" },

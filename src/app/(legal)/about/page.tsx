@@ -15,15 +15,12 @@ export default function AboutPage() {
 		<div className="prose-nexora mx-auto w-full max-w-article px-4 py-16">
 			<h1>About {siteConfig.name}</h1>
 
-			<p>
-				<strong>Last updated: August 20, 2026</strong>
-			</p>
 
 			<p>
 				{siteConfig.name} is an independent technology publication
 				focused on artificial intelligence, software, and the future of
 				work. We explain emerging technologies and practical tools through
-				research, analysis, hands-on testing, and useful guides.
+				source-led research, clear analysis, and practical guides. We describe hands-on testing only when it has actually been performed and make clear when a guide relies on published documentation or provider information.
 			</p>
 
 			<h2>What We Cover</h2>
@@ -38,9 +35,10 @@ export default function AboutPage() {
 
 			<p>
 				We aim to make complex technology easier to understand and useful
-				in real-world situations. Our content may include original
-				research, product testing, comparisons, analysis, and information
-				from publicly available and official sources.
+				in real-world situations. Our content may include original research, product comparisons, practical
+				examples, and analysis of publicly available and official sources.
+				We aim to distinguish verified product testing from research based
+				on documentation, public information, or editorial analysis.
 			</p>
 
 			<h2>Editorial Independence</h2>

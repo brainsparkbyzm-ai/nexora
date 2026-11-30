@@ -1,0 +1,25 @@
+/* Site-wide responsive safeguards and mobile reading comfort. */
+html, body { width: 100%; max-width: 100%; }
+body { overflow-x: clip; }
+main, header, footer, section, article { min-width: 0; }
+img, video, canvas, svg { max-width: 100%; }
+button, input, select, textarea { max-width: 100%; }
+button, [role="button"], input[type="button"], input[type="submit"] { touch-action: manipulation; }
+:target { scroll-margin-top: 6rem; }
+@media (max-width: 768px) {
+  .nexora-page { overflow-wrap: anywhere; }
+  .nexora-section, .nexora-card, .nexora-glass { min-width: 0; }
+  .nexora-article-body, .prose-nexora { padding-inline: 1rem; font-size: 1rem; line-height: 1.75; }
+  .prose-nexora h1 { font-size: clamp(1.8rem, 7vw, 2.35rem); }
+  .prose-nexora h2 { font-size: clamp(1.45rem, 5.5vw, 1.9rem); }
+  .prose-nexora table { display: block; width: 100%; max-width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; -webkit-overflow-scrolling: touch; }
+  .prose-nexora th, .prose-nexora td { min-width: 7rem; }
+  .prose-nexora pre { max-width: calc(100vw - 2rem); }
+  .nexora-navbar > div { gap: .5rem; }
+  .nexora-logo { min-width: 0; }
+  .nexora-logo > span:last-child { overflow-wrap: normal; }
+}
+@media (max-width: 420px) {
+  .nexora-article-body, .prose-nexora { padding-inline: .75rem; font-size: .975rem; }
+  .nexora-navbar .mx-auto { padding-inline: .75rem; }
+}
