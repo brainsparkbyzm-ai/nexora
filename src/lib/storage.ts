@@ -1,6 +1,7 @@
 import { S3Client, PutObjectCommand, DeleteObjectCommand } from "@aws-sdk/client-s3"
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner"
 import { nanoid } from "nanoid"
+export { ALLOWED_MEDIA_MIME_TYPES, MAX_UPLOAD_BYTES, isAllowedMediaFile } from "@/lib/mediaUploadRules"
 
 /**
  * S3-compatible object storage abstraction. Works unmodified against AWS S3,
@@ -66,21 +67,4 @@ export async function getSignedUploadUrl(key: string, contentType: string): Prom
 	return getSignedUrl(getClient(), command, { expiresIn: 60 * 5 })
 }
 
-/** Allow-listed upload types — never accept executables (see docs/ARCHITECTURE.md §72). */
-export const ALLOWED_MEDIA_MIME_TYPES = [
-	"image/jpeg",
-	"image/png",
-	"image/webp",
-	"image/avif",
-] as const
 
-// Leave headroom under Vercel Functions' 4.5MB request-body limit for multipart overhead.
-export const MAX_UPLOAD_BYTES = 4 * 1024 * 1024 // 4MB
-
-export function isAllowedMediaFile(contentType: string, sizeBytes: number): boolean {
-	return (
-		(ALLOWED_MEDIA_MIME_TYPES as readonly string[]).includes(contentType) &&
-		sizeBytes > 0 &&
-		sizeBytes <= MAX_UPLOAD_BYTES
-	)
-}
