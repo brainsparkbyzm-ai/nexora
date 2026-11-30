@@ -1,17 +1,16 @@
 import { apiError, apiSuccess } from "@/lib/apiResponse"
+import { enforceRequestRateLimit } from "@/lib/requestRateLimit"
 import { findCategoryBySlug } from "@/repositories/categoryRepository"
 
 export async function GET(
-    _request: Request,
+    request: Request,
     { params }: { params: Promise<{ slug: string }> },
 ) {
     const { slug } = await params
+    const limited = enforceRequestRateLimit(request, "api-category-detail", { windowMs: 60_000, limit: 40 })
+    if (limited) return limited
 
     const category = await findCategoryBySlug(slug)
-
-    if (!category) {
-        return apiError("Category not found.", 404)
-    }
-
+    if (!category) return apiError("Category not found.", 404)
     return apiSuccess(category)
 }
