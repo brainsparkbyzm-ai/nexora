@@ -56,6 +56,14 @@ export async function getRelatedArticles(
 	return articleRepo.listRelatedArticles(article, limit)
 }
 
+/** Reuse the article already loaded by the page instead of querying it again. */
+export function getRelatedArticlesForArticle(
+	article: articleRepo.ArticleWithRelations,
+	limit = 3,
+) {
+	return articleRepo.listRelatedArticles(article, limit)
+}
+
 export async function listArticlesForCategory(
 	categorySlug: string,
 	page = 1,

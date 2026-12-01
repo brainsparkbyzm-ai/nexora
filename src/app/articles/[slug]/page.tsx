@@ -12,7 +12,7 @@ import { AdSlot } from "@/components/monetization/AdSlot"
 
 import {
 	getArticleForReading,
-	getRelatedArticles,
+	getRelatedArticlesForArticle,
 } from "@/services/articleService"
 
 import { formatDate } from "@/lib/utils"
@@ -120,7 +120,7 @@ export default async function ArticlePage({ params }: Props) {
 		notFound()
 	}
 
-	const related = await getRelatedArticles(slug, 3)
+	const related = await getRelatedArticlesForArticle(article, 3)
 	const toc = extractTableOfContents(article.content)
 	const articleUrl = `${siteConfig.url}/articles/${article.slug}`
 
