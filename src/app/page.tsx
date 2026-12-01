@@ -393,13 +393,13 @@ export default async function HomePage() {
 						</p>
 						<ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
 							<li>
-								<Link href="/articles/ai-tools-for-small-businesses-the-15-tools-worth-paying-for" className="text-small font-semibold text-nexora-turquoise underline-offset-4 hover:underline">
-									AI tools worth paying for in a small business
+								<Link href="/articles/ai-automation-small-business" className="text-small font-semibold text-nexora-turquoise underline-offset-4 hover:underline">
+									AI automation ideas for small businesses
 								</Link>
 							</li>
 							<li>
-								<Link href="/articles/best-ai-agents-in-2026-10-systems-worth-trying-right-now" className="text-small font-semibold text-nexora-turquoise underline-offset-4 hover:underline">
-									Compare the best AI agent platforms
+								<Link href="/articles/small-business-ai-customer-support-workflow" className="text-small font-semibold text-nexora-turquoise underline-offset-4 hover:underline">
+									Build a practical AI customer support workflow
 								</Link>
 							</li>
 							<li>
