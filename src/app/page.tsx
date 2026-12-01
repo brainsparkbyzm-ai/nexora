@@ -379,6 +379,39 @@ export default async function HomePage() {
 				) : null}
 
 				{/* ============================================================
+				    EDITORIAL BUYING GUIDES
+				    Contextual internal links from the indexed homepage to priority guides.
+				============================================================ */}
+
+				<section className="nexora-section mx-auto w-full max-w-content px-4 animate-fade-up" aria-labelledby="priority-guides-heading">
+					<div className="nexora-glass rounded-card border border-white/5 p-6 sm:p-8">
+						<h2 id="priority-guides-heading" className="text-h2 font-semibold text-nexora-text">
+							Practical AI Buying Guides
+						</h2>
+						<p className="mt-3 max-w-3xl text-body leading-relaxed text-nexora-muted">
+							Compare tools and choose software for real business workflows with these in-depth NEXORA guides.
+						</p>
+						<ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+							<li>
+								<Link href="/articles/ai-tools-for-small-businesses-the-15-tools-worth-paying-for" className="text-small font-semibold text-nexora-turquoise underline-offset-4 hover:underline">
+									AI tools worth paying for in a small business
+								</Link>
+							</li>
+							<li>
+								<Link href="/articles/best-ai-agents-in-2026-10-systems-worth-trying-right-now" className="text-small font-semibold text-nexora-turquoise underline-offset-4 hover:underline">
+									Compare the best AI agent platforms
+								</Link>
+							</li>
+							<li>
+								<Link href="/articles/zapier-vs-make-vs-n8n" className="text-small font-semibold text-nexora-turquoise underline-offset-4 hover:underline">
+									Choose between Zapier, Make and n8n
+								</Link>
+							</li>
+						</ul>
+					</div>
+				</section>
+
+				{/* ============================================================
 				    BUSINESS AI
 				============================================================ */}
 
