@@ -65,6 +65,18 @@ const articleSeoTitles: Record<string, string> = {
 	"zapier-vs-make-vs-n8n-which-automation-platform-is-best": "Zapier vs Make vs n8n: Best Automation Tool (2026)",
 }
 
+const canonicalCategorySlugs: Record<string, string> = {
+	"ai-agents": "ai-assistants",
+	"ai-tools": "tools",
+	"productivity": "future-of-work",
+	"reviews": "tools",
+	"guides": "ai-writing",
+}
+
+function getCanonicalCategoryPath(slug: string) {
+	return `/${canonicalCategorySlugs[slug] ?? slug}`
+}
+
 function extractTableOfContents(html: string) {
 	if (!html || typeof html !== "string") {
 		return []
@@ -155,7 +167,7 @@ export default async function ArticlePage({ params }: Props) {
 							},
 							{
 								name: article.category.name,
-								path: `/${article.category.slug}`,
+								path: getCanonicalCategoryPath(article.category.slug),
 							},
 							{
 								name: article.title,
@@ -177,7 +189,7 @@ export default async function ArticlePage({ params }: Props) {
 							},
 							{
 								name: article.category.name,
-								href: `/${article.category.slug}`,
+								href: getCanonicalCategoryPath(article.category.slug),
 							},
 							{
 								name: article.title,
