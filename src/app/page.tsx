@@ -407,6 +407,21 @@ export default async function HomePage() {
 									Choose between Zapier, Make and n8n
 								</Link>
 							</li>
+							<li>
+								<Link href="/articles/ai-tools-for-small-businesses-the-15-tools-worth-paying-for" className="text-small font-semibold text-nexora-turquoise underline-offset-4 hover:underline">
+									AI tools worth paying for in a small business
+								</Link>
+							</li>
+							<li>
+								<Link href="/articles/ai-roi-how-to-measure-whether-your-ai-investment-is-paying-off" className="text-small font-semibold text-nexora-turquoise underline-offset-4 hover:underline">
+									Measure the return on your AI investment
+								</Link>
+							</li>
+							<li>
+								<Link href="/articles/how-to-automate-your-business-without-breaking-your-workflow" className="text-small font-semibold text-nexora-turquoise underline-offset-4 hover:underline">
+									Automate business workflows safely
+								</Link>
+							</li>
 						</ul>
 					</div>
 				</section>
