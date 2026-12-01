@@ -1,3 +1,4 @@
+import { cache } from "react"
 import { Prisma } from "@prisma/client"
 import * as articleRepo from "@/repositories/articleRepository"
 import { computeReadingTimeMinutes, slugify } from "@/lib/utils"
@@ -25,7 +26,12 @@ export type CreateArticleInput = {
 	canonicalUrl?: string | null
 }
 
-export async function getArticleForReading(slug: string) {
+/**
+ * React request cache shares the same published-article read between
+ * generateMetadata() and the article page during one server render.
+ * This avoids repeating the same relational Prisma query for every article.
+ */
+export const getArticleForReading = cache(async (slug: string) => {
 	const article =
 		await articleRepo.findPublishedArticleBySlug(slug)
 
@@ -40,7 +46,7 @@ export async function getArticleForReading(slug: string) {
 	})
 
 	return article
-}
+})
 
 export async function getRelatedArticles(
 	slug: string,
