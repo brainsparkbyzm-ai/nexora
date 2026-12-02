@@ -17,10 +17,14 @@ type Props = {
 const articleArchiveDescription =
 	"Explore practical NEXORA guides, research and analysis on AI assistants, automation, business AI, productivity and the future of work."
 
+function getArchivePage(value?: string) {
+	const requestedPage = Number(value ?? "1")
+	return Number.isFinite(requestedPage) ? Math.max(1, Math.floor(requestedPage)) : 1
+}
+
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
 	const params = await searchParams
-	const requestedPage = Number(params.page ?? "1")
-	const page = Number.isFinite(requestedPage) ? Math.max(1, requestedPage) : 1
+	const page = getArchivePage(params.page)
 
 	return buildMetadata({
 		title: page > 1
@@ -33,8 +37,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 
 export default async function ArticlesPage({ searchParams }: Props) {
 	const params = await searchParams
-	const requestedPage = Number(params.page ?? "1")
-	const page = Number.isFinite(requestedPage) ? Math.max(1, requestedPage) : 1
+	const page = getArchivePage(params.page)
 	const pageSize = 24
 	const result = await listArticlesForIndex(page, pageSize)
 	const { items: articles, total } = result
