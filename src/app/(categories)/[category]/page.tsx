@@ -1,4 +1,4 @@
-import { notFound } from "next/navigation"
+import { notFound, redirect } from "next/navigation"
 import type { Metadata } from "next"
 
 import { SectionHeader } from "@/components/ui/SectionHeader"
@@ -35,6 +35,11 @@ type Props = {
 	}>
 }
 
+function getCategoryPage(value?: string) {
+	const requestedPage = Number(value ?? "1")
+	return Number.isFinite(requestedPage) ? Math.max(1, Math.floor(requestedPage)) : 1
+}
+
 export async function generateStaticParams() {
 	return coreCategorySlugs.map((category) => ({
 		category,
@@ -43,8 +48,11 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({
 	params,
+	searchParams,
 }: Props): Promise<Metadata> {
 	const { category: slug } = await params
+	const { page: pageParam } = await searchParams
+	const page = getCategoryPage(pageParam)
 
 	const category = await findCategoryBySlug(slug)
 
@@ -53,11 +61,13 @@ export async function generateMetadata({
 	}
 
 	return buildMetadata({
-		title: `${category.name} — Articles, Guides & Analysis`,
+		title: page > 1
+			? `${category.name} — Page ${page} | Articles, Guides & Analysis`
+			: `${category.name} — Articles, Guides & Analysis`,
 		description:
 			category.description ??
 			`Latest ${category.name} articles from NEXORA.`,
-		path: `/${category.slug}`,
+		path: page > 1 ? `/${category.slug}?page=${page}` : `/${category.slug}`,
 	})
 }
 
@@ -67,6 +77,11 @@ export default async function CategoryPage({
 }: Props) {
 	const { category: slug } = await params
 	const { page: pageParam } = await searchParams
+	const page = getCategoryPage(pageParam)
+	if (pageParam !== undefined) {
+		if (page === 1) redirect(`/${slug}`)
+		if (pageParam !== String(page)) redirect(`/${slug}?page=${page}`)
+	}
 
 	const knownCategory = await isKnownCategorySlug(slug)
 
@@ -79,12 +94,6 @@ export default async function CategoryPage({
 	if (!category) {
 		notFound()
 	}
-
-	const requestedPage = Number(pageParam ?? "1")
-
-	const page = Number.isFinite(requestedPage)
-		? Math.max(1, requestedPage)
-		: 1
 
 	const pageSize = 9
 
@@ -105,6 +114,10 @@ export default async function CategoryPage({
 		])
 
 	const { items, total } = articlesResult
+	const totalPages = Math.max(1, Math.ceil(total / pageSize))
+	if (page > totalPages) {
+		redirect(totalPages === 1 ? `/${slug}` : `/${slug}?page=${totalPages}`)
+	}
 
 	const relatedTools = relatedToolsResult.items
 
