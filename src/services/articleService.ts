@@ -114,6 +114,14 @@ export async function getFeaturedArticle(
 	return fallback.items[0] ?? null
 }
 
+/** Paginated public article archive so every published post has an HTML discovery path. */
+export async function listArticlesForIndex(page = 1, pageSize = 24) {
+	return articleRepo.listArticles({
+		page,
+		pageSize,
+	})
+}
+
 export async function listLatestArticles(limit = 8) {
 	const { items } = await articleRepo.listArticles({
 		pageSize: limit,
