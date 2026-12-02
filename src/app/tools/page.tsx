@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { redirect } from "next/navigation"
 
 import { SectionHeader } from "@/components/ui/SectionHeader"
 import { ToolCard } from "@/components/tools/ToolCard"
@@ -11,12 +12,8 @@ import type { ToolCardData } from "@/types/content"
 
 export const revalidate = 600
 
-export const metadata: Metadata = buildMetadata({
-	title: "AI Tool Directory",
-	description:
-		"Explore AI agents, automation platforms and productivity tools. Compare key features, listed pricing, strengths and limitations before visiting providers.",
-	path: "/tools",
-})
+const toolsDirectoryDescription =
+	"Explore AI agents, automation platforms and productivity tools. Compare key features, listed pricing, strengths and limitations before visiting providers."
 
 type Props = {
 	searchParams: Promise<{
@@ -25,16 +22,47 @@ type Props = {
 	}>
 }
 
+
+function getToolsPage(value?: string) {
+	const requestedPage = Number(value ?? "1")
+	return Number.isFinite(requestedPage) ? Math.max(1, Math.floor(requestedPage)) : 1
+}
+
+export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
+	const params = await searchParams
+	const page = getToolsPage(params.page)
+	const category = params.category?.trim()
+	const query = new URLSearchParams()
+	if (category) query.set("category", category)
+	if (page > 1) query.set("page", String(page))
+	const suffix = query.toString()
+
+	return buildMetadata({
+		title: page > 1 ? `AI Tool Directory — Page ${page}` : "AI Tool Directory",
+		description: toolsDirectoryDescription,
+		path: suffix ? `/tools?${suffix}` : "/tools",
+	})
+}
+
 export default async function ToolsDirectoryPage({
 	searchParams,
 }: Props) {
 	const params = await searchParams
 
-	const requestedPage = Number(params.page ?? "1")
-
-	const page = Number.isFinite(requestedPage)
-		? Math.max(1, requestedPage)
-		: 1
+	const page = getToolsPage(params.page)
+	if (params.page !== undefined) {
+		if (page === 1) {
+			const query = new URLSearchParams()
+			if (params.category?.trim()) query.set("category", params.category.trim())
+			redirect(query.size ? `/tools?${query.toString()}` : "/tools")
+		}
+		if (params.page !== String(page)) {
+			const query = new URLSearchParams()
+			if (params.category?.trim()) query.set("category", params.category.trim())
+			query.set("page", String(page))
+			redirect(`/tools?${query.toString()}`)
+		}
+	}
 
 	const category = params.category?.trim() || undefined
 
@@ -42,6 +70,14 @@ export default async function ToolsDirectoryPage({
 		categorySlug: category,
 		page,
 	})
+
+	const totalPages = Math.max(1, Math.ceil(result.total / result.pageSize))
+	if (page > totalPages) {
+		const query = new URLSearchParams()
+		if (category) query.set("category", category)
+		if (totalPages > 1) query.set("page", String(totalPages))
+		redirect(query.size ? `/tools?${query.toString()}` : "/tools")
+	}
 
 	const items = result.items as ToolCardData[]
 
@@ -195,7 +231,7 @@ export default async function ToolsDirectoryPage({
 									page={page}
 									pageSize={result.pageSize}
 									total={result.total}
-									basePath="/tools"
+									basePath={category ? `/tools?category=${encodeURIComponent(category)}` : "/tools"}
 								/>
 							</div>
 						) : null}
