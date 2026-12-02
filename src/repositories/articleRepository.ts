@@ -143,9 +143,10 @@ export async function listArticles(
 		prisma.article.findMany({
 			where,
 			include: articleWithRelations,
-			orderBy: {
-				publishedAt: "desc",
-			},
+			orderBy: [
+				{ publishedAt: "desc" },
+				{ id: "desc" },
+			],
 			skip: (page - 1) * pageSize,
 			take: pageSize,
 		}),
