@@ -1,21 +1,56 @@
 import type { Metadata } from "next"
+import { redirect } from "next/navigation"
 
 import { ArticleGrid } from "@/components/article/ArticleGrid"
 import { SectionHeader } from "@/components/ui/SectionHeader"
-import { listLatestArticles } from "@/services/articleService"
+import { Pagination } from "@/components/ui/Pagination"
+import { listArticlesForIndex } from "@/services/articleService"
 import { buildMetadata, breadcrumbSchema, serializeJsonLd } from "@/lib/seo"
 
 export const revalidate = 300
 
-export const metadata: Metadata = buildMetadata({
-	title: "All Articles — AI Guides, Research & Analysis",
-	description:
-		"Explore the latest NEXORA articles on AI assistants, automation, business AI, productivity and the future of work.",
-	path: "/articles",
-})
+type Props = {
+	searchParams: Promise<{
+		page?: string
+	}>
+}
 
-export default async function ArticlesPage() {
-	const articles = await listLatestArticles(50)
+const articleArchiveDescription =
+	"Explore practical NEXORA guides, research and analysis on AI assistants, automation, business AI, productivity and the future of work."
+
+function getArchivePage(value?: string) {
+	const requestedPage = Number(value ?? "1")
+	return Number.isFinite(requestedPage) ? Math.max(1, Math.floor(requestedPage)) : 1
+}
+
+export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
+	const params = await searchParams
+	const page = getArchivePage(params.page)
+
+	return buildMetadata({
+		title: page > 1
+			? `All Articles — Page ${page} | AI Guides & Analysis`
+			: "All Articles — AI Guides, Research & Analysis",
+		description: articleArchiveDescription,
+		path: page > 1 ? `/articles?page=${page}` : "/articles",
+	})
+}
+
+export default async function ArticlesPage({ searchParams }: Props) {
+	const params = await searchParams
+	const page = getArchivePage(params.page)
+	if (params.page !== undefined) {
+		if (page === 1) redirect("/articles")
+		if (params.page !== String(page)) redirect(`/articles?page=${page}`)
+	}
+
+	const pageSize = 24
+	const result = await listArticlesForIndex(page, pageSize)
+	const { items: articles, total } = result
+	const totalPages = Math.max(1, Math.ceil(total / pageSize))
+	if (page > totalPages) {
+		redirect(totalPages === 1 ? "/articles" : `/articles?page=${totalPages}`)
+	}
 
 	return (
 		<div className="relative min-h-screen overflow-hidden pb-24 pt-8 sm:pt-12">
@@ -61,6 +96,9 @@ export default async function ArticlesPage() {
 					<SectionHeader title="Latest Articles" />
 					<div className="nexora-article-card">
 						<ArticleGrid articles={articles} />
+					</div>
+					<div className="mt-10">
+						<Pagination page={page} pageSize={pageSize} total={total} basePath="/articles" />
 					</div>
 				</section>
 			</div>
