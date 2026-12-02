@@ -17,7 +17,9 @@ export async function listTools(filter: {
 	page?: number
 	pageSize?: number
 }) {
-	const page = Math.max(1, filter.page ?? 1)
+	const requestedPage = Number.isFinite(filter.page)
+		? Math.max(1, Math.floor(filter.page ?? 1))
+		: 1
 	const pageSize = Math.min(
 		50,
 		Math.max(1, filter.pageSize ?? 24)
@@ -48,22 +50,19 @@ export async function listTools(filter: {
 			: {}),
 	}
 
-	const [items, total] = await Promise.all([
-		prisma.tool.findMany({
-			where,
-			include: { category: true },
-			orderBy: [
-				{ name: "asc" },
-				{ id: "asc" },
-			],
-			skip: (page - 1) * pageSize,
-			take: pageSize,
-		}),
-
-		prisma.tool.count({
-			where,
-		}),
-	])
+	const total = await prisma.tool.count({ where })
+	const totalPages = Math.max(1, Math.ceil(total / pageSize))
+	const page = Math.min(requestedPage, totalPages)
+	const items = await prisma.tool.findMany({
+		where,
+		include: { category: true },
+		orderBy: [
+			{ name: "asc" },
+			{ id: "asc" },
+		],
+		skip: (page - 1) * pageSize,
+		take: pageSize,
+	})
 
 	return {
 		items,
