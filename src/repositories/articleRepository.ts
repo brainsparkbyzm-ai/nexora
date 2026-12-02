@@ -75,7 +75,9 @@ export async function listArticles(
 	page: number
 	pageSize: number
 }> {
-	const page = Math.max(1, filter.page ?? 1)
+	const requestedPage = Number.isFinite(filter.page)
+		? Math.max(1, Math.floor(filter.page ?? 1))
+		: 1
 	const pageSize = Math.min(
 		50,
 		Math.max(1, filter.pageSize ?? 12)
@@ -139,22 +141,19 @@ export async function listArticles(
 		]
 	}
 
-	const [items, total] = await Promise.all([
-		prisma.article.findMany({
-			where,
-			include: articleWithRelations,
-			orderBy: [
-				{ publishedAt: "desc" },
-				{ id: "desc" },
-			],
-			skip: (page - 1) * pageSize,
-			take: pageSize,
-		}),
-
-		prisma.article.count({
-			where,
-		}),
-	])
+	const total = await prisma.article.count({ where })
+	const totalPages = Math.max(1, Math.ceil(total / pageSize))
+	const page = Math.min(requestedPage, totalPages)
+	const items = await prisma.article.findMany({
+		where,
+		include: articleWithRelations,
+		orderBy: [
+			{ publishedAt: "desc" },
+			{ id: "desc" },
+		],
+		skip: (page - 1) * pageSize,
+		take: pageSize,
+	})
 
 	return {
 		items,
