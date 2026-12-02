@@ -224,7 +224,7 @@ export default async function CategoryPage({
 				    FEATURED STORY
 				======================================================== */}
 
-				{featured ? (
+				{page === 1 && featured ? (
 					<section className="nexora-section mx-auto w-full max-w-content px-4 animate-fade-up">
 						<SectionHeader title="Featured Story" />
 
