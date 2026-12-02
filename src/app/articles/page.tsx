@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { redirect } from "next/navigation"
 
 import { ArticleGrid } from "@/components/article/ArticleGrid"
 import { SectionHeader } from "@/components/ui/SectionHeader"
@@ -38,9 +39,18 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 export default async function ArticlesPage({ searchParams }: Props) {
 	const params = await searchParams
 	const page = getArchivePage(params.page)
+	if (params.page !== undefined) {
+		if (page === 1) redirect("/articles")
+		if (params.page !== String(page)) redirect(`/articles?page=${page}`)
+	}
+
 	const pageSize = 24
 	const result = await listArticlesForIndex(page, pageSize)
 	const { items: articles, total } = result
+	const totalPages = Math.max(1, Math.ceil(total / pageSize))
+	if (page > totalPages) {
+		redirect(totalPages === 1 ? "/articles" : `/articles?page=${totalPages}`)
+	}
 
 	return (
 		<div className="relative min-h-screen overflow-hidden pb-24 pt-8 sm:pt-12">
