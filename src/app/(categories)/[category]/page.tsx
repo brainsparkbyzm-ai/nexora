@@ -53,11 +53,6 @@ export async function generateMetadata({
 	const { category: slug } = await params
 	const { page: pageParam } = await searchParams
 	const page = getCategoryPage(pageParam)
-	if (pageParam !== undefined) {
-		if (page === 1) redirect(`/${slug}`)
-		if (pageParam !== String(page)) redirect(`/${slug}?page=${page}`)
-	}
-	const page = getCategoryPage(pageParam)
 
 	const category = await findCategoryBySlug(slug)
 
@@ -82,6 +77,11 @@ export default async function CategoryPage({
 }: Props) {
 	const { category: slug } = await params
 	const { page: pageParam } = await searchParams
+	const page = getCategoryPage(pageParam)
+	if (pageParam !== undefined) {
+		if (page === 1) redirect(`/${slug}`)
+		if (pageParam !== String(page)) redirect(`/${slug}?page=${page}`)
+	}
 
 	const knownCategory = await isKnownCategorySlug(slug)
 
