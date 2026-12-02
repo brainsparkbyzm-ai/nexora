@@ -52,9 +52,10 @@ export async function listTools(filter: {
 		prisma.tool.findMany({
 			where,
 			include: { category: true },
-			orderBy: {
-				name: "asc",
-			},
+			orderBy: [
+				{ name: "asc" },
+				{ id: "asc" },
+			],
 			skip: (page - 1) * pageSize,
 			take: pageSize,
 		}),
