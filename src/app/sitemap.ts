@@ -37,7 +37,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 		{ url: siteConfig.url, changeFrequency: "daily", priority: 1 },
 		{ url: new URL("/tools", siteConfig.url).toString(), changeFrequency: "daily", priority: 0.8 },
 		{ url: new URL("/compare", siteConfig.url).toString(), changeFrequency: "weekly", priority: 0.7 },
-		{ url: new URL("/compare", siteConfig.url).toString(), changeFrequency: "weekly", priority: 0.7 },
 		{ url: new URL("/ai-agent-builders", siteConfig.url).toString(), changeFrequency: "weekly", priority: 0.85 },
 		{ url: new URL("/articles", siteConfig.url).toString(), changeFrequency: "daily", priority: 0.8 },
 		{ url: new URL("/newsletter", siteConfig.url).toString(), changeFrequency: "monthly", priority: 0.5 },
