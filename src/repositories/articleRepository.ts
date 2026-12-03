@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma"
 import { Prisma } from "@prisma/client"
+import type { ArticleCardData } from "@/types/content"
 
 type ArticleStatus = NonNullable<Prisma.ArticleWhereInput["status"]>
 
@@ -26,6 +27,24 @@ const articleWithRelations = {
 
 export type ArticleWithRelations = Prisma.ArticleGetPayload<{
 	include: typeof articleWithRelations
+}>
+
+const relatedArticleSelect = {
+	id: true,
+	slug: true,
+	title: true,
+	excerpt: true,
+	heroImage: true,
+	readingTime: true,
+	publishedAt: true,
+	categoryId: true,
+	author: { select: { name: true, slug: true } },
+	category: { select: { name: true, slug: true } },
+	tags: { select: { tagId: true } },
+} satisfies Prisma.ArticleSelect
+
+type RelatedArticleCandidate = Prisma.ArticleGetPayload<{
+	select: typeof relatedArticleSelect
 }>
 
 export async function findPublishedArticleBySlug(
@@ -166,14 +185,13 @@ export async function listArticles(
 export async function listRelatedArticles(
 	article: ArticleWithRelations,
 	limit: number
-): Promise<ArticleWithRelations[]> {
+): Promise<ArticleCardData[]> {
 	const safeLimit = Math.max(1, Math.min(12, limit))
 	const tagIds = article.tags.map(({ tagId }) => tagId)
 
-	// Fetch a bounded candidate pool from the same category or with shared tags.
-	// Rank by actual topical overlap instead of showing only the newest posts
-	// from the category, which can be unrelated to the current article.
-	const candidates = await prisma.article.findMany({
+	// Fetch only card fields for the bounded candidate pool. The article body
+	// and full tag records are not needed to rank or render related cards.
+	const candidates: RelatedArticleCandidate[] = await prisma.article.findMany({
 		where: {
 			status: "PUBLISHED",
 			slug: { notIn: canonicalArticleRedirectSlugs },
@@ -185,7 +203,7 @@ export async function listRelatedArticles(
 					: []),
 			],
 		},
-		include: articleWithRelations,
+		select: relatedArticleSelect,
 		orderBy: { publishedAt: "desc" },
 		take: Math.max(30, safeLimit * 10),
 	})
@@ -213,7 +231,16 @@ export async function listRelatedArticles(
 			)
 		})
 		.slice(0, safeLimit)
-		.map(({ candidate }) => candidate)
+		.map(({ candidate }) => ({
+			slug: candidate.slug,
+			title: candidate.title,
+			excerpt: candidate.excerpt,
+			heroImage: candidate.heroImage,
+			readingTime: candidate.readingTime,
+			publishedAt: candidate.publishedAt,
+			author: candidate.author,
+			category: candidate.category,
+		}))
 }
 
 export async function createArticle(
