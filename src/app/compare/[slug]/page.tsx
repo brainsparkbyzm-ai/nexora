@@ -115,7 +115,7 @@ export default async function ComparisonPage({ params }: Props) {
 							},
 							{
 								name: "Compare",
-								path: "/tools",
+								path: "/compare",
 							},
 							{
 								name: `${comparison.toolA.name} vs ${comparison.toolB.name}`,
