@@ -5,7 +5,6 @@ import { ComparisonTable } from "@/components/tools/ComparisonTable"
 import { AffiliateButton } from "@/components/tools/AffiliateButton"
 import { getComparison } from "@/services/toolService"
 import { buildMetadata, breadcrumbSchema, serializeJsonLd } from "@/lib/seo"
-import { siteConfig } from "@/config/site"
 
 const asFeatureRows = (
 	value: unknown,
