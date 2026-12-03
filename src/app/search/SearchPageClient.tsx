@@ -21,14 +21,22 @@ export function SearchPageClient({
 	initialResult,
 	popularSearches,
 	page,
+	initialType,
+	categorySlug,
 }: {
 	initialQuery: string
 	initialResult: SearchResult | null
 	popularSearches: string[]
 	page: number
+	initialType: "all" | "article" | "tool" | "category" | "review"
+	categorySlug?: string
 }) {
 	const router = useRouter()
 	const [query, setQuery] = useState(initialQuery)
+	const paginationParams = new URLSearchParams({ q: initialQuery })
+	if (initialType !== "all") paginationParams.set("type", initialType)
+	if (categorySlug) paginationParams.set("category", categorySlug)
+	const paginationBasePath = `/search?${paginationParams.toString()}`
 
 	function runSearch(nextQuery: string) {
 		if (!nextQuery.trim()) return
@@ -129,7 +137,7 @@ export function SearchPageClient({
 								page={page}
 								pageSize={initialResult.pageSize}
 								total={initialResult.totalCount}
-								basePath={`/search?q=${encodeURIComponent(initialQuery)}`}
+								basePath={paginationBasePath}
 							/>
 						</>
 					)}
