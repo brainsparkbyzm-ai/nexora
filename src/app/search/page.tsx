@@ -61,6 +61,8 @@ export default async function SearchPage({
 			initialResult={result}
 			popularSearches={POPULAR_SEARCHES}
 			page={page}
+			initialType={type ?? "all"}
+			categorySlug={params.category}
 		/>
 	)
 }
