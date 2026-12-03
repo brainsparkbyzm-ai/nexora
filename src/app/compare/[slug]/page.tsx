@@ -4,7 +4,7 @@ import type { Metadata } from "next"
 import { ComparisonTable } from "@/components/tools/ComparisonTable"
 import { AffiliateButton } from "@/components/tools/AffiliateButton"
 import { getComparison } from "@/services/toolService"
-import { buildMetadata, breadcrumbSchema } from "@/lib/seo"
+import { buildMetadata, breadcrumbSchema, serializeJsonLd } from "@/lib/seo"
 import { siteConfig } from "@/config/site"
 
 const asFeatureRows = (
@@ -107,7 +107,7 @@ export default async function ComparisonPage({ params }: Props) {
 			<script
 				type="application/ld+json"
 				dangerouslySetInnerHTML={{
-					__html: JSON.stringify(
+					__html: serializeJsonLd(
 						breadcrumbSchema([
 							{
 								name: "Home",
