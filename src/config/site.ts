@@ -139,7 +139,7 @@ export const footerNav = {
 	resources: [
 		{ label: "AI Coding", href: "/ai-coding" },
 		{ label: "AI Image", href: "/ai-image" },
-		{ label: "Comparisons", href: "/tools" },
+		{ label: "Comparisons", href: "/compare" },
 		{ label: "Search", href: "/search" },
 		{ label: "RSS Feed", href: "/feed.xml" },
 	] satisfies NavItem[],
