@@ -5,7 +5,6 @@ import { ComparisonTable } from "@/components/tools/ComparisonTable"
 import { AffiliateButton } from "@/components/tools/AffiliateButton"
 import { getComparison } from "@/services/toolService"
 import { buildMetadata, breadcrumbSchema, serializeJsonLd } from "@/lib/seo"
-import { siteConfig } from "@/config/site"
 
 const asFeatureRows = (
 	value: unknown,
@@ -115,7 +114,7 @@ export default async function ComparisonPage({ params }: Props) {
 							},
 							{
 								name: "Compare",
-								path: "/tools",
+								path: "/compare",
 							},
 							{
 								name: `${comparison.toolA.name} vs ${comparison.toolB.name}`,
