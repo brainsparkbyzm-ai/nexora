@@ -21,7 +21,7 @@ import {
 } from "@/services/articleService"
 
 import { listTools } from "@/repositories/toolRepository"
-import { buildMetadata, breadcrumbSchema } from "@/lib/seo"
+import { buildMetadata, breadcrumbSchema, serializeJsonLd } from "@/lib/seo"
 import { coreCategorySlugs } from "@/config/site"
 
 export const revalidate = 300
@@ -153,7 +153,7 @@ export default async function CategoryPage({
 			<script
 				type="application/ld+json"
 				dangerouslySetInnerHTML={{
-					__html: JSON.stringify(
+					__html: serializeJsonLd(
 						breadcrumbSchema([
 							{
 								name: "Home",
