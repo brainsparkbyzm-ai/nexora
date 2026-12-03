@@ -16,7 +16,7 @@ export default async function ComparisonsDirectoryPage() {
 	const comparisons = await listAllComparisons()
 
 	return (
-		<main className="mx-auto w-full max-w-content px-4 py-12 sm:py-16">
+		<section className="mx-auto w-full max-w-content px-4 py-12 sm:py-16">
 			<script
 				type="application/ld+json"
 				dangerouslySetInnerHTML={{
@@ -64,6 +64,6 @@ export default async function ComparisonsDirectoryPage() {
 					<Link href="/tools" className="mt-6 inline-flex font-semibold text-nexora-cyan hover:text-nexora-text">Browse all AI tools</Link>
 				</div>
 			)}
-		</main>
+		</section>
 	)
 }
