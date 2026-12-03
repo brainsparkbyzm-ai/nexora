@@ -87,7 +87,12 @@ export function SearchPageClient({
 						{TYPE_FILTERS.map((filter) => (
 							<Link
 								key={filter.value}
-								href={`/search?q=${encodeURIComponent(initialQuery)}&type=${filter.value}`}
+								href={(() => {
+									const params = new URLSearchParams({ q: initialQuery })
+									if (filter.value !== "all") params.set("type", filter.value)
+									if (categorySlug) params.set("category", categorySlug)
+									return `/search?${params.toString()}`
+								})()}
 								className="rounded-pill border border-nexora-border px-4 py-2 text-caption text-nexora-muted hover:border-nexora-blue hover:text-nexora-text"
 							>
 								{filter.label}
