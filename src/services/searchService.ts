@@ -1,20 +1,13 @@
-import { prisma, } from "@/lib/prisma"
+import { prisma } from "@/lib/prisma"
 import { ArticleStatus, Prisma, type Category } from "@prisma/client"
 import { track } from "@/lib/analytics"
 import type { ArticleCardData, ToolCardData } from "@/types/content"
 
 /**
- * Site-wide search across articles, tools, categories, and reviews.
- * Server-side (Prisma contains/insensitive) so results stay fast and
- * correct without shipping a client-side search index.
- *
- * "review" results surface as Tools that have a published Review attached
- * (Review is a 1:1 extension of Tool -- see prisma/schema.prisma) and are
- * returned in the same `tools` bucket, since the search UI (SearchPageClient)
- * renders tool results through the existing ToolCard component rather than a
- * separate reviews list.
+ * Site-wide search across published articles, tools, categories, and reviews.
+ * Counts are queried independently from the paginated result rows so the
+ * pagination UI reflects the actual number of matching records.
  */
-
 export type SearchResultType = "all" | "article" | "tool" | "category" | "review"
 
 export type SearchFilters = {
@@ -35,8 +28,8 @@ export type SearchResult = {
 }
 
 export async function searchContent(filters: SearchFilters): Promise<SearchResult> {
-	const page = Math.max(1, filters.page ?? 1)
-	const pageSize = Math.min(50, Math.max(1, filters.pageSize ?? 10))
+	const page = Math.max(1, Math.floor(filters.page ?? 1))
+	const pageSize = Math.min(50, Math.max(1, Math.floor(filters.pageSize ?? 10)))
 	const q = filters.query.trim()
 	const type = filters.type ?? "all"
 
@@ -46,6 +39,15 @@ export async function searchContent(filters: SearchFilters): Promise<SearchResul
 	const wantsTools = type === "all" || type === "tool" || type === "review"
 	const wantsCategories = type === "all" || type === "category"
 
+	const articleWhere: Prisma.ArticleWhereInput = {
+		status: ArticleStatus.PUBLISHED,
+		...(filters.categorySlug ? { category: { slug: filters.categorySlug } } : {}),
+		OR: [
+			{ title: { contains: q, mode: "insensitive" } },
+			{ excerpt: { contains: q, mode: "insensitive" } },
+		],
+	}
+
 	const toolConditions: Prisma.ToolWhereInput[] = [
 		{ name: { contains: q, mode: "insensitive" } },
 		{ description: { contains: q, mode: "insensitive" } },
@@ -53,18 +55,18 @@ export async function searchContent(filters: SearchFilters): Promise<SearchResul
 	if (type === "review") {
 		toolConditions.push({ review: { summary: { contains: q, mode: "insensitive" } } })
 	}
+	const toolWhere: Prisma.ToolWhereInput = {
+		...(type === "review" ? { review: { isNot: null } } : {}),
+		OR: toolConditions,
+	}
+	const categoryWhere: Prisma.CategoryWhereInput = {
+		name: { contains: q, mode: "insensitive" },
+	}
 
-	const [articles, tools, categories] = await Promise.all([
+	const [articles, tools, categories, articleCount, toolCount, categoryCount] = await Promise.all([
 		wantsArticles
 			? prisma.article.findMany({
-					where: {
-						status: ArticleStatus.PUBLISHED,
-						...(filters.categorySlug ? { category: { slug: filters.categorySlug } } : {}),
-						OR: [
-							{ title: { contains: q, mode: "insensitive" } },
-							{ excerpt: { contains: q, mode: "insensitive" } },
-						],
-					},
+					where: articleWhere,
 					include: { author: true, category: true },
 					take: pageSize,
 					skip: (page - 1) * pageSize,
@@ -73,10 +75,7 @@ export async function searchContent(filters: SearchFilters): Promise<SearchResul
 			: Promise.resolve([]),
 		wantsTools
 			? prisma.tool.findMany({
-					where: {
-						...(type === "review" ? { review: { isNot: null } } : {}),
-						OR: toolConditions,
-					},
+					where: toolWhere,
 					include: { category: true },
 					take: pageSize,
 					skip: (page - 1) * pageSize,
@@ -85,13 +84,17 @@ export async function searchContent(filters: SearchFilters): Promise<SearchResul
 			: Promise.resolve([]),
 		wantsCategories
 			? prisma.category.findMany({
-					where: { name: { contains: q, mode: "insensitive" } },
+					where: categoryWhere,
 					take: pageSize,
+					orderBy: { name: "asc" },
 				})
 			: Promise.resolve([]),
+		wantsArticles ? prisma.article.count({ where: articleWhere }) : Promise.resolve(0),
+		wantsTools ? prisma.tool.count({ where: toolWhere }) : Promise.resolve(0),
+		wantsCategories ? prisma.category.count({ where: categoryWhere }) : Promise.resolve(0),
 	])
 
-	const totalCount = articles.length + tools.length + categories.length
+	const totalCount = articleCount + toolCount + categoryCount
 	void track({ name: "search", query: q, resultCount: totalCount })
 
 	return { articles, tools, categories, totalCount, page, pageSize }
