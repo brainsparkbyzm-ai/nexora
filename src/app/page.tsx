@@ -413,7 +413,7 @@ export default async function HomePage() {
 								</Link>
 							</li>
 							<li>
-								<Link href="/articles/measure-ai-productivity-roi" className="text-small font-semibold text-nexora-turquoise underline-offset-4 hover:underline">
+								<Link href="/articles/ai-roi-how-to-measure-whether-your-ai-investment-is-paying-off" className="text-small font-semibold text-nexora-turquoise underline-offset-4 hover:underline">
 									Measure the productivity ROI of AI
 								</Link>
 							</li>
