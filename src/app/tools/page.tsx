@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 import { redirect } from "next/navigation"
 
 import { SectionHeader } from "@/components/ui/SectionHeader"
@@ -155,6 +156,10 @@ export default async function ToolsDirectoryPage({
 								summaries, key features and editorial pros and cons.
 								Plans and pricing can change, so confirm current details with each provider.
 							</p>
+
+							<Link href="/compare" className="mt-4 inline-flex font-semibold text-nexora-turquoise underline underline-offset-4 transition-colors hover:text-nexora-yellow">
+								Compare AI tools side by side
+							</Link>
 
 							<div className="mx-auto mt-7 h-px w-24 bg-gradient-to-r from-transparent via-nexora-turquoise to-transparent" />
 

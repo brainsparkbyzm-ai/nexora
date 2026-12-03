@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation"
 import type { Metadata } from "next"
 
+import { Breadcrumbs } from "@/components/article/Breadcrumbs"
 import { ComparisonTable } from "@/components/tools/ComparisonTable"
 import { AffiliateButton } from "@/components/tools/AffiliateButton"
 import { getComparison } from "@/services/toolService"
@@ -123,6 +124,14 @@ export default async function ComparisonPage({ params }: Props) {
 						]),
 					),
 				}}
+			/>
+
+			<Breadcrumbs
+				items={[
+					{ name: "Home", href: "/" },
+					{ name: "Comparisons", href: "/compare" },
+					{ name: `${comparison.toolA.name} vs ${comparison.toolB.name}` },
+				]}
 			/>
 
 			<span className="text-metadata font-semibold uppercase tracking-wide text-nexora-cyan">
