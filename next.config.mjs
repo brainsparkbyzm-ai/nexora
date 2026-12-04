@@ -109,6 +109,7 @@ const nextConfig = {
 			{ source: "/articles/chatgpt-review-2026-is-chatgpt-still-worth-paying-for", destination: "/articles/chatgpt-review-2026", permanent: true },
 			{ source: "/articles/zapier-vs-make-vs-n8n-which-automation-platform-is-best", destination: "/articles/zapier-vs-make-vs-n8n", permanent: true },
 			{ source: "/articles/claude-review-2026-is-it-better-than-chatgpt", destination: "/articles/claude-review-2026-better-than-chatgpt", permanent: true },
+			{ source: "/articles/measure-ai-productivity-roi", destination: "/articles/ai-roi-how-to-measure-whether-your-ai-investment-is-paying-off", permanent: true },
 			{ source: "/post", destination: "/articles", permanent: true },
 			{ source: "/ai-agents", destination: "/ai-assistants", permanent: true },
 			{ source: "/ai-tools", destination: "/tools", permanent: true },
