@@ -73,6 +73,11 @@ export async function listToolsDirectory(params: {
 	})
 }
 
+/** Lightweight lookup for page metadata; avoids loading review relations and related content. */
+export async function getToolMetadata(slug: string) {
+	return toolRepo.findToolMetadataBySlug(slug)
+}
+
 export async function getToolReview(
 	slug: string,
 ): Promise<ToolReviewViewModel | null> {
