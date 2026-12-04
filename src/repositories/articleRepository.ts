@@ -26,8 +26,26 @@ const articleWithRelations = {
 	},
 } satisfies Prisma.ArticleInclude
 
+const articleForReadingInclude = {
+	...articleWithRelations,
+	relatedTools: {
+		select: {
+			tool: {
+				select: {
+					slug: true,
+					name: true,
+				},
+			},
+		},
+	},
+} satisfies Prisma.ArticleInclude
+
 export type ArticleWithRelations = Prisma.ArticleGetPayload<{
 	include: typeof articleWithRelations
+}>
+
+export type ArticleForReading = Prisma.ArticleGetPayload<{
+	include: typeof articleForReadingInclude
 }>
 
 const relatedArticleSelect = {
@@ -57,6 +75,18 @@ export async function findPublishedArticleBySlug(
 			status: "PUBLISHED",
 		},
 		include: articleWithRelations,
+	})
+}
+
+export async function findPublishedArticleForReadingBySlug(
+	slug: string
+): Promise<ArticleForReading | null> {
+	return prisma.article.findFirst({
+		where: {
+			slug,
+			status: "PUBLISHED",
+		},
+		include: articleForReadingInclude,
 	})
 }
 
