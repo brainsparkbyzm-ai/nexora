@@ -113,7 +113,7 @@ export default async function ToolReviewPage({ params }: Props) {
 					</Link>
 					<span className="text-nexora-muted-2" aria-hidden="true">/</span>
 					<span aria-current="page" className="text-nexora-turquoise">
-						{tool.category.name}
+						{tool.name}
 					</span>
 				</nav>
 
