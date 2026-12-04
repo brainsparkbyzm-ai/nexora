@@ -107,7 +107,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 		priority: 0.4,
 	}))
 
-	return [
+	const routes = [
 		...staticRoutes,
 		...categoryRoutes,
 		...articleRoutes,
@@ -115,4 +115,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 		...comparisonRoutes,
 		...authorRoutes,
 	]
+
+	// A category slug can overlap a static route. Emit each canonical URL once.
+	return [...new Map(routes.map((route) => [route.url, route])).values()]
 }
