@@ -100,6 +100,14 @@ const nextConfig = {
 
 	async redirects() {
 		return [
+			// The legacy Vercel hostname was selected by Google as a duplicate canonical.
+			// Redirect it permanently to the public www domain so it cannot compete.
+			{
+				source: "/:path*",
+				has: [{ type: "host", value: "nexora-teal-psi.vercel.app" }],
+				destination: "https://www.nexorahub.space/:path*",
+				permanent: true,
+			},
 			{
 				source: "/:path*",
 				has: [{ type: "host", value: "nexorahub.space" }],
