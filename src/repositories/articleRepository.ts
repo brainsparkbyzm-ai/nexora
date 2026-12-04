@@ -183,6 +183,25 @@ export async function listArticles(
 	}
 }
 
+export async function listRelatedTools(
+	articleId: string,
+): Promise<Array<{ slug: string; name: string; description: string }>> {
+	const relations = await prisma.articleTool.findMany({
+		where: { articleId },
+		select: {
+			tool: {
+				select: {
+					slug: true,
+					name: true,
+					description: true,
+				},
+			},
+		},
+	})
+
+	return relations.map(({ tool }) => tool)
+}
+
 export async function listRelatedArticles(
 	article: ArticleWithRelations,
 	limit: number
