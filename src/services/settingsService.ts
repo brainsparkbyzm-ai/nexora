@@ -1,12 +1,23 @@
+import { unstable_cache, revalidateTag } from "next/cache"
 import { prisma } from "@/lib/prisma"
 import { defaultHomepageSections } from "@/config/site"
 
+const getCachedSiteSettings = unstable_cache(
+	async () =>
+		prisma.siteSettings.findUnique({
+			where: {
+				id: "singleton",
+			},
+		}),
+	["site-settings"],
+	{
+		revalidate: 60,
+		tags: ["site-settings"],
+	},
+)
+
 export async function getSiteSettings() {
-	return prisma.siteSettings.findUnique({
-		where: {
-			id: "singleton",
-		},
-	})
+	return getCachedSiteSettings()
 }
 
 export async function getHomepageSections() {
@@ -23,7 +34,7 @@ export async function upsertSiteSettings(data: {
 	adsEnabled?: boolean
 	affiliateEnabled?: boolean
 }) {
-	return prisma.siteSettings.upsert({
+	const settings = await prisma.siteSettings.upsert({
 		where: {
 			id: "singleton",
 		},
@@ -91,4 +102,7 @@ export async function upsertSiteSettings(data: {
 				: {}),
 		},
 	})
+
+	revalidateTag("site-settings")
+	return settings
 }
