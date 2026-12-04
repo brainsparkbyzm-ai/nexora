@@ -11,6 +11,7 @@ import { NewsletterForm } from "@/components/forms/NewsletterForm"
 import { AdSlot } from "@/components/monetization/AdSlot"
 
 import {
+	getArticleForMetadata,
 	getArticleForReading,
 	getRelatedArticlesForArticle,
 } from "@/services/articleService"
@@ -107,7 +108,7 @@ export async function generateMetadata({
 }: Props): Promise<Metadata> {
 	const { slug } = await params
 
-	const article = await getArticleForReading(slug)
+	const article = await getArticleForMetadata(slug)
 
 	if (!article) {
 		return {}
