@@ -42,6 +42,11 @@ export async function getArticleForReading(slug: string) {
 	return article
 }
 
+/** Fetch article data for metadata without recording a page-view event. */
+export async function getArticleForMetadata(slug: string) {
+	return articleRepo.findPublishedArticleBySlug(slug)
+}
+
 export async function getRelatedArticles(
 	slug: string,
 	limit = 3,
