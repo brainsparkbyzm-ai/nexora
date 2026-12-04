@@ -423,6 +423,11 @@ export default async function HomePage() {
 								</Link>
 							</li>
 							<li>
+								<Link href="/compare" className="text-small font-semibold text-nexora-turquoise underline-offset-4 hover:underline">
+									Compare AI tools side by side
+								</Link>
+							</li>
+							<li>
 								<Link href="/articles/10-ai-workflows-that-can-save-you-hours-every-week" className="text-small font-semibold text-nexora-turquoise underline-offset-4 hover:underline">
 									10 AI workflows to save hours every week
 								</Link>
