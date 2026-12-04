@@ -6,7 +6,7 @@ import { ToolCard } from "@/components/tools/ToolCard"
 import { ArticleGrid } from "@/components/article/ArticleGrid"
 
 import { formatDate } from "@/lib/utils"
-import { getToolReview } from "@/services/toolService"
+import { getToolMetadata, getToolReview } from "@/services/toolService"
 import {
 	buildMetadata,
 	breadcrumbSchema,
@@ -28,7 +28,7 @@ export async function generateMetadata({
 	params,
 }: Props): Promise<Metadata> {
 	const { slug } = await params
-	const tool = await getToolReview(slug)
+	const tool = await getToolMetadata(slug)
 
 	if (!tool) {
 		return {}
