@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation"
+import Link from "next/link"
 import type { Metadata } from "next"
 
 import { AffiliateButton } from "@/components/tools/AffiliateButton"
@@ -93,13 +94,28 @@ export default async function ToolReviewPage({ params }: Props) {
 
 			<div className="mx-auto w-full max-w-hero px-4">
 				{/* Breadcrumb-style context */}
-				<div className="mb-8 flex flex-wrap items-center gap-2 text-caption text-nexora-muted">
-					<span>AI Tools</span>
-					<span className="text-nexora-muted-2">/</span>
-					<span className="text-nexora-turquoise">
-						{tool.category.name}
+				<nav
+					aria-label="Breadcrumb"
+					className="mb-8 flex flex-wrap items-center gap-2 text-caption text-nexora-muted"
+				>
+					<Link
+						href="/"
+						className="transition-colors hover:text-nexora-turquoise"
+					>
+						Home
+					</Link>
+					<span className="text-nexora-muted-2" aria-hidden="true">/</span>
+					<Link
+						href="/tools"
+						className="transition-colors hover:text-nexora-turquoise"
+					>
+						AI Tools
+					</Link>
+					<span className="text-nexora-muted-2" aria-hidden="true">/</span>
+					<span aria-current="page" className="text-nexora-turquoise">
+						{tool.name}
 					</span>
-				</div>
+				</nav>
 
 				<div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
 					{/* Main content */}
