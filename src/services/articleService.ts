@@ -47,6 +47,10 @@ export async function getArticleForMetadata(slug: string) {
 	return articleRepo.findPublishedArticleBySlug(slug)
 }
 
+export function getRelatedToolsForArticle(articleId: string) {
+	return articleRepo.listRelatedTools(articleId)
+}
+
 export async function getRelatedArticles(
 	slug: string,
 	limit = 3,
