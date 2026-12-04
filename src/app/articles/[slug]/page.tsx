@@ -15,7 +15,6 @@ import {
 	getArticleForMetadata,
 	getArticleForReading,
 	getRelatedArticlesForArticle,
-	getRelatedToolsForArticle,
 } from "@/services/articleService"
 
 import { formatDate } from "@/lib/utils"
@@ -135,10 +134,8 @@ export default async function ArticlePage({ params }: Props) {
 		notFound()
 	}
 
-	const [related, relatedTools] = await Promise.all([
-		getRelatedArticlesForArticle(article, 3),
-		getRelatedToolsForArticle(article.id),
-	])
+	const related = await getRelatedArticlesForArticle(article, 3)
+	const relatedTools = article.relatedTools.map(({ tool }) => tool)
 	const toc = extractTableOfContents(article.content)
 	const articleUrl = `${siteConfig.url}/articles/${article.slug}`
 

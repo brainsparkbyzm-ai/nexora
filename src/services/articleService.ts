@@ -27,7 +27,7 @@ export type CreateArticleInput = {
 
 export async function getArticleForReading(slug: string) {
 	const article =
-		await articleRepo.findPublishedArticleBySlug(slug)
+		await articleRepo.findPublishedArticleForReadingBySlug(slug)
 
 	if (!article) {
 		return null
