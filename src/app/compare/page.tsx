@@ -34,6 +34,9 @@ export default async function ComparisonsDirectoryPage() {
 				<p className="mt-4 text-body leading-relaxed text-nexora-muted">
 					Compare popular AI platforms side by side, understand their practical differences, and choose the tools that fit your workflow.
 				</p>
+				<Link href="/tools" className="mt-5 inline-flex font-semibold text-nexora-cyan underline underline-offset-4 transition-colors hover:text-nexora-text">
+					Browse all AI tools
+				</Link>
 			</header>
 
 			{comparisons.length > 0 ? (
