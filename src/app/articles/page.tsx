@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 import { redirect } from "next/navigation"
 
 import { ArticleGrid } from "@/components/article/ArticleGrid"
@@ -89,6 +90,14 @@ export default async function ArticlesPage({ searchParams }: Props) {
 							Explore practical guides, research and analysis on AI assistants,
 							automation, business AI and the future of work.
 						</p>
+						<nav className="mt-5 flex flex-wrap justify-center gap-5" aria-label="Explore NEXORA directories">
+							<Link href="/tools" className="font-semibold text-nexora-turquoise underline underline-offset-4 transition-colors hover:text-nexora-text">
+								Browse all AI tools
+							</Link>
+							<Link href="/compare" className="font-semibold text-nexora-turquoise underline underline-offset-4 transition-colors hover:text-nexora-text">
+								Compare AI tools
+							</Link>
+						</nav>
 					</div>
 				</section>
 
