@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation"
+import Link from "next/link"
 import type { Metadata } from "next"
 
 import { OptimizedImage } from "@/components/media/OptimizedImage"
@@ -14,6 +15,7 @@ import {
 	getArticleForMetadata,
 	getArticleForReading,
 	getRelatedArticlesForArticle,
+	getRelatedToolsForArticle,
 } from "@/services/articleService"
 
 import { formatDate } from "@/lib/utils"
@@ -133,7 +135,10 @@ export default async function ArticlePage({ params }: Props) {
 		notFound()
 	}
 
-	const related = await getRelatedArticlesForArticle(article, 3)
+	const [related, relatedTools] = await Promise.all([
+		getRelatedArticlesForArticle(article, 3),
+		getRelatedToolsForArticle(article.id),
+	])
 	const toc = extractTableOfContents(article.content)
 	const articleUrl = `${siteConfig.url}/articles/${article.slug}`
 
@@ -355,6 +360,26 @@ export default async function ArticlePage({ params }: Props) {
 					</section>
 				</div>
 			</div>
+
+			{/* Curated tools explicitly associated with this article */}
+			{relatedTools.length > 0 ? (
+				<section className="mx-auto mt-12 w-full max-w-article px-4" aria-labelledby="related-tools-heading">
+					<div className="rounded-card border border-nexora-border bg-nexora-surface/20 p-5 sm:p-6">
+						<h2 id="related-tools-heading" className="text-h3 text-nexora-text">
+							Tools covered in this guide
+						</h2>
+						<ul className="mt-4 flex flex-wrap gap-x-5 gap-y-3">
+							{relatedTools.map((tool) => (
+								<li key={tool.slug}>
+									<Link href={`/tools/${tool.slug}`} className="font-semibold text-nexora-turquoise underline-offset-4 hover:underline">
+										{tool.name}
+									</Link>
+								</li>
+							))}
+						</ul>
+					</div>
+				</section>
+			) : null}
 
 			{/* Related articles */}
 			<div className="mx-auto mt-16 w-full max-w-hero px-4">
