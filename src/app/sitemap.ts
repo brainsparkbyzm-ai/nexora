@@ -12,9 +12,21 @@ export const revalidate = 300
  * Search, admin, API and other parameterized utility pages are not listed.
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+	// Keep redirect-only duplicates out of both article and archive sitemap entries.
+	const redirectedArticleSlugs = new Set([
+		"chatgpt-review-2026-is-chatgpt-still-worth-paying-for",
+		"zapier-vs-make-vs-n8n-which-automation-platform-is-best",
+		"claude-review-2026-is-it-better-than-chatgpt",
+		"measure-ai-productivity-roi",
+	])
+	const publishedArticleFilter = {
+		status: "PUBLISHED" as const,
+		slug: { notIn: [...redirectedArticleSlugs] },
+	}
+
 	const [articles, tools, comparisons, categories, authors] = await Promise.all([
 		prisma.article.findMany({
-			where: { status: "PUBLISHED" },
+			where: publishedArticleFilter,
 				select: { slug: true, updatedAt: true },
 		}),
 		prisma.tool.findMany({
@@ -24,11 +36,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 			select: { slug: true, updatedAt: true },
 		}),
 		prisma.category.findMany({
-			where: { articles: { some: { status: "PUBLISHED" } } },
+			where: { articles: { some: publishedArticleFilter } },
 			select: { slug: true, updatedAt: true },
 		}),
 		prisma.author.findMany({
-			where: { articles: { some: { status: "PUBLISHED" } } },
+			where: { articles: { some: publishedArticleFilter } },
 			select: { slug: true, updatedAt: true },
 		}),
 	])
@@ -68,15 +80,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 		priority: 0.7,
 	}))
 
-	// Redirected duplicate content must not be advertised in the sitemap.
-	// Keep the redirect live for old links, but expose only its canonical destination.
-	const redirectedArticleSlugs = new Set([
-		"chatgpt-review-2026-is-chatgpt-still-worth-paying-for",
-		"zapier-vs-make-vs-n8n-which-automation-platform-is-best",
-		"claude-review-2026-is-it-better-than-chatgpt",
-		"measure-ai-productivity-roi",
-	])
-
+	// Redirect-only article URLs remain reachable for old links, but are not advertised.
 	const articleRoutes: MetadataRoute.Sitemap = articles
 		.filter((article) => !redirectedArticleSlugs.has(article.slug))
 		.map((article) => ({
