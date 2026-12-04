@@ -386,10 +386,10 @@ export default async function HomePage() {
 				<section className="nexora-section mx-auto w-full max-w-content px-4 animate-fade-up" aria-labelledby="priority-guides-heading">
 					<div className="nexora-glass rounded-card border border-white/5 p-6 sm:p-8">
 						<h2 id="priority-guides-heading" className="text-h2 font-semibold text-nexora-text">
-							Practical AI Buying Guides
+							Practical AI Guides &amp; Workflows
 						</h2>
 						<p className="mt-3 max-w-3xl text-body leading-relaxed text-nexora-muted">
-							Compare tools and choose software for real business workflows with these in-depth NEXORA guides.
+							Explore useful AI workflows, compare software and choose tools for real business tasks with these in-depth NEXORA guides.
 						</p>
 						<ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
 							<li>
@@ -420,6 +420,11 @@ export default async function HomePage() {
 							<li>
 								<Link href="/articles/build-ai-workflow-from-scratch" className="text-small font-semibold text-nexora-turquoise underline-offset-4 hover:underline">
 									Build an AI workflow step by step
+								</Link>
+							</li>
+							<li>
+								<Link href="/articles/10-ai-workflows-that-can-save-you-hours-every-week" className="text-small font-semibold text-nexora-turquoise underline-offset-4 hover:underline">
+									10 AI workflows to save hours every week
 								</Link>
 							</li>
 						</ul>
