@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next"
 
 import { siteConfig } from "@/config/site"
 import { prisma } from "@/lib/prisma"
+import { canonicalArticleRedirectSlugs } from "@/lib/articleRedirects"
 
 // Refresh database-backed URLs after content is seeded or published.
 export const revalidate = 300
@@ -12,16 +13,9 @@ export const revalidate = 300
  * Search, admin, API and other parameterized utility pages are not listed.
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-	// Keep redirect-only duplicates out of both article and archive sitemap entries.
-	const redirectedArticleSlugs = new Set([
-		"chatgpt-review-2026-is-chatgpt-still-worth-paying-for",
-		"zapier-vs-make-vs-n8n-which-automation-platform-is-best",
-		"claude-review-2026-is-it-better-than-chatgpt",
-		"measure-ai-productivity-roi",
-	])
 	const publishedArticleFilter = {
 		status: "PUBLISHED" as const,
-		slug: { notIn: [...redirectedArticleSlugs] },
+		slug: { notIn: [...canonicalArticleRedirectSlugs] },
 	}
 
 	const [articles, tools, comparisons, categories, authors] = await Promise.all([
@@ -82,7 +76,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
 	// Redirect-only article URLs remain reachable for old links, but are not advertised.
 	const articleRoutes: MetadataRoute.Sitemap = articles
-		.filter((article) => !redirectedArticleSlugs.has(article.slug))
+		.filter((article) => !canonicalArticleRedirectSlugs.includes(article.slug as (typeof canonicalArticleRedirectSlugs)[number]))
 		.map((article) => ({
 		url: new URL(`/articles/${article.slug}`, siteConfig.url).toString(),
 		lastModified: article.updatedAt,
