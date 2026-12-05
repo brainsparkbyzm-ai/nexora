@@ -70,10 +70,15 @@ export default async function AuthorPage({ params }: Props) {
 		notFound()
 	}
 
-	const { items } = await listArticles({
+	const { items, total } = await listArticles({
 		authorId: author.id,
 		pageSize: 12,
 	})
+
+	// Match sitemap behavior: author archives need at least one published article.
+	if (total === 0) {
+		notFound()
+	}
 
 	return (
 		<div className="mx-auto w-full max-w-content px-4 py-16">
