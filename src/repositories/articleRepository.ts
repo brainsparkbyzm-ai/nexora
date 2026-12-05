@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/prisma"
 import { Prisma } from "@prisma/client"
 import type { ArticleCardData } from "@/types/content"
+import { canonicalArticleRedirectSlugs } from "@/lib/articleRedirects"
 
 type ArticleStatus = NonNullable<Prisma.ArticleWhereInput["status"]>
 
@@ -9,12 +10,6 @@ type ArticleStatus = NonNullable<Prisma.ArticleWhereInput["status"]>
  * Services and API routes call these functions instead of prisma.article.* directly.
  */
 
-const canonicalArticleRedirectSlugs = [
-	"chatgpt-review-2026-is-chatgpt-still-worth-paying-for",
-	"zapier-vs-make-vs-n8n-which-automation-platform-is-best",
-	"claude-review-2026-is-it-better-than-chatgpt",
-	"measure-ai-productivity-roi",
-]
 
 const articleWithRelations = {
 	author: true,
