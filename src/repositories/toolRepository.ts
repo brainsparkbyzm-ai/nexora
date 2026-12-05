@@ -79,6 +79,13 @@ export async function findToolMetadataBySlug(slug: string) {
 	})
 }
 
+export async function findToolCategoryBySlug(slug: string) {
+	return prisma.toolCategory.findUnique({
+		where: { slug },
+		select: { slug: true },
+	})
+}
+
 export async function findToolBySlug(
 	slug: string
 ): Promise<ToolWithRelations | null> {

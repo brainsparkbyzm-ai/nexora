@@ -1,12 +1,12 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { redirect } from "next/navigation"
+import { notFound, redirect } from "next/navigation"
 
 import { SectionHeader } from "@/components/ui/SectionHeader"
 import { ToolCard } from "@/components/tools/ToolCard"
 import { Pagination } from "@/components/ui/Pagination"
 
-import { listToolsDirectory } from "@/services/toolService"
+import { getToolCategory, listToolsDirectory } from "@/services/toolService"
 import { buildMetadata } from "@/lib/seo"
 
 import type { ToolCardData } from "@/types/content"
@@ -66,6 +66,10 @@ export default async function ToolsDirectoryPage({
 	}
 
 	const category = params.category?.trim() || undefined
+
+	if (category && !(await getToolCategory(category))) {
+		notFound()
+	}
 
 	const result = await listToolsDirectory({
 		categorySlug: category,
