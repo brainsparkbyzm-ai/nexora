@@ -149,6 +149,8 @@ export function serializeJsonLd(value: unknown): string {
 export function softwareApplicationSchema(tool: {
 	name: string
 	description: string
+	websiteUrl?: string | null
+	category?: { name: string } | null
 	rating?: number | null
 	ratingCount?: number | null
 }) {
@@ -157,7 +159,8 @@ export function softwareApplicationSchema(tool: {
 		"@type": "SoftwareApplication",
 		name: tool.name,
 		description: tool.description,
-		applicationCategory: "BusinessApplication",
+		url: tool.websiteUrl || undefined,
+		applicationCategory: tool.category?.name || "BusinessApplication",
 	}
 	// Only attach aggregateRating when we have a *real* rating on file.
 	if (tool.rating != null && tool.ratingCount != null && tool.ratingCount > 0) {
