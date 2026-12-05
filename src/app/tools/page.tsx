@@ -33,15 +33,17 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 	const params = await searchParams
 	const page = getToolsPage(params.page)
 	const category = params.category?.trim()
-	const query = new URLSearchParams()
-	if (category) query.set("category", category)
-	if (page > 1) query.set("page", String(page))
-	const suffix = query.toString()
+	// Category-filtered directory views are useful for visitors, but they
+	// duplicate the main directory and should not become separate search results.
+	const canonicalQuery = new URLSearchParams()
+	if (page > 1) canonicalQuery.set("page", String(page))
+	const canonicalSuffix = canonicalQuery.toString()
 
 	return buildMetadata({
 		title: page > 1 ? `AI Tool Directory — Page ${page}` : "AI Tool Directory",
 		description: toolsDirectoryDescription,
-		path: suffix ? `/tools?${suffix}` : "/tools",
+		path: canonicalSuffix ? `/tools?${canonicalSuffix}` : "/tools",
+		noindex: Boolean(category),
 	})
 }
 
