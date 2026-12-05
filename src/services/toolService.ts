@@ -78,6 +78,10 @@ export async function getToolMetadata(slug: string) {
 	return toolRepo.findToolMetadataBySlug(slug)
 }
 
+export async function getToolCategory(slug: string) {
+	return toolRepo.findToolCategoryBySlug(slug)
+}
+
 export async function getToolReview(
 	slug: string,
 ): Promise<ToolReviewViewModel | null> {
