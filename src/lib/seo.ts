@@ -88,10 +88,13 @@ export function articleSchema(article: {
 	publishedAt?: Date | null
 	updatedAt: Date
 	authorName: string
+	categoryName: string
 }) {
 	return {
 		"@context": "https://schema.org",
 		"@type": "Article",
+		inLanguage: siteConfig.locale.replace("_", "-"),
+		articleSection: article.categoryName,
 		headline: article.title,
 		description: article.excerpt,
 		image: article.heroImage ? [article.heroImage] : undefined,
