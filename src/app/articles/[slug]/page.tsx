@@ -162,6 +162,7 @@ export default async function ArticlePage({ params }: Props) {
 						articleSchema({
 							...article,
 							authorName: article.author.name,
+							categoryName: article.category.name,
 						}),
 						breadcrumbSchema([
 							{
