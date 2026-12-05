@@ -114,6 +114,9 @@ export default async function CategoryPage({
 		])
 
 	const { items, total } = articlesResult
+	// Do not serve empty category archives as indexable 200 pages.
+	if (total === 0) notFound()
+
 	const totalPages = Math.max(1, Math.ceil(total / pageSize))
 	if (page > totalPages) {
 		redirect(totalPages === 1 ? `/${slug}` : `/${slug}?page=${totalPages}`)
