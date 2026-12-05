@@ -5,7 +5,7 @@ import { ArticleGrid } from "@/components/article/ArticleGrid"
 import { prisma } from "@/lib/prisma"
 import { listArticles } from "@/repositories/articleRepository"
 import { toArticleCardData } from "@/services/articleService"
-import { buildMetadata } from "@/lib/seo"
+import { buildMetadata, serializeJsonLd } from "@/lib/seo"
 
 export const revalidate = 600
 
@@ -82,6 +82,19 @@ export default async function AuthorPage({ params }: Props) {
 
 	return (
 		<div className="mx-auto w-full max-w-content px-4 py-16">
+			<script
+				type="application/ld+json"
+				dangerouslySetInnerHTML={{
+					__html: serializeJsonLd({
+						"@context": "https://schema.org",
+						"@type": "Person",
+						name: author.name,
+						jobTitle: author.role,
+						description: author.bio || undefined,
+						url: new URL("/authors/" + author.slug, "https://www.nexorahub.space").toString(),
+					}),
+				}},
+			/>
 			<div className="flex flex-col items-center gap-4 text-center">
 				<div
 					aria-hidden="true"
