@@ -122,7 +122,7 @@ export async function getToolReview(
 
 		reviewSummary: tool.review?.summary ?? null,
 		reviewBodyHtml: tool.review?.content ?? null,
-		faq: [],
+		faq: parseFaq(tool.review?.faq),
 
 		profileUpdatedAt: tool.updatedAt,
 
