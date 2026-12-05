@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma"
 import { Prisma } from "@prisma/client"
+import { canonicalArticleRedirectSlugs } from "@/lib/articleRedirects"
 
 const toolWithRelations = {
 	category: true,
@@ -162,6 +163,7 @@ export async function listRelatedArticlesForTool(
 			toolId,
 			article: {
 				status: "PUBLISHED",
+				slug: { notIn: [...canonicalArticleRedirectSlugs] },
 			},
 		},
 		take: safeLimit,
@@ -197,6 +199,7 @@ export async function listRelatedArticlesForTool(
 	const fallbackArticles = await prisma.article.findMany({
 		where: {
 			status: "PUBLISHED",
+			slug: { notIn: [...canonicalArticleRedirectSlugs] },
 			category: { slug: tool.category.slug },
 			...(directlyLinked.length > 0
 				? { id: { notIn: directlyLinked.map((article) => article.id) } }
