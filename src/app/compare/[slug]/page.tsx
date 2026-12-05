@@ -5,7 +5,7 @@ import { Breadcrumbs } from "@/components/article/Breadcrumbs"
 import { ComparisonTable } from "@/components/tools/ComparisonTable"
 import { AffiliateButton } from "@/components/tools/AffiliateButton"
 import { getComparison } from "@/services/toolService"
-import { buildMetadata, breadcrumbSchema, serializeJsonLd } from "@/lib/seo"
+import { buildMetadata, breadcrumbSchema, faqSchema, serializeJsonLd } from "@/lib/seo"
 
 const asFeatureRows = (
 	value: unknown,
@@ -118,13 +118,22 @@ export default async function ComparisonPage({ params }: Props) {
 								path: "/compare",
 							},
 							{
-								name: `${comparison.toolA.name} vs ${comparison.toolB.name}`,
+								name: comparison.title || `${comparison.toolA.name} vs ${comparison.toolB.name}`,
 								path: `/compare/${comparison.slug}`,
 							},
 						]),
 					),
 				}}
 			/>
+
+			{faq.length > 0 ? (
+				<script
+					type="application/ld+json"
+					dangerouslySetInnerHTML={{
+						__html: serializeJsonLd(faqSchema(faq)),
+					}}
+				/>
+			) : null}
 
 			<Breadcrumbs
 				items={[
@@ -139,7 +148,7 @@ export default async function ComparisonPage({ params }: Props) {
 			</span>
 
 			<h1 className="mt-3 text-h1 text-nexora-text">
-				{comparison.toolA.name} vs {comparison.toolB.name}
+				{comparison.title || `${comparison.toolA.name} vs ${comparison.toolB.name}`}
 			</h1>
 
 			<p className="mt-4 text-body text-nexora-muted">
