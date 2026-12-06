@@ -4,6 +4,7 @@
 import { prisma } from "../src/lib/prisma";
 import bcrypt from "bcryptjs";
 import * as crypto from "crypto";
+import { POPULAR_SEARCH_ARTICLES } from "./popular-search-articles";
 
 // ─────────────────────────────────────────────
 // HELPERS
@@ -930,7 +931,7 @@ const paidCount = TOOLS.filter((t) =>
 // ─────────────────────────────────────────────
 // ARTICLE DEFINITIONS  (35 total: 5 per 7 categories)
 // ─────────────────────────────────────────────
-type ArticleDef = {
+export type ArticleDef = {
   slug: string;
   title: string;
   excerpt: string;
@@ -2390,9 +2391,10 @@ const ARTICLE_DEFINITIONS: ArticleDef[] = [
     toolSlugs: ["chatgpt", "notion-ai", "n8n"],
 },
 ];
-if (ARTICLE_DEFINITIONS.length !== 46) {
+ARTICLE_DEFINITIONS.push(...POPULAR_SEARCH_ARTICLES);
+if (ARTICLE_DEFINITIONS.length !== 86) {
 throw new Error(
-"[SEED CONFIG ERROR] ARTICLE_DEFINITIONS must have exactly 46 entries. Found: " +
+"[SEED CONFIG ERROR] ARTICLE_DEFINITIONS must have exactly 86 entries. Found: " +
 ARTICLE_DEFINITIONS.length
 );
 }
