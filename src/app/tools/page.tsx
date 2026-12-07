@@ -305,6 +305,38 @@ export default async function ToolsDirectoryPage({
 					</div>
 				</section>
 
+
+				{!category && !search && page === 1 ? (
+					<section className="nexora-glass rounded-card border border-nexora-border px-6 py-8 sm:px-8" aria-labelledby="directory-method-heading">
+						<h2 id="directory-method-heading" className="text-h2 font-semibold text-nexora-text">
+							How to choose an AI tool with confidence
+						</h2>
+						<p className="mt-4 max-w-4xl leading-8 text-nexora-muted">
+							Start with the task you need to complete, not the longest feature list. Search by product name, purpose or use case, then open the relevant profile to understand what the tool is designed to do, which capabilities it lists and where its limitations matter.
+						</p>
+						<div className="mt-6 grid gap-6 md:grid-cols-2">
+							<div>
+								<h3 className="text-h3 font-semibold text-nexora-text">What to compare</h3>
+								<ul className="mt-3 list-disc space-y-2 pl-5 leading-7 text-nexora-muted">
+									<li>Fit for your actual workflow and the quality of its output.</li>
+									<li>Required integrations, data access and permission controls.</li>
+									<li>Usage limits, likely monthly cost and the work needed to maintain it.</li>
+									<li>Export options, support, reliability and a clear way to recover from errors.</li>
+								</ul>
+							</div>
+							<div>
+								<h3 className="text-h3 font-semibold text-nexora-text">How to read NEXORA listings</h3>
+								<p className="mt-3 leading-7 text-nexora-muted">
+									Profiles summarise intended use cases, published product information and editorial strengths or trade-offs. A summary is not a guarantee of performance or a claim of hands-on testing unless the individual review explains its test method. Provider plans and prices can change, so verify current terms with the vendor before buying.
+								</p>
+							</div>
+						</div>
+						<p className="mt-6 leading-7 text-nexora-muted">
+							Narrow your shortlist with our <Link href="/articles/evaluate-ai-tools-before-paying" className="font-semibold text-nexora-turquoise underline underline-offset-4">AI tool evaluation checklist</Link>, compare options in the <Link href="/compare" className="font-semibold text-nexora-turquoise underline underline-offset-4">side-by-side comparison directory</Link>, or follow the <Link href="/articles/build-ai-workflow-from-scratch" className="font-semibold text-nexora-turquoise underline underline-offset-4">step-by-step AI workflow guide</Link> before connecting software to important business data.
+						</p>
+					</section>
+				) : null}
+
 				{/* ========================================================
 				    DIRECTORY CTA
 				======================================================== */}
