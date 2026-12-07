@@ -129,7 +129,7 @@ export default function AiAgentBuildersPage() {
             Do not choose an AI agent platform by the longest feature list. Choose it by the workflow you can reliably ship. Visual builders suit teams connecting existing apps; code-first SDKs suit developers who need custom behavior; managed services suit teams that want hosted execution. A bounded, observable agent is usually a better first project than a fully autonomous system.
           </p>
           <p className="mt-4 leading-8 text-nexora-muted">
-            If you are new to the subject, first read our guides to <Link className="text-nexora-turquoise underline" href="/articles/ai-agents-explained-2026">what AI agents are and how they work</Link> and <Link className="text-nexora-turquoise underline" href="/articles/ai-agents-explained-2026">how to build an AI agent step by step</Link>.
+            If you are new to the subject, first read our guides to <Link className="text-nexora-turquoise underline" href="/articles/ai-agents-explained-2026">what AI agents are and how they work</Link> and <Link className="text-nexora-turquoise underline" href="/articles/build-ai-workflow-from-scratch">how to build an AI-powered workflow step by step</Link>.
           </p>
         </section>
 
