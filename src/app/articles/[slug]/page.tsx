@@ -139,8 +139,10 @@ export default async function ArticlePage({ params }: Props) {
 	const safeContent = sanitizeHtml(article.content)
 	const toc = extractTableOfContents(safeContent)
 	const publishedAt = article.publishedAt ?? article.createdAt
+	const lastContentRevisionAt = article.revisions[0]?.createdAt ?? null
 	const wasUpdatedAfterPublication =
-		article.updatedAt.getTime() > publishedAt.getTime()
+		lastContentRevisionAt !== null &&
+		lastContentRevisionAt.getTime() > publishedAt.getTime()
 	const articleUrl = `${siteConfig.url}/articles/${article.slug}`
 
 	return (
@@ -261,9 +263,7 @@ export default async function ArticlePage({ params }: Props) {
 
 										<span>
 											Updated{" "}
-											{formatDate(
-												article.updatedAt,
-											)}
+											{formatDate(lastContentRevisionAt!)}
 										</span>
 									</>
 								) : null}
