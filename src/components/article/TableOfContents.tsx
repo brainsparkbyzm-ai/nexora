@@ -41,13 +41,11 @@ export function TableOfContents({
   const [activeId, setActiveId] = useState<string | null>(null)
 
   useEffect(() => {
-    if (!items.length) return
+    if (!items.length || typeof IntersectionObserver === "undefined") return
 
     const observer = new IntersectionObserver(
       (entries) => {
-        const visible = entries.find(
-          (entry) => entry.isIntersecting
-        )
+        const visible = entries.find((entry) => entry.isIntersecting)
 
         if (visible) {
           setActiveId(visible.target.id)
@@ -76,7 +74,7 @@ export function TableOfContents({
   return (
     <nav
       aria-label="Table of contents"
-      className="sticky top-24 hidden max-h-[70vh] overflow-y-auto lg:block"
+      className="max-h-[50vh] overflow-y-auto lg:sticky lg:top-24 lg:max-h-[70vh]"
     >
       <p className="mb-3 text-caption font-semibold uppercase tracking-wide text-nexora-muted">
         On this page
@@ -90,6 +88,7 @@ export function TableOfContents({
           >
             <a
               href={`#${item.id}`}
+              aria-current={activeId === item.id ? "location" : undefined}
               className={
                 activeId === item.id
                   ? "text-small font-medium text-nexora-cyan"
