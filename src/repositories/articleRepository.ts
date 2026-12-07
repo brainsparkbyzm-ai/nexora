@@ -23,6 +23,11 @@ const articleWithRelations = {
 
 const articleForReadingInclude = {
 	...articleWithRelations,
+	revisions: {
+		orderBy: { createdAt: "desc" },
+		take: 1,
+		select: { createdAt: true },
+	},
 	relatedTools: {
 		select: {
 			tool: {
