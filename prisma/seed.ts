@@ -5,6 +5,7 @@ import { prisma } from "../src/lib/prisma";
 import bcrypt from "bcryptjs";
 import * as crypto from "crypto";
 import { POPULAR_SEARCH_ARTICLES } from "./popular-search-articles";
+import { siteConfig } from "../src/config/site";
 
 // ─────────────────────────────────────────────
 // HELPERS
@@ -2455,12 +2456,9 @@ if (process.env.NEXORA_SAFE_CONTENT_ONLY === "1") {
     select: { slug: true },
   });
   const existingSlugs = new Set(existing.map((article) => article.slug));
-  const configuredSiteBase = process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://www.nexorahub.space";
-  const canonicalUrlBase = new URL(configuredSiteBase);
-  if (canonicalUrlBase.hostname.toLowerCase() === "nexorahub.space") {
-    canonicalUrlBase.hostname = "www.nexorahub.space";
-  }
-  const canonicalSiteBase = canonicalUrlBase.toString().replace(/\/$/, "");
+  // Reuse the same normalized HTTPS www origin used by page metadata and sitemaps.
+  // This prevents local or preview environment URLs from leaking into new article canonicals.
+  const canonicalSiteBase = siteConfig.url;
 
   const missingArticles = ARTICLE_DEFINITIONS.filter((article) => !existingSlugs.has(article.slug));
   const articleRows = missingArticles.map((article) => {
