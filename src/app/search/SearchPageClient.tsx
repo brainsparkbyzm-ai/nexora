@@ -53,7 +53,9 @@ export function SearchPageClient({
 				}}
 				className="mt-6 flex gap-3"
 			>
+				<label htmlFor="site-search-query" className="sr-only">Search articles, AI tools, categories and reviews</label>
 				<input
+					id="site-search-query"
 					value={query}
 					onChange={(e) => setQuery(e.target.value)}
 					type="search"
