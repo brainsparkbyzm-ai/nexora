@@ -35,7 +35,7 @@ async function main() {
 		prisma.article.findMany({
 			include: {
 				category: true,
-				 author: true,
+				author: true,
 				tags: { include: { tag: true } },
 				relatedTools: {
 					include: {
