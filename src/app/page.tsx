@@ -409,7 +409,7 @@ export default async function HomePage() {
 							</li>
 							<li>
 								<Link href="/articles/evaluate-ai-tools-before-paying" className="text-small font-semibold text-nexora-turquoise underline-offset-4 hover:underline">
-									AI tools worth paying for in a small business
+									Use a checklist before paying for AI tools
 								</Link>
 							</li>
 							<li>
@@ -429,7 +429,7 @@ export default async function HomePage() {
 							</li>
 							<li>
 								<Link href="/articles/n8n-first-workflow-beginners" className="text-small font-semibold text-nexora-turquoise underline-offset-4 hover:underline">
-									10 AI workflows to save hours every week
+									Build your first n8n workflow
 								</Link>
 							</li>
 						</ul>
