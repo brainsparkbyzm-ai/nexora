@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest"
 
 import { PRIORITY_ARTICLE_REFRESHES } from "./priority-article-refresh"
+import { canonicalArticleRedirectSlugs } from "../src/lib/articleRedirects"
 
 function wordCount(html: string): number {
 	return html
@@ -17,6 +18,18 @@ describe("priority article refresh data", () => {
 	it("contains five unique live article targets", () => {
 		expect(PRIORITY_ARTICLE_REFRESHES).toHaveLength(5)
 		expect(new Set(PRIORITY_ARTICLE_REFRESHES.map((article) => article.slug)).size).toBe(5)
+	})
+
+	it("targets only canonical article slugs, never redirect aliases", () => {
+		for (const article of PRIORITY_ARTICLE_REFRESHES) {
+			expect(canonicalArticleRedirectSlugs, article.slug).not.toContain(article.slug)
+		}
+		expect(PRIORITY_ARTICLE_REFRESHES.map((article) => article.slug)).toContain(
+			"ai-roi-how-to-measure-whether-your-ai-investment-is-paying-off",
+		)
+		expect(PRIORITY_ARTICLE_REFRESHES.map((article) => article.slug)).toContain(
+			"zapier-vs-make-vs-n8n",
+		)
 	})
 
 	it("provides source-led, substantial content for each target", () => {

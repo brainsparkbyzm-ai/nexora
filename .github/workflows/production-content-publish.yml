@@ -1,0 +1,111 @@
+name: Production content publish
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/production-content-publish.yml
+  workflow_dispatch:
+    inputs:
+      confirm_production_write:
+        description: "Confirm that the approved production content write may run"
+        type: choice
+        required: true
+        default: "NO"
+        options:
+          - "NO"
+          - "YES"
+      publish_mode:
+        description: "Choose the approved content operation"
+        type: choice
+        required: true
+        default: "both"
+        options:
+          - "both"
+          - "new-articles"
+          - "refresh-five"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nexora-production-content-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.event_name == 'push' || inputs.confirm_production_write == 'YES'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out approved main branch
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate Prisma Client
+        run: npx prisma generate
+
+      - name: Verify the previously confirmed production Neon host
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          EXPECTED_DATABASE_HOST: ep-soft-night-axzqf4t8-pooler.c-4.us-east-2.aws.neon.tech
+        run: |
+          node <<'NODE'
+          const value = process.env.DATABASE_URL;
+          const expected = process.env.EXPECTED_DATABASE_HOST;
+          if (!value) throw new Error("GitHub Actions secret DATABASE_URL is missing. No database changes were made.");
+          let actual;
+          try { actual = new URL(value).hostname.toLowerCase(); }
+          catch { throw new Error("DATABASE_URL is not a valid URL. No database changes were made."); }
+          if (actual !== expected.toLowerCase()) {
+            throw new Error("DATABASE_URL host does not match the previously verified production Neon branch. No database changes were made.");
+          }
+          console.log("Production database host verified; connection details are not printed.");
+          NODE
+
+      - name: Export and save the current editorial content before any writes
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          EXPECTED_DATABASE_HOST: ep-soft-night-axzqf4t8-pooler.c-4.us-east-2.aws.neon.tech
+        run: npm run backup:content
+
+      - name: Upload pre-publish backup
+        uses: actions/upload-artifact@v4
+        with:
+          name: nexora-content-before-publish
+          path: backups/*.json
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Insert only missing published articles
+        if: github.event_name == 'push' || inputs.publish_mode == 'both' || inputs.publish_mode == 'new-articles'
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          NEXT_PUBLIC_SITE_URL: https://www.nexorahub.space
+          NEXORA_SAFE_CONTENT_ONLY: "1"
+        run: npm run seed
+
+      - name: Refresh the five approved priority articles
+        if: github.event_name == 'push' || inputs.publish_mode == 'both' || inputs.publish_mode == 'refresh-five'
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          NEXORA_PRIORITY_ARTICLE_REFRESH_CONFIRM: "YES"
+        run: npm run refresh:priority-articles -- --apply
+
+      - name: Upload the pre-update and post-run refresh backups
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nexora-content-publish-audit-backups
+          path: backups/*.json
+          if-no-files-found: warn
+          retention-days: 90

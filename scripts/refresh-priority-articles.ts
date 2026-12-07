@@ -5,6 +5,7 @@ import { resolve } from "node:path"
 
 import { prisma } from "../src/lib/prisma"
 import { PRIORITY_ARTICLE_REFRESHES } from "../prisma/priority-article-refresh"
+import { canonicalArticleRedirectSlugs } from "../src/lib/articleRedirects"
 
 function countWords(html: string): number {
 	return html
@@ -35,6 +36,16 @@ async function main() {
 	const slugs = PRIORITY_ARTICLE_REFRESHES.map((article) => article.slug)
 	if (new Set(slugs).size !== slugs.length) {
 		throw new Error("The refresh data contains duplicate article slugs.")
+	}
+
+	const redirectOnly = slugs.filter((slug) =>
+		canonicalArticleRedirectSlugs.includes(slug),
+	)
+	if (redirectOnly.length) {
+		throw new Error(
+			"Aborting. Refresh targets must be canonical article slugs, not redirect-only aliases: " +
+				redirectOnly.join(", "),
+		)
 	}
 
 	const existing = await prisma.article.findMany({

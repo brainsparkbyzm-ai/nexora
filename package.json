@@ -17,6 +17,7 @@
 		"prisma:studio": "prisma studio",
 		"seed": "tsx prisma/seed.ts",
 		"refresh:priority-articles": "tsx scripts/refresh-priority-articles.ts",
+		"backup:content": "tsx scripts/backup-content-before-publish.ts",
 		"test": "vitest run",
 		"test:watch": "vitest",
 		"preview": "prisma generate && opennextjs-cloudflare build && opennextjs-cloudflare preview",
