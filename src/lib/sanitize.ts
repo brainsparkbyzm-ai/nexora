@@ -1,20 +1,90 @@
 import DOMPurify from "isomorphic-dompurify"
 
+function decodeHeadingText(value: string): string {
+	return value
+		.replace(/<[^>]*>/g, " ")
+		.replace(/&nbsp;/gi, " ")
+		.replace(/&amp;/gi, "&")
+		.replace(/&lt;/gi, "<")
+		.replace(/&gt;/gi, ">")
+		.replace(/&quot;/gi, '"')
+		.replace(/&#39;|&apos;/gi, "'")
+		.replace(/&#(\d+);/g, (_match, code: string) => {
+			const point = Number(code)
+			return point > 0 && point <= 0x10ffff
+				? String.fromCodePoint(point)
+				: " "
+		})
+		.replace(/&#x([\da-f]+);/gi, (_match, code: string) => {
+			const point = Number.parseInt(code, 16)
+			return point > 0 && point <= 0x10ffff
+				? String.fromCodePoint(point)
+				: " "
+		})
+		.replace(/\s+/g, " ")
+		.trim()
+}
+
+function createHeadingId(text: string): string {
+	return text
+		.normalize("NFKD")
+		.replace(/[\u0300-\u036f]/g, "")
+		.toLowerCase()
+		.replace(/&/g, " and ")
+		.replace(/[^a-z0-9]+/g, "-")
+		.replace(/^-+|-+$/g, "")
+}
+
+function addSafeHeadingIds(html: string, sourceHtml: string): string {
+	const sourceHeadingIds = Array.from(
+		sourceHtml.matchAll(/<h[23]\b[^>]*\bid\s*=\s*(["'])(.*?)\1[^>]*>/gi),
+	).map((match) => match[2] ?? "")
+
+	const usedIds = new Map<string, number>()
+	const oldToNewIds = new Map<string, string>()
+	let headingIndex = 0
+
+	const withIds = html.replace(
+		/<h([23])\b([^>]*)>([\s\S]*?)<\/h\1>/gi,
+		(_match, level: string, attributes: string, inner: string) => {
+			const headingText = decodeHeadingText(inner)
+			const baseId = createHeadingId(headingText) || `section-${headingIndex + 1}`
+			const occurrence = (usedIds.get(baseId) ?? 0) + 1
+			usedIds.set(baseId, occurrence)
+			const id = occurrence === 1 ? baseId : `${baseId}-${occurrence}`
+
+			const oldId = sourceHeadingIds[headingIndex]
+			if (oldId) oldToNewIds.set(oldId, id)
+			headingIndex += 1
+
+			return `<h${level}${attributes} id="${id}">${inner}</h${level}>`
+		},
+	)
+
+	if (oldToNewIds.size === 0) return withIds
+
+	return withIds.replace(
+		/\bhref=(["'])#([^"']+)\1/gi,
+		(match, quote: string, oldId: string) => {
+			const newId = oldToNewIds.get(oldId)
+			return newId ? `href=${quote}#${newId}${quote}` : match
+		},
+	)
+}
+
 /**
  * Sanitizes editorial/CMS-authored HTML before it is rendered via
- * `dangerouslySetInnerHTML` (Rule 24 -- never trust stored rich text as safe
- * by default, even when it only comes from logged-in Author/Editor/Admin
- * accounts). Runs isomorphically so server-rendered article/tool-review
- * pages are sanitized on the server, not just in the browser.
+ * `dangerouslySetInnerHTML`. Content is sanitized on the server as well as
+ * in the browser-compatible DOMPurify implementation.
  *
- * Allows the standard rich-text formatting/embed tags the editor UI can
- * produce, plus safe media attributes; third-party iframes are deliberately excluded,
- * and strips everything else (scripts, inline event handlers, style/base
- * tags, javascript: URLs, etc).
+ * Heading IDs are generated only after sanitization. This keeps IDs
+ * deterministic and safe without allowing arbitrary CMS-provided id
+ * attributes to create DOM-clobbering or duplicate-anchor problems.
  */
 export function sanitizeHtml(html: string): string {
 	if (!html) return ""
-	return DOMPurify.sanitize(html, {
+
+	const sanitized = DOMPurify.sanitize(html, {
 		ALLOWED_TAGS: [
 			"p", "br", "hr",
 			"h2", "h3", "h4",
@@ -31,4 +101,6 @@ export function sanitizeHtml(html: string): string {
 		],
 		ALLOWED_URI_REGEXP: /^(?:(?:https?|mailto):|[^a-z]|[a-z+.-]+(?:[^a-z+.:-]|$))/i,
 	})
+
+	return addSafeHeadingIds(sanitized, html)
 }
