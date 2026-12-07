@@ -432,6 +432,11 @@ export default async function HomePage() {
 									Build your first n8n workflow
 								</Link>
 							</li>
+							<li>
+								<Link href="/ai-agent-builders" className="text-small font-semibold text-nexora-turquoise underline-offset-4 hover:underline">
+									Compare AI agent builder approaches
+								</Link>
+							</li>
 						</ul>
 					</div>
 				</section>
