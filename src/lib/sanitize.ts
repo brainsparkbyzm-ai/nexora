@@ -37,8 +37,11 @@ function createHeadingId(text: string): string {
 
 function addSafeHeadingIds(html: string, sourceHtml: string): string {
 	const sourceHeadingIds = Array.from(
-		sourceHtml.matchAll(/<h[23]\b[^>]*\bid\s*=\s*(["'])(.*?)\1[^>]*>/gi),
-	).map((match) => match[2] ?? "")
+		sourceHtml.matchAll(/<h[23]\\b([^>]*)>/gi),
+	).map((match) => {
+		const idMatch = (match[1] ?? "").match(/\\bid\\s*=\\s*(["'])(.*?)\\1/i)
+		return idMatch?.[2] ?? ""
+	})
 
 	const usedIds = new Map<string, number>()
 	const oldToNewIds = new Map<string, string>()
