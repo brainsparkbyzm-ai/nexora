@@ -136,7 +136,11 @@ export default async function ArticlePage({ params }: Props) {
 
 	const related = await getRelatedArticlesForArticle(article, 3)
 	const relatedTools = article.relatedTools.map(({ tool }) => tool)
-	const toc = extractTableOfContents(article.content)
+	const safeContent = sanitizeHtml(article.content)
+	const toc = extractTableOfContents(safeContent)
+	const publishedAt = article.publishedAt ?? article.createdAt
+	const wasUpdatedAfterPublication =
+		article.updatedAt.getTime() > publishedAt.getTime()
 	const articleUrl = `${siteConfig.url}/articles/${article.slug}`
 
 	return (
@@ -243,15 +247,10 @@ export default async function ArticlePage({ params }: Props) {
 
 								<span>
 									Published{" "}
-									{formatDate(
-										article.publishedAt ??
-											article.createdAt,
-									)}
+									{formatDate(publishedAt)}
 								</span>
 
-								{article.updatedAt &&
-								article.updatedAt !==
-									article.publishedAt ? (
+								{wasUpdatedAfterPublication ? (
 									<>
 										<span
 											aria-hidden="true"
@@ -324,7 +323,7 @@ export default async function ArticlePage({ params }: Props) {
 					<div
 						className="prose-nexora mt-8"
 						dangerouslySetInnerHTML={{
-							__html: sanitizeHtml(article.content),
+							__html: safeContent,
 						}}
 					/>
 
