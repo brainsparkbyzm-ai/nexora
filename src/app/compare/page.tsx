@@ -67,6 +67,33 @@ export default async function ComparisonsDirectoryPage() {
 					<Link href="/tools" className="mt-6 inline-flex font-semibold text-nexora-cyan hover:text-nexora-text">Browse all AI tools</Link>
 				</div>
 			)}
+
+			<section className="mt-14 rounded-card border border-nexora-border bg-nexora-surface/40 px-6 py-8 sm:px-8" aria-labelledby="comparison-method-heading">
+				<h2 id="comparison-method-heading" className="text-h2 font-semibold text-nexora-text">How to compare AI software fairly</h2>
+				<p className="mt-4 max-w-4xl leading-8 text-nexora-muted">
+					The right choice depends on the job, not an overall winner badge. Compare products against the same use case and check whether each one supports the integrations, data handling and level of control your workflow needs.
+				</p>
+				<div className="mt-5 grid gap-5 sm:grid-cols-2">
+					<div>
+						<h3 className="text-h3 font-semibold text-nexora-text">Compare the practical trade-offs</h3>
+						<ul className="mt-3 list-disc space-y-2 pl-5 leading-7 text-nexora-muted">
+							<li>Core capabilities and the tasks each product does not handle well.</li>
+							<li>Setup effort, integrations, permissions and ongoing maintenance.</li>
+							<li>Pricing model, usage limits and total cost at your expected workload.</li>
+							<li>Export, support, reliability and how failures can be recovered.</li>
+						</ul>
+					</div>
+					<div>
+						<h3 className="text-h3 font-semibold text-nexora-text">Verify before you decide</h3>
+						<p className="mt-3 leading-7 text-nexora-muted">
+							Product features and prices change. Treat vendor-published details as time-sensitive, confirm them on the provider's own site and test a representative task before moving sensitive data or important work into a new service.
+						</p>
+						<p className="mt-3 leading-7 text-nexora-muted">
+							Need a wider shortlist? Browse the <Link href="/tools" className="font-semibold text-nexora-cyan underline underline-offset-4">AI tools directory</Link> or use the <Link href="/articles/evaluate-ai-tools-before-paying" className="font-semibold text-nexora-cyan underline underline-offset-4">tool evaluation checklist</Link>.
+						</p>
+					</div>
+				</div>
+			</section>
 		</section>
 	)
 }
