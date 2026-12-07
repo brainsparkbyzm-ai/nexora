@@ -29,7 +29,7 @@ import {
 import { siteConfig } from "@/config/site"
 import { sanitizeHtml } from "@/lib/sanitize"
 
-export const revalidate = 120
+export const revalidate = 300
 
 type Props = {
 	params: Promise<{
