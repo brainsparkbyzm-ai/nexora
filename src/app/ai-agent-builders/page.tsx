@@ -129,7 +129,7 @@ export default function AiAgentBuildersPage() {
             Do not choose an AI agent platform by the longest feature list. Choose it by the workflow you can reliably ship. Visual builders suit teams connecting existing apps; code-first SDKs suit developers who need custom behavior; managed services suit teams that want hosted execution. A bounded, observable agent is usually a better first project than a fully autonomous system.
           </p>
           <p className="mt-4 leading-8 text-nexora-muted">
-            If you are new to the subject, first read our guides to <Link className="text-nexora-turquoise underline" href="/articles/ai-agents-explained-what-they-are-how-they-work-and-what-they-can-do">what AI agents are and how they work</Link> and <Link className="text-nexora-turquoise underline" href="/articles/how-to-build-an-ai-agent-a-beginner-s-step-by-step-guide">how to build an AI agent step by step</Link>.
+            If you are new to the subject, first read our guides to <Link className="text-nexora-turquoise underline" href="/articles/ai-agents-explained-2026">what AI agents are and how they work</Link> and <Link className="text-nexora-turquoise underline" href="/articles/ai-agents-explained-2026">how to build an AI agent step by step</Link>.
           </p>
         </section>
 
@@ -206,8 +206,8 @@ export default function AiAgentBuildersPage() {
         <section className="nexora-glass rounded-card border border-nexora-border p-5 sm:p-7">
           <h2 className="text-h2 font-semibold text-nexora-text">Keep exploring AI agents and automation</h2>
           <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-            <li><Link className="text-nexora-turquoise underline" href="/articles/best-ai-agents-in-2026-10-systems-worth-trying-right-now">Best AI agents to explore</Link></li>
-            <li><Link className="text-nexora-turquoise underline" href="/articles/ai-workflow-automation-a-practical-framework-that-actually-works">AI workflow automation framework</Link></li>
+            <li><Link className="text-nexora-turquoise underline" href="/articles/ai-agents-explained-2026">Best AI agents to explore</Link></li>
+            <li><Link className="text-nexora-turquoise underline" href="/articles/build-ai-workflow-from-scratch">AI workflow automation framework</Link></li>
             <li><Link className="text-nexora-turquoise underline" href="/articles/ai-automation-small-business">AI automation for small businesses</Link></li>
             <li><Link className="text-nexora-turquoise underline" href="/automation">Automation guides and tools</Link></li>
             <li><Link className="text-nexora-turquoise underline" href="/tools">Browse the NEXORA AI tools directory</Link></li>
