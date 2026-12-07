@@ -82,6 +82,10 @@ export async function getToolCategory(slug: string) {
 	return toolRepo.findToolCategoryBySlug(slug)
 }
 
+export async function listToolCategories() {
+	return toolRepo.listToolCategories()
+}
+
 export async function getToolReview(
 	slug: string,
 ): Promise<ToolReviewViewModel | null> {
