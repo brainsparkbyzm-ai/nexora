@@ -31,4 +31,29 @@ describe("sanitizeHtml", () => {
 		expect(html).not.toContain("javascript:")
 		expect(html).toContain("Open link")
 	})
+
+	it("generates safe heading IDs and keeps in-page links working", () => {
+		const html = sanitizeHtml(
+			'<h2 id="legacy-intro" onclick="alert(1)">Setup &amp; configuration</h2><p><a href="#legacy-intro">Jump to setup</a></p>',
+		)
+
+		expect(html).toContain('id="setup-and-configuration"')
+		expect(html).toContain('href="#setup-and-configuration"')
+		expect(html).not.toContain("legacy-intro")
+		expect(html).not.toContain("onclick")
+	})
+
+	it("creates unique IDs when headings have the same text", () => {
+		const html = sanitizeHtml("<h2>Getting started</h2><h2>Getting started</h2><h3>Getting started</h3>")
+
+		expect(html.match(/id="getting-started"/g)).toHaveLength(1)
+		expect(html.match(/id="getting-started-2"/g)).toHaveLength(1)
+		expect(html.match(/id="getting-started-3"/g)).toHaveLength(1)
+	})
+
+	it("uses a safe fallback ID for headings without readable text", () => {
+		const html = sanitizeHtml("<h2><br></h2>")
+
+		expect(html).toContain('id="section-1"')
+	})
 })
