@@ -49,9 +49,15 @@ jobs:
           cache: npm
 
       - name: Install dependencies
+        env:
+          # Prisma's postinstall generation requires DATABASE_URL to exist, but does not connect to a database.
+          # Use a local placeholder here; the real production secret is injected only after setup.
+          DATABASE_URL: postgresql://build:build@127.0.0.1:5432/nexora_build?schema=public
         run: npm ci
 
       - name: Generate Prisma Client
+        env:
+          DATABASE_URL: postgresql://build:build@127.0.0.1:5432/nexora_build?schema=public
         run: npx prisma generate
 
       - name: Verify the previously confirmed production Neon host
