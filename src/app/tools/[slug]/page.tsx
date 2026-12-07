@@ -374,10 +374,12 @@ export default async function ToolReviewPage({ params }: Props) {
 						{/* Review metadata */}
 						<div className="mt-8 rounded-card border border-nexora-border bg-nexora-surface/20 px-5 py-4">
 							<p className="text-caption leading-6 text-nexora-muted-2">
-								Profile record updated{" "}
+								Editorial content last reviewed{" "}
 								<span className="text-nexora-muted">
-									{formatDate(tool.profileUpdatedAt)}
+									{tool.lastReviewedAt ? formatDate(tool.lastReviewedAt) : "date not recorded"}
 								</span>
+								. Profile record last updated{" "}
+								<span className="text-nexora-muted">{formatDate(tool.profileUpdatedAt)}</span>
 								. This editorial summary is not a claim of independent hands-on testing. Features and pricing may change; confirm current details with the provider.
 							</p>
 						</div>

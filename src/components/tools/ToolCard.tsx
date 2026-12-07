@@ -1,5 +1,6 @@
 import Link from "next/link"
 import type { ToolCardData } from "@/types/content"
+import { formatDate } from "@/lib/utils"
 
 export function ToolCard({ tool }: { tool: ToolCardData }) {
 	return (
@@ -44,6 +45,12 @@ export function ToolCard({ tool }: { tool: ToolCardData }) {
 					</>
 				) : null}
 			</div>
+
+			{tool.lastReviewedAt ? (
+				<span className="text-caption text-nexora-muted-2">
+					Last reviewed {formatDate(tool.lastReviewedAt, { month: "short", year: "numeric" })}
+				</span>
+			) : null}
 
 			{tool.featured ? (
 				<span className="w-fit rounded-full bg-nexora-blue/15 px-2 py-1 text-caption font-semibold text-nexora-cyan">

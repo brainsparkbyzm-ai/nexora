@@ -6,7 +6,7 @@ import { SectionHeader } from "@/components/ui/SectionHeader"
 import { ToolCard } from "@/components/tools/ToolCard"
 import { Pagination } from "@/components/ui/Pagination"
 
-import { getToolCategory, listToolsDirectory } from "@/services/toolService"
+import { getToolCategory, listToolCategories, listToolsDirectory } from "@/services/toolService"
 import { buildMetadata } from "@/lib/seo"
 
 import type { ToolCardData } from "@/types/content"
@@ -20,6 +20,7 @@ type Props = {
 	searchParams: Promise<{
 		category?: string
 		page?: string
+		q?: string
 	}>
 }
 
@@ -29,21 +30,44 @@ function getToolsPage(value?: string) {
 	return Number.isFinite(requestedPage) ? Math.max(1, Math.floor(requestedPage)) : 1
 }
 
+function getToolsSearchTerm(value?: string) {
+	return value?.trim().slice(0, 80) ?? ""
+}
+
+function buildToolsPath({
+	category,
+	search,
+	page,
+}: {
+	category?: string
+	search?: string
+	page?: number
+}) {
+	const query = new URLSearchParams()
+	if (category) query.set("category", category)
+	if (search) query.set("q", search)
+	if (page && page > 1) query.set("page", String(page))
+	const suffix = query.toString()
+	return suffix ? `/tools?${suffix}` : "/tools"
+}
+
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
 	const params = await searchParams
 	const page = getToolsPage(params.page)
 	const category = params.category?.trim()
-	// Category-filtered directory views are useful for visitors, but they
-	// duplicate the main directory and should not become separate search results.
+	const search = getToolsSearchTerm(params.q)
+	// Filtered and searched views help visitors but duplicate the main directory.
 	const canonicalQuery = new URLSearchParams()
 	if (page > 1) canonicalQuery.set("page", String(page))
 	const canonicalSuffix = canonicalQuery.toString()
 
 	return buildMetadata({
 		title: page > 1 ? `AI Tool Directory — Page ${page}` : "AI Tool Directory",
-		description: toolsDirectoryDescription,
+		description: search
+			? `Search the NEXORA AI tools directory for ${search}. Compare tool profiles, pricing context and practical use cases.`
+			: toolsDirectoryDescription,
 		path: canonicalSuffix ? `/tools?${canonicalSuffix}` : "/tools",
-		noindex: Boolean(category),
+		noindex: Boolean(category || search),
 	})
 }
 
@@ -55,35 +79,38 @@ export default async function ToolsDirectoryPage({
 	const page = getToolsPage(params.page)
 	if (params.page !== undefined) {
 		if (page === 1) {
-			const query = new URLSearchParams()
-			if (params.category?.trim()) query.set("category", params.category.trim())
-			redirect(query.size ? `/tools?${query.toString()}` : "/tools")
+			redirect(buildToolsPath({
+				category: params.category?.trim(),
+				search: getToolsSearchTerm(params.q),
+			}))
 		}
 		if (params.page !== String(page)) {
-			const query = new URLSearchParams()
-			if (params.category?.trim()) query.set("category", params.category.trim())
-			query.set("page", String(page))
-			redirect(`/tools?${query.toString()}`)
+			redirect(buildToolsPath({
+				category: params.category?.trim(),
+				search: getToolsSearchTerm(params.q),
+				page,
+			}))
 		}
 	}
 
 	const category = params.category?.trim() || undefined
+	const search = getToolsSearchTerm(params.q)
 
-	if (category && !(await getToolCategory(category))) {
-		notFound()
-	}
+	const categoryRecord = category ? await getToolCategory(category) : null
+	if (category && !categoryRecord) notFound()
 
-	const result = await listToolsDirectory({
-		categorySlug: category,
-		page,
-	})
+	const [result, categories] = await Promise.all([
+		listToolsDirectory({
+			categorySlug: category,
+			search: search || undefined,
+			page,
+		}),
+		listToolCategories(),
+	])
 
 	const totalPages = Math.max(1, Math.ceil(result.total / result.pageSize))
 	if (page > totalPages) {
-		const query = new URLSearchParams()
-		if (category) query.set("category", category)
-		if (totalPages > 1) query.set("page", String(totalPages))
-		redirect(query.size ? `/tools?${query.toString()}` : "/tools")
+		redirect(buildToolsPath({ category, search, page: totalPages }))
 	}
 
 	const items = result.items as ToolCardData[]
@@ -170,17 +197,23 @@ export default async function ToolsDirectoryPage({
 							<div className="mx-auto mt-7 h-px w-24 bg-gradient-to-r from-transparent via-nexora-turquoise to-transparent" />
 
 							<div className="mt-7 flex flex-wrap justify-center gap-3">
-								<span className="nexora-glass rounded-pill border border-white/5 px-4 py-2 text-caption text-nexora-muted">
-									AI Agents
-								</span>
-
-								<span className="nexora-glass rounded-pill border border-white/5 px-4 py-2 text-caption text-nexora-muted">
-									Automation
-								</span>
-
-								<span className="nexora-glass rounded-pill border border-white/5 px-4 py-2 text-caption text-nexora-muted">
-									Productivity
-								</span>
+								<Link
+									href={buildToolsPath({ search })}
+									aria-current={!category ? "page" : undefined}
+									className={`nexora-glass rounded-pill border px-4 py-2 text-caption transition-colors ${!category ? "border-nexora-turquoise/40 text-nexora-turquoise" : "border-white/5 text-nexora-muted hover:border-nexora-turquoise/30"}`}
+								>
+									All tools
+								</Link>
+								{categories.map((item) => (
+									<Link
+										key={item.slug}
+										href={buildToolsPath({ category: item.slug, search })}
+										aria-current={category === item.slug ? "page" : undefined}
+										className={`nexora-glass rounded-pill border px-4 py-2 text-caption transition-colors ${category === item.slug ? "border-nexora-turquoise/40 text-nexora-turquoise" : "border-white/5 text-nexora-muted hover:border-nexora-turquoise/30"}`}
+									>
+										{item.name}
+									</Link>
+								))}
 							</div>
 						</div>
 					</div>
@@ -192,11 +225,34 @@ export default async function ToolsDirectoryPage({
 
 				<section className="nexora-section animate-fade-up">
 					<div className="flex flex-col gap-8">
+						<form action="/tools" method="get" className="flex flex-col gap-3 sm:flex-row">
+							{category ? <input type="hidden" name="category" value={category} /> : null}
+							<label htmlFor="tools-directory-search" className="sr-only">Search AI tools</label>
+							<input
+								id="tools-directory-search"
+								name="q"
+								type="search"
+								defaultValue={search}
+								maxLength={80}
+								placeholder="Search tools by name, purpose or use case"
+								className="min-w-0 flex-1 rounded-md border border-nexora-border bg-nexora-surface px-4 py-3 text-body text-nexora-text placeholder:text-nexora-muted-2"
+							/>
+							<button type="submit" className="rounded-md bg-nexora-blue px-6 py-3 text-small font-semibold text-white hover:bg-nexora-cyan hover:text-nexora-bg">
+								Search tools
+							</button>
+							{search ? (
+								<Link href={buildToolsPath({ category })} className="inline-flex items-center justify-center rounded-md border border-nexora-border px-4 py-3 text-small text-nexora-muted hover:text-nexora-text">
+									Clear
+								</Link>
+							) : null}
+						</form>
 						<SectionHeader
 							title={
-								category
-									? `${category} Tools`
-									: "All Tools"
+								categoryRecord
+									? `${categoryRecord.name} Tools`
+									: search
+										? `Search results for “${search}”`
+										: "All Tools"
 							}
 						/>
 
@@ -227,9 +283,9 @@ export default async function ToolsDirectoryPage({
 								</h2>
 
 								<p className="mx-auto mt-3 max-w-md text-body text-nexora-muted">
-									We couldn't find any tools for this
-									category yet. Check another category or
-									come back soon.
+									{search
+										? `No tools match “${search}”. Try a broader search or choose another category.`
+										: "We couldn't find any tools for this category yet. Choose another category or come back soon."}
 								</p>
 							</div>
 						)}
@@ -242,12 +298,44 @@ export default async function ToolsDirectoryPage({
 									page={page}
 									pageSize={result.pageSize}
 									total={result.total}
-									basePath={category ? `/tools?category=${encodeURIComponent(category)}` : "/tools"}
+									basePath={buildToolsPath({ category, search })}
 								/>
 							</div>
 						) : null}
 					</div>
 				</section>
+
+
+				{!category && !search && page === 1 ? (
+					<section className="nexora-glass rounded-card border border-nexora-border px-6 py-8 sm:px-8" aria-labelledby="directory-method-heading">
+						<h2 id="directory-method-heading" className="text-h2 font-semibold text-nexora-text">
+							How to choose an AI tool with confidence
+						</h2>
+						<p className="mt-4 max-w-4xl leading-8 text-nexora-muted">
+							Start with the task you need to complete, not the longest feature list. Search by product name, purpose or use case, then open the relevant profile to understand what the tool is designed to do, which capabilities it lists and where its limitations matter.
+						</p>
+						<div className="mt-6 grid gap-6 md:grid-cols-2">
+							<div>
+								<h3 className="text-h3 font-semibold text-nexora-text">What to compare</h3>
+								<ul className="mt-3 list-disc space-y-2 pl-5 leading-7 text-nexora-muted">
+									<li>Fit for your actual workflow and the quality of its output.</li>
+									<li>Required integrations, data access and permission controls.</li>
+									<li>Usage limits, likely monthly cost and the work needed to maintain it.</li>
+									<li>Export options, support, reliability and a clear way to recover from errors.</li>
+								</ul>
+							</div>
+							<div>
+								<h3 className="text-h3 font-semibold text-nexora-text">How to read NEXORA listings</h3>
+								<p className="mt-3 leading-7 text-nexora-muted">
+									Profiles summarise intended use cases, published product information and editorial strengths or trade-offs. A summary is not a guarantee of performance or a claim of hands-on testing unless the individual review explains its test method. Provider plans and prices can change, so verify current terms with the vendor before buying.
+								</p>
+							</div>
+						</div>
+						<p className="mt-6 leading-7 text-nexora-muted">
+							Narrow your shortlist with our <Link href="/articles/evaluate-ai-tools-before-paying" className="font-semibold text-nexora-turquoise underline underline-offset-4">AI tool evaluation checklist</Link>, compare options in the <Link href="/compare" className="font-semibold text-nexora-turquoise underline underline-offset-4">side-by-side comparison directory</Link>, or follow the <Link href="/articles/build-ai-workflow-from-scratch" className="font-semibold text-nexora-turquoise underline underline-offset-4">step-by-step AI workflow guide</Link> before connecting software to important business data.
+						</p>
+					</section>
+				) : null}
 
 				{/* ========================================================
 				    DIRECTORY CTA

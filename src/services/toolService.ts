@@ -53,6 +53,7 @@ export type ToolReviewViewModel = {
 	reviewBodyHtml: string | null
 	faq: FaqItem[]
 	profileUpdatedAt: Date
+	lastReviewedAt: Date | null
 	alternatives: ToolCardData[]
 	relatedArticles: ArticleCardData[]
 }
@@ -80,6 +81,10 @@ export async function getToolMetadata(slug: string) {
 
 export async function getToolCategory(slug: string) {
 	return toolRepo.findToolCategoryBySlug(slug)
+}
+
+export async function listToolCategories() {
+	return toolRepo.listToolCategories()
 }
 
 export async function getToolReview(
@@ -129,6 +134,7 @@ export async function getToolReview(
 		faq: [],
 
 		profileUpdatedAt: tool.updatedAt,
+		lastReviewedAt: tool.lastReviewedAt,
 
 		alternatives: alternatives.map(
 			(alt): ToolCardData => ({
@@ -137,6 +143,7 @@ export async function getToolReview(
 				description: alt.description,
 				pricing: alt.pricing,
 				rating: alt.rating,
+				lastReviewedAt: alt.lastReviewedAt,
 				bestFor: alt.bestFor,
 				featured: alt.featured,
 				category: {

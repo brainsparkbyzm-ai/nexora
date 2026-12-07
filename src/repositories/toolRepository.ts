@@ -43,10 +43,11 @@ export async function listTools(filter: {
 
 		...(filter.search
 			? {
-					name: {
-						contains: filter.search,
-						mode: "insensitive",
-					},
+					OR: [
+						{ name: { contains: filter.search, mode: "insensitive" } },
+						{ description: { contains: filter.search, mode: "insensitive" } },
+						{ bestFor: { contains: filter.search, mode: "insensitive" } },
+					],
 				}
 			: {}),
 	}
@@ -80,10 +81,18 @@ export async function findToolMetadataBySlug(slug: string) {
 	})
 }
 
+export async function listToolCategories() {
+	return prisma.toolCategory.findMany({
+		where: { tools: { some: {} } },
+		select: { slug: true, name: true },
+		orderBy: { name: "asc" },
+	})
+}
+
 export async function findToolCategoryBySlug(slug: string) {
 	return prisma.toolCategory.findUnique({
 		where: { slug },
-		select: { slug: true },
+		select: { slug: true, name: true },
 	})
 }
 

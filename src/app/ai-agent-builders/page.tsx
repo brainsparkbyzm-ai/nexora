@@ -99,7 +99,7 @@ export default function AiAgentBuildersPage() {
       <div className="mx-auto flex w-full max-w-content flex-col gap-10 px-4 sm:gap-14">
         <header className="nexora-card relative overflow-hidden rounded-card border border-white/5 px-5 py-10 sm:px-10 sm:py-14">
           <p className="text-caption font-semibold uppercase tracking-[0.16em] text-nexora-turquoise">
-            NEXORA practical guide · Updated 29 November 2026
+            NEXORA practical guide · Updated 7 December 2026
           </p>
           <h1 className="nexora-glow-text mt-4 max-w-4xl text-h1 leading-tight text-nexora-text">
             Best AI Agent Builders: How to Choose the Right Platform in 2026
@@ -129,7 +129,7 @@ export default function AiAgentBuildersPage() {
             Do not choose an AI agent platform by the longest feature list. Choose it by the workflow you can reliably ship. Visual builders suit teams connecting existing apps; code-first SDKs suit developers who need custom behavior; managed services suit teams that want hosted execution. A bounded, observable agent is usually a better first project than a fully autonomous system.
           </p>
           <p className="mt-4 leading-8 text-nexora-muted">
-            If you are new to the subject, first read our guides to <Link className="text-nexora-turquoise underline" href="/articles/ai-agents-explained-what-they-are-how-they-work-and-what-they-can-do">what AI agents are and how they work</Link> and <Link className="text-nexora-turquoise underline" href="/articles/how-to-build-an-ai-agent-a-beginner-s-step-by-step-guide">how to build an AI agent step by step</Link>.
+            If you are new to the subject, first read our guides to <Link className="text-nexora-turquoise underline" href="/articles/ai-agents-explained-2026">what AI agents are and how they work</Link> and <Link className="text-nexora-turquoise underline" href="/articles/build-ai-workflow-from-scratch">how to build an AI-powered workflow step by step</Link>.
           </p>
         </section>
 
@@ -156,7 +156,7 @@ export default function AiAgentBuildersPage() {
           </div>
           <aside className="mt-5 rounded-card border border-nexora-turquoise/20 bg-nexora-turquoise/5 p-5">
             <p className="text-small leading-7 text-nexora-muted">
-              <strong className="text-nexora-text">Current documentation note:</strong> OpenAI's documentation says its visual Agent Builder is scheduled to shut down on 30 November 2026. Do not start a new long-lived dependency on that specific builder without checking the migration guidance; evaluate the Agents SDK or another currently supported route instead. <a className="text-nexora-turquoise underline" href="https://developers.openai.com/api/docs/guides/agent-builder" target="_blank" rel="noopener noreferrer">Read the official notice</a>.
+              <strong className="text-nexora-text">Important platform change (30 November 2026):</strong> OpenAI's visual Agent Builder has shut down. Existing workflows should be moved using the official migration guide: exported TypeScript or Python can be continued with the Agents SDK, or teams can recreate workflows as ChatGPT Workspace Agents. Workspace Agents require a ChatGPT Business, Enterprise or Edu workspace with the relevant access. Rebuilds need testing of tools, permissions, hand-offs and approval behavior before production use. <a className="text-nexora-turquoise underline" href="https://developers.openai.com/api/docs/guides/agent-builder/migrate-from-agent-builder" target="_blank" rel="noopener noreferrer">Read OpenAI's migration guide</a> and <a className="text-nexora-turquoise underline" href="https://developers.openai.com/api/docs/guides/agents" target="_blank" rel="noopener noreferrer">compare current agent runtimes</a>.
             </p>
           </aside>
         </section>
@@ -206,8 +206,8 @@ export default function AiAgentBuildersPage() {
         <section className="nexora-glass rounded-card border border-nexora-border p-5 sm:p-7">
           <h2 className="text-h2 font-semibold text-nexora-text">Keep exploring AI agents and automation</h2>
           <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-            <li><Link className="text-nexora-turquoise underline" href="/articles/best-ai-agents-in-2026-10-systems-worth-trying-right-now">Best AI agents to explore</Link></li>
-            <li><Link className="text-nexora-turquoise underline" href="/articles/ai-workflow-automation-a-practical-framework-that-actually-works">AI workflow automation framework</Link></li>
+            <li><Link className="text-nexora-turquoise underline" href="/articles/ai-agents-explained-2026">Best AI agents to explore</Link></li>
+            <li><Link className="text-nexora-turquoise underline" href="/articles/build-ai-workflow-from-scratch">AI workflow automation framework</Link></li>
             <li><Link className="text-nexora-turquoise underline" href="/articles/ai-automation-small-business">AI automation for small businesses</Link></li>
             <li><Link className="text-nexora-turquoise underline" href="/automation">Automation guides and tools</Link></li>
             <li><Link className="text-nexora-turquoise underline" href="/tools">Browse the NEXORA AI tools directory</Link></li>

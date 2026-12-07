@@ -25,7 +25,7 @@ import { buildMetadata } from "@/lib/seo"
 export const revalidate = 300
 
 export const metadata = buildMetadata({
-	title: siteConfig.seoDefaults.defaultTitle,
+	title: "AI Agents, Automation & Productivity Tools",
 	description: siteConfig.seoDefaults.defaultDescription,
 	path: "/",
 })
@@ -408,12 +408,12 @@ export default async function HomePage() {
 								</Link>
 							</li>
 							<li>
-								<Link href="/articles/ai-tools-for-small-businesses-the-15-tools-worth-paying-for" className="text-small font-semibold text-nexora-turquoise underline-offset-4 hover:underline">
-									AI tools worth paying for in a small business
+								<Link href="/articles/evaluate-ai-tools-before-paying" className="text-small font-semibold text-nexora-turquoise underline-offset-4 hover:underline">
+									Use a checklist before paying for AI tools
 								</Link>
 							</li>
 							<li>
-								<Link href="/articles/ai-roi-how-to-measure-whether-your-ai-investment-is-paying-off" className="text-small font-semibold text-nexora-turquoise underline-offset-4 hover:underline">
+								<Link href="/articles/measure-ai-productivity-roi" className="text-small font-semibold text-nexora-turquoise underline-offset-4 hover:underline">
 									Measure the productivity ROI of AI
 								</Link>
 							</li>
@@ -428,8 +428,13 @@ export default async function HomePage() {
 								</Link>
 							</li>
 							<li>
-								<Link href="/articles/10-ai-workflows-that-can-save-you-hours-every-week" className="text-small font-semibold text-nexora-turquoise underline-offset-4 hover:underline">
-									10 AI workflows to save hours every week
+								<Link href="/articles/n8n-first-workflow-beginners" className="text-small font-semibold text-nexora-turquoise underline-offset-4 hover:underline">
+									Build your first n8n workflow
+								</Link>
+							</li>
+							<li>
+								<Link href="/ai-agent-builders" className="text-small font-semibold text-nexora-turquoise underline-offset-4 hover:underline">
+									Compare AI agent builder approaches
 								</Link>
 							</li>
 						</ul>
