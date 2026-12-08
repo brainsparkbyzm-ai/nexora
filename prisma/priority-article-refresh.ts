@@ -1,4 +1,4 @@
-export export type PriorityArticleRefresh = {
+export type PriorityArticleRefresh = {
   slug: string
   excerpt: string
   seoTitle: string
