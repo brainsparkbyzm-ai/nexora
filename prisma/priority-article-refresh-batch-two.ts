@@ -61,7 +61,12 @@ export const PRIORITY_ARTICLE_REFRESHES_BATCH_TWO: PriorityArticleRefresh[] = [
 <p>Next test the happy path, unauthenticated requests, a user targeting someone else's record, an unknown preference value, a missing record and a database failure. Check that responses do not reveal whether another customer's record exists. Only after those cases pass should the code be considered ready for human approval.</p>
 <h2>How to ask an AI assistant for a useful self-review</h2>
 <p>Give the assistant the requirement, the diff, relevant project conventions and the tests already run. Ask it to identify potential defects, missing test cases, security assumptions and files that may be affected. Request findings with file and line references, but verify each claim yourself. Do not ask it merely whether the code is good; that encourages a vague approval rather than an evidence-based review.</p>
-<p>GitHub's own guidance recommends running tests and static analysis, checking project context and being alert to hallucinated APIs or incorrect logic. Read its <a href="https://docs.github.com/en/copilot/tutorials/review-ai-generated-code" target="_blank" rel="noopener noreferrer">AI-generated code review guide</a> alongside the <a href="https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence" target="_blank" rel="noopener noreferrer">NIST Generative AI Risk Management Profile</a> for a broader human-oversight approach.</p>
+<h2>Further reading</h2>
+<ul>
+<li><a href="https://docs.github.com/en/copilot/tutorials/review-ai-generated-code" target="_blank" rel="noopener noreferrer">GitHub guide to reviewing AI-generated code</a></li>
+<li><a href="https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence" target="_blank" rel="noopener noreferrer">NIST Generative AI Risk Management Profile</a></li>
+</ul>
+<p>GitHub's guidance recommends running tests and static analysis, checking project context and being alert to hallucinated APIs or incorrect logic. NIST's profile provides a broader approach to human oversight and risk management.</p>
 <h2>Frequently asked questions</h2>
 <h3>Can AI review code written by another AI?</h3>
 <p>Yes, it can help spot issues and propose tests, but a second model is not an independent guarantee. Verify findings with tools, project context and a qualified human reviewer.</p>
