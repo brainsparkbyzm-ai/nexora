@@ -6,6 +6,7 @@ import { Header } from "@/components/layout/Header"
 import { Footer } from "@/components/layout/Footer"
 import CookieConsent from "@/components/monetization/CookieConsent"
 import { ConsentAwareAdsense } from "@/components/monetization/ConsentAwareAdsense"
+import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics"
 
 import { siteConfig } from "@/config/site"
 import {
@@ -109,6 +110,9 @@ export default async function RootLayout({
 
 				{/* Footer */}
 				<Footer />
+
+				{/* Optional GA4 loads only after analytics consent is granted. */}
+				<GoogleAnalytics />
 
 				{/* Cookie Consent */}
 				<CookieConsent />
