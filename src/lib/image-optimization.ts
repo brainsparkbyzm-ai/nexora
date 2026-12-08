@@ -4,9 +4,10 @@
  * direct delivery so existing images do not start failing at runtime.
  */
 export function shouldOptimizeImageSource(
-	source: string | { src: string },
+	source: unknown,
 ): boolean {
-	const src = typeof source === "string" ? source : source.src
+	if (typeof source !== "string") return true
+	const src = source
 
 	if (!/^https?:\/\//i.test(src)) return true
 
