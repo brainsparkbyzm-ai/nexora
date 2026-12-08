@@ -24,7 +24,7 @@ on:
         options:
           - "both"
           - "new-articles"
-          - "refresh-five"
+          - "refresh-priority"
 
 permissions:
   contents: read
@@ -100,8 +100,8 @@ jobs:
           NEXORA_SAFE_CONTENT_ONLY: "1"
         run: npm run seed
 
-      - name: Refresh the five approved priority articles
-        if: github.event_name == 'push' || inputs.publish_mode == 'both' || inputs.publish_mode == 'refresh-five'
+      - name: Refresh up to ten approved priority articles
+        if: github.event_name == 'push' || inputs.publish_mode == 'both' || inputs.publish_mode == 'refresh-priority'
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           NEXORA_PRIORITY_ARTICLE_REFRESH_CONFIRM: "YES"
