@@ -1,5 +1,6 @@
 import Image, { type ImageProps } from "next/image"
 import { cx } from "@/lib/utils"
+import { shouldOptimizeImageSource } from "@/lib/image-optimization"
 
 /**
  * Wraps next/image with NEXORA defaults: forced alt text, blur placeholder,
@@ -28,9 +29,7 @@ export function OptimizedImage({
 				loading={props.priority ? undefined : "lazy"}
 				{...props}
 				unoptimized={
-					typeof props.src === "string" && (props.src.startsWith("https://") || props.src.startsWith("http://"))
-						? true
-						: props.unoptimized
+					props.unoptimized ?? !shouldOptimizeImageSource(props.src)
 				}
 			/>
 		</div>

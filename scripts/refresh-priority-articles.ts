@@ -5,7 +5,13 @@ import { resolve } from "node:path"
 
 import { prisma } from "../src/lib/prisma"
 import { PRIORITY_ARTICLE_REFRESHES } from "../prisma/priority-article-refresh"
+import { PRIORITY_ARTICLE_REFRESHES_BATCH_TWO } from "../prisma/priority-article-refresh-batch-two"
 import { canonicalArticleRedirectSlugs } from "../src/lib/articleRedirects"
+
+const priorityArticleRefreshes = [
+	...PRIORITY_ARTICLE_REFRESHES,
+	...PRIORITY_ARTICLE_REFRESHES_BATCH_TWO,
+]
 
 function countWords(html: string): number {
 	return html
@@ -33,7 +39,7 @@ async function main() {
 		throw new Error("DATABASE_URL is required for an approved article refresh.")
 	}
 
-	const slugs = PRIORITY_ARTICLE_REFRESHES.map((article) => article.slug)
+	const slugs = priorityArticleRefreshes.map((article) => article.slug)
 	if (new Set(slugs).size !== slugs.length) {
 		throw new Error("The refresh data contains duplicate article slugs.")
 	}
@@ -86,24 +92,35 @@ async function main() {
 		)
 	}
 
+	const changed = priorityArticleRefreshes.flatMap((proposed) => {
+		const current = bySlug.get(proposed.slug)
+		if (!current) return []
+		const differs =
+			current.excerpt !== proposed.excerpt ||
+			current.content !== proposed.content ||
+			current.seoTitle !== proposed.seoTitle ||
+			current.seoDescription !== proposed.seoDescription ||
+			current.readingTime !== proposed.readingTime
+		return differs ? [{ proposed, current }] : []
+	})
+
 	console.log(apply ? "APPROVED REFRESH" : "DRY RUN ONLY")
 	console.log("Matched records:", existing.length)
+	console.log("Records requiring update:", changed.length)
 
-	for (const proposed of PRIORITY_ARTICLE_REFRESHES) {
+	for (const proposed of priorityArticleRefreshes) {
 		const current = bySlug.get(proposed.slug)
 		if (!current) continue
+		const differs = changed.some((item) => item.proposed.slug === proposed.slug)
 		console.log(
 			"- " +
 				proposed.slug +
 				": " +
 				countWords(current.content) +
-				" words -> " +
-				countWords(proposed.content) +
-				" words; reading time " +
-				current.readingTime +
 				" -> " +
-				proposed.readingTime +
-				" min",
+				countWords(proposed.content) +
+				" words; " +
+				(differs ? "UPDATE" : "UNCHANGED"),
 		)
 	}
 
@@ -111,6 +128,11 @@ async function main() {
 		console.log(
 			"\nNo database changes made. Review the target list and backup plan, then rerun with --apply and NEXORA_PRIORITY_ARTICLE_REFRESH_CONFIRM=YES.",
 		)
+		return
+	}
+
+	if (changed.length === 0) {
+		console.log("All approved targets already match the refresh data. No revision or database write was needed.")
 		return
 	}
 
@@ -128,7 +150,7 @@ async function main() {
 			{
 				createdAt: new Date().toISOString(),
 				purpose: "Pre-update snapshot for the NEXORA priority editorial refresh",
-				records: existing,
+				records: changed.map(({ current }) => current),
 			},
 			null,
 			2,
@@ -139,12 +161,7 @@ async function main() {
 	console.log("Backup saved:", backupPath)
 
 	await prisma.$transaction(async (tx) => {
-		for (const proposed of PRIORITY_ARTICLE_REFRESHES) {
-			const current = bySlug.get(proposed.slug)
-			if (!current) {
-				throw new Error("Target article disappeared before update: " + proposed.slug)
-			}
-
+		for (const { proposed, current } of changed) {
 			await tx.revision.create({
 				data: {
 					articleId: current.id,
@@ -168,8 +185,9 @@ async function main() {
 		}
 	})
 
+	const changedSlugs = changed.map(({ proposed }) => proposed.slug)
 	const updated = await prisma.article.findMany({
-		where: { slug: { in: slugs } },
+		where: { slug: { in: changedSlugs } },
 		select: { slug: true, content: true, readingTime: true },
 	})
 	console.log("Updated records:", updated.length)
