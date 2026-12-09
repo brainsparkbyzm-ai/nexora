@@ -122,6 +122,12 @@ export async function getCurrentUser() {
 
   return prisma.user.findUnique({
     where: { id: session.sub },
+    select: {
+      id: true,
+      email: true,
+      role: true,
+      updatedAt: true,
+    },
   })
 }
 
@@ -158,7 +164,10 @@ export async function requireRoleOrRedirect(minimumRole: UserRole) {
 
   const user = await prisma.user.findUnique({
     where: { id: session.sub },
-    include: { author: true },
+    select: {
+      role: true,
+      author: { select: { id: true } },
+    },
   })
 
   if (
