@@ -82,8 +82,8 @@ export async function clearSessionCookie(): Promise<void> {
 
 /**
  * A valid signature alone is not sufficient: check the live account record
- * on every server-side authorization path. Role changes, password changes,
- * email changes and deleted accounts immediately invalidate stale sessions.
+ * on every server-side authorization path. Deactivation, role/password/email
+ * changes, lost admin-author access and deleted accounts invalidate stale sessions.
  */
 export async function getSession(): Promise<SessionPayload | null> {
   const store = await cookies()
@@ -102,12 +102,14 @@ export async function getSession(): Promise<SessionPayload | null> {
       role: true,
       isActive: true,
       updatedAt: true,
+      author: { select: { id: true } },
     },
   })
 
   if (
     !user ||
     !user.isActive ||
+    (user.role === "ADMIN" && !user.author) ||
     user.email.toLowerCase() !== session.email.toLowerCase() ||
     user.role !== session.role ||
     user.updatedAt.toISOString() !== session.userUpdatedAt
