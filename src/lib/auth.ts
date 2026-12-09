@@ -100,12 +100,14 @@ export async function getSession(): Promise<SessionPayload | null> {
       id: true,
       email: true,
       role: true,
+      isActive: true,
       updatedAt: true,
     },
   })
 
   if (
     !user ||
+    !user.isActive ||
     user.email.toLowerCase() !== session.email.toLowerCase() ||
     user.role !== session.role ||
     user.updatedAt.toISOString() !== session.userUpdatedAt
@@ -166,12 +168,14 @@ export async function requireRoleOrRedirect(minimumRole: UserRole) {
     where: { id: session.sub },
     select: {
       role: true,
+      isActive: true,
       author: { select: { id: true } },
     },
   })
 
   if (
     !user ||
+    !user.isActive ||
     user.role !== session.role ||
     !roleSatisfies(user.role, minimumRole) ||
     !user.author
@@ -194,7 +198,7 @@ export async function authenticate(
     where: { email: normalizedEmail },
   })
 
-  if (!user) return null
+  if (!user || !user.isActive) return null
 
   const valid = await verifyPassword(password, user.passwordHash)
   if (!valid) return null
