@@ -1,60 +1,120 @@
 import type { NextRequest } from "next/server"
-import { apiError, apiSuccess } from "@/lib/apiResponse"
+import { apiError, apiSuccess, apiRateLimited } from "@/lib/apiResponse"
 import { enforceRequestRateLimit } from "@/lib/requestRateLimit"
 import { requireRole } from "@/lib/auth"
 import {
-	findArticleByIdOrSlug,
-	deleteArticle as deleteArticleRow,
+  findArticleByIdOrSlug,
+  deleteArticle as deleteArticleRow,
 } from "@/repositories/articleRepository"
 import {
-	getArticleForReading,
-	updateArticle,
-	type UpdateArticleInput,
+  getArticleForReading,
+  updateArticle,
+  type UpdateArticleInput,
 } from "@/services/articleService"
+import { updateArticleApiSchema } from "@/lib/articleValidation"
+import {
+  buildRateLimitKey,
+  consumePersistentRateLimit,
+} from "@/lib/persistentRateLimit"
 
 type RouteContext = { params: Promise<{ slug: string }> }
 
 export async function GET(request: NextRequest, { params }: RouteContext) {
-	const { slug } = await params
-	const limited = enforceRequestRateLimit(request, "api-article-detail", { windowMs: 60_000, limit: 30 })
-	if (limited) return limited
+  const { slug } = await params
+  const limited = enforceRequestRateLimit(request, "api-article-detail", {
+    windowMs: 60_000,
+    limit: 30,
+  })
+  if (limited) return limited
 
-	const article = await getArticleForReading(slug)
-	if (!article) return apiError("Article not found.", 404)
-	return apiSuccess(article)
+  const article = await getArticleForReading(slug)
+  if (!article) return apiError("Article not found.", 404)
+  return apiSuccess(article)
 }
 
 export async function PUT(request: NextRequest, { params }: RouteContext) {
-	const { slug } = await params
-	const session = await requireRole("ADMIN")
-	if (!session) return apiError("Unauthorized. Admin role is required.", 401)
+  const session = await requireRole("ADMIN")
+  if (!session) return apiError("Unauthorized. Admin role is required.", 401)
 
-	const existing = await findArticleByIdOrSlug(slug)
-	if (!existing) return apiError("Article not found.", 404)
+  const limited = await consumePersistentRateLimit(
+    buildRateLimitKey("article-update", session.sub),
+    { windowMs: 60_000, limit: 20 },
+  ).catch((error) => {
+    console.error("[articles] Update rate-limit check failed", error)
+    return null
+  })
+  if (!limited) return apiError("Article update is temporarily unavailable.", 503)
+  if (!limited.allowed) {
+    return apiRateLimited(
+      Math.max(1, Math.ceil((limited.resetAt.getTime() - Date.now()) / 1000)),
+    )
+  }
 
-	let body: unknown
-	try {
-		body = await request.json()
-	} catch {
-		return apiError("Invalid JSON body.")
-	}
+  const { slug } = await params
+  const existing = await findArticleByIdOrSlug(slug)
+  if (!existing) return apiError("Article not found.", 404)
 
-	try {
-		if (!body || typeof body !== "object" || Array.isArray(body)) return apiError("Invalid article payload.", 400)
-		const article = await updateArticle(existing.id, body as UpdateArticleInput)
-		return apiSuccess(article)
-	} catch (error) {
-		return apiError(error instanceof Error ? error.message : "Failed to update article.", 422)
-	}
+  let body: unknown
+  try {
+    body = await request.json()
+  } catch {
+    return apiError("Invalid JSON body.")
+  }
+
+  const parsed = updateArticleApiSchema.safeParse(body)
+  if (!parsed.success) {
+    return apiError(
+      "Invalid article update payload.",
+      400,
+      parsed.error.issues.map((issue) => ({
+        path: issue.path.join("."),
+        message: issue.message,
+      })),
+    )
+  }
+
+  const updateInput: UpdateArticleInput = {
+    ...parsed.data,
+    editedBy: session.sub,
+  }
+
+  try {
+    const article = await updateArticle(existing.id, updateInput)
+    return apiSuccess(article)
+  } catch (error) {
+    console.error("[articles] Article update failed", error)
+    return apiError("Unable to update the article. Please review the submitted fields.", 422)
+  }
 }
 
 export async function DELETE(_request: NextRequest, { params }: RouteContext) {
-	const { slug } = await params
-	const session = await requireRole("ADMIN")
-	if (!session) return apiError("Unauthorized. Admin role is required.", 401)
+  const session = await requireRole("ADMIN")
+  if (!session) return apiError("Unauthorized. Admin role is required.", 401)
 
-	const existing = await findArticleByIdOrSlug(slug)
-	if (!existing) return apiError("Article not found.", 404)
-	await deleteArticleRow(existing.id)
-	return apiSuccess({ status: "deleted" })
+  try {
+    const limited = await consumePersistentRateLimit(
+      buildRateLimitKey("article-delete", session.sub),
+      { windowMs: 60_000, limit: 10 },
+    )
+    if (!limited.allowed) {
+      return apiRateLimited(
+        Math.max(1, Math.ceil((limited.resetAt.getTime() - Date.now()) / 1000)),
+      )
+    }
+  } catch (error) {
+    console.error("[articles] Delete rate-limit check failed", error)
+    return apiError("Article deletion is temporarily unavailable.", 503)
+  }
+
+  const { slug } = await params
+  const existing = await findArticleByIdOrSlug(slug)
+  if (!existing) return apiError("Article not found.", 404)
+
+  try {
+    await deleteArticleRow(existing.id)
+    return apiSuccess({ status: "deleted" })
+  } catch (error) {
+    console.error("[articles] Article deletion failed", error)
+    return apiError("Unable to delete the article.", 500)
+  }
 }
