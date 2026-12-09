@@ -130,15 +130,20 @@ export async function getCurrentUser() {
   const session = await getSession()
   if (!session) return null
 
-  return prisma.user.findUnique({
-    where: { id: session.sub },
-    select: {
-      id: true,
-      email: true,
-      role: true,
-      updatedAt: true,
-    },
-  })
+  try {
+    return await prisma.user.findUnique({
+      where: { id: session.sub },
+      select: {
+        id: true,
+        email: true,
+        role: true,
+        updatedAt: true,
+      },
+    })
+  } catch (error) {
+    console.error("[auth] Current-user lookup failed", error)
+    return null
+  }
 }
 
 const ROLE_RANK: Record<UserRole, number> = {
@@ -172,14 +177,20 @@ export async function requireRoleOrRedirect(minimumRole: UserRole) {
     redirect("/admin/login")
   }
 
-  const user = await prisma.user.findUnique({
-    where: { id: session.sub },
-    select: {
-      role: true,
-      isActive: true,
-      author: { select: { id: true } },
-    },
-  })
+  let user: { role: UserRole; isActive: boolean; author: { id: string } | null } | null
+  try {
+    user = await prisma.user.findUnique({
+      where: { id: session.sub },
+      select: {
+        role: true,
+        isActive: true,
+        author: { select: { id: true } },
+      },
+    })
+  } catch (error) {
+    console.error("[auth] Admin account lookup failed", error)
+    redirect("/admin/login")
+  }
 
   if (
     !user ||
