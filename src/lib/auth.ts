@@ -94,30 +94,36 @@ export async function getSession(): Promise<SessionPayload | null> {
   const session = await verifySessionToken(token)
   if (!session) return null
 
-  const user = await prisma.user.findUnique({
-    where: { id: session.sub },
-    select: {
-      id: true,
-      email: true,
-      role: true,
-      isActive: true,
-      updatedAt: true,
-      author: { select: { id: true } },
-    },
-  })
+  try {
+    const user = await prisma.user.findUnique({
+      where: { id: session.sub },
+      select: {
+        id: true,
+        email: true,
+        role: true,
+        isActive: true,
+        updatedAt: true,
+        author: { select: { id: true } },
+      },
+    })
 
-  if (
-    !user ||
-    !user.isActive ||
-    (user.role === "ADMIN" && !user.author) ||
-    user.email.toLowerCase() !== session.email.toLowerCase() ||
-    user.role !== session.role ||
-    user.updatedAt.toISOString() !== session.userUpdatedAt
-  ) {
+    if (
+      !user ||
+      !user.isActive ||
+      (user.role === "ADMIN" && !user.author) ||
+      user.email.toLowerCase() !== session.email.toLowerCase() ||
+      user.role !== session.role ||
+      user.updatedAt.toISOString() !== session.userUpdatedAt
+    ) {
+      return null
+    }
+
+    return session
+  } catch (error) {
+    // Fail closed during database outages or before additive security DDL completes.
+    console.error("[auth] Database session verification failed", error)
     return null
   }
-
-  return session
 }
 
 export async function getCurrentUser() {
