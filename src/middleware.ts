@@ -1,109 +1,86 @@
 import { NextResponse, type NextRequest } from "next/server"
 import { jwtVerify } from "jose"
-
-const COOKIE_NAME =
-    process.env.AUTH_COOKIE_NAME || "nexora_session"
+import {
+  getAuthSecretKey,
+  SESSION_COOKIE_NAME,
+} from "@/lib/authConfig"
 
 type SessionPayload = {
-    sub: string
-    email: string
-    role: "ADMIN"
+  sub: string
+  email: string
+  role: "ADMIN"
+  userUpdatedAt: string
 }
 
 async function verifySession(
-    token: string | undefined,
+  token: string | undefined,
 ): Promise<SessionPayload | null> {
-    if (!token) return null
+  if (!token) return null
 
-    const secret = process.env.AUTH_SECRET
+  try {
+    const { payload } = await jwtVerify(token, getAuthSecretKey())
 
-    if (!secret || secret.length < 16) {
-        console.error("[middleware] AUTH_SECRET is missing or too short")
-        return null
+    if (
+      typeof payload.sub !== "string" ||
+      typeof payload.email !== "string" ||
+      payload.role !== "ADMIN" ||
+      typeof payload.userUpdatedAt !== "string" ||
+      Number.isNaN(new Date(payload.userUpdatedAt).getTime())
+    ) {
+      return null
     }
 
-    try {
-        const { payload } = await jwtVerify(
-            token,
-            new TextEncoder().encode(secret),
-        )
-
-        if (
-            typeof payload.sub !== "string" ||
-            typeof payload.email !== "string" ||
-            payload.role !== "ADMIN"
-        ) {
-            return null
-        }
-
-        return {
-            sub: payload.sub,
-            email: payload.email,
-            role: payload.role as SessionPayload["role"],
-        }
-    } catch {
-        return null
+    return {
+      sub: payload.sub,
+      email: payload.email,
+      role: "ADMIN",
+      userUpdatedAt: new Date(payload.userUpdatedAt).toISOString(),
     }
+  } catch {
+    return null
+  }
 }
 
 export async function middleware(request: NextRequest) {
-    const { pathname } = request.nextUrl
+  const { pathname } = request.nextUrl
 
-    const isAdminLogin = pathname === "/admin/login"
-    const isAdminPage =
-        pathname === "/admin" ||
-        pathname.startsWith("/admin/")
+  const isAdminLogin = pathname === "/admin/login"
+  const isAdminPage =
+    pathname === "/admin" || pathname.startsWith("/admin/")
+  const isAdminApi =
+    pathname === "/api/admin" || pathname.startsWith("/api/admin/")
 
-    const isAdminApi =
-        pathname === "/api/admin" ||
-        pathname.startsWith("/api/admin/")
+  // Keep the login page reachable even when the configured secret is invalid.
+  if (isAdminLogin) return NextResponse.next()
+  if (!isAdminPage && !isAdminApi) return NextResponse.next()
 
-    /*
-     * Login page must ALWAYS be accessible.
-     *
-     * This is important because middleware should never redirect
-     * /admin/login back to itself.
-     */
-    if (isAdminLogin) {
-        return NextResponse.next()
+  const token = request.cookies.get(SESSION_COOKIE_NAME)?.value
+  const session = await verifySession(token)
+
+  if (!session) {
+    if (isAdminApi) {
+      return NextResponse.json(
+        { error: "Unauthorized" },
+        { status: 401 },
+      )
     }
 
-    if (!isAdminPage && !isAdminApi) {
-        return NextResponse.next()
-    }
+    // Only a same-origin pathname is ever placed in the next parameter.
+    const loginUrl = new URL("/admin/login", request.url)
+    loginUrl.searchParams.set("next", pathname)
+    return NextResponse.redirect(loginUrl)
+  }
 
-    const token = request.cookies.get(COOKIE_NAME)?.value
-    const session = await verifySession(token)
-
-    if (!session) {
-        if (isAdminApi) {
-            return NextResponse.json(
-                { error: "Unauthorized" },
-                { status: 401 },
-            )
-        }
-
-        const loginUrl = new URL(
-            "/admin/login",
-            request.url,
-        )
-
-        loginUrl.searchParams.set(
-            "next",
-            pathname,
-        )
-
-        return NextResponse.redirect(loginUrl)
-    }
-
-    return NextResponse.next()
+  // The protected admin layout and all API authorization helpers also verify
+  // the account, role and userUpdatedAt against PostgreSQL before serving data.
+  return NextResponse.next()
 }
 
 export const config = {
-    matcher: [
-        "/admin",
-        "/admin/:path*",
-        "/api/admin",
-        "/api/admin/:path*",
-    ],
+  matcher: [
+    "/admin",
+    "/admin/:path*",
+    "/api/admin",
+    "/api/admin/:path*",
+  ],
 }

@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { redirect } from "next/navigation"
 import { getCurrentUser } from "@/lib/auth"
 import { LogoutButton } from "@/components/admin/LogoutButton"
 
@@ -27,7 +28,12 @@ export default async function AdminLayout({
 }: {
   children: React.ReactNode
 }) {
+  // Middleware checks the signed token; this server-side check confirms that
+  // the account still exists and its current role/session version is valid.
   const user = await getCurrentUser()
+  if (!user || user.role !== "ADMIN") {
+    redirect("/admin/login")
+  }
 
   return (
     <div className="flex min-h-screen bg-admin-bg text-admin-text">
@@ -48,15 +54,13 @@ export default async function AdminLayout({
           ))}
         </nav>
 
-        {user ? (
-          <div className="mt-auto flex items-center justify-between px-2 pt-4 text-caption text-admin-muted">
-            <span>
-              {user.email} &middot; {user.role}
-            </span>
+        <div className="mt-auto flex items-center justify-between px-2 pt-4 text-caption text-admin-muted">
+          <span>
+            {user.email} &middot; {user.role}
+          </span>
 
-            <LogoutButton />
-          </div>
-        ) : null}
+          <LogoutButton />
+        </div>
       </aside>
 
       <main className="flex-1 p-6 lg:p-10">
