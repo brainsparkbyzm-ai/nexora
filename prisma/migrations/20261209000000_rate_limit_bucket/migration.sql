@@ -1,3 +1,7 @@
+-- Existing accounts remain active by default; deactivation revokes their sessions.
+ALTER TABLE "User"
+ADD COLUMN IF NOT EXISTS "isActive" BOOLEAN NOT NULL DEFAULT TRUE;
+
 CREATE TABLE IF NOT EXISTS "RateLimitBucket" (
     "key" TEXT NOT NULL,
     "count" INTEGER NOT NULL DEFAULT 0,
