@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest"
-import { buildRateLimitKey } from "./persistentRateLimit"
+import { prisma } from "@/lib/prisma"
+import { buildRateLimitKey, consumePersistentRateLimit } from "./persistentRateLimit"
 
 describe("buildRateLimitKey", () => {
   afterEach(() => {
@@ -30,5 +31,26 @@ describe("buildRateLimitKey", () => {
     expect(() => buildRateLimitKey("auth-account", "user@example.com")).toThrow(
       /at least 32 random bytes/i,
     )
+  })
+})
+
+describe("consumePersistentRateLimit", () => {
+  it("enforces a shared fixed-window count in PostgreSQL", async () => {
+    vi.stubEnv("AUTH_SECRET", "test-only-secret-with-more-than-32-bytes")
+    const identity = "integration-" + Date.now() + "-" + Math.random().toString(36)
+    const key = buildRateLimitKey("integration-test", identity)
+
+    try {
+      const first = await consumePersistentRateLimit(key, { limit: 2, windowMs: 30_000 })
+      const second = await consumePersistentRateLimit(key, { limit: 2, windowMs: 30_000 })
+      const third = await consumePersistentRateLimit(key, { limit: 2, windowMs: 30_000 })
+
+      expect(first.allowed).toBe(true)
+      expect(second.allowed).toBe(true)
+      expect(third.allowed).toBe(false)
+      expect(third.remaining).toBe(0)
+    } finally {
+      await prisma.rateLimitBucket.deleteMany({ where: { key } })
+    }
   })
 })
