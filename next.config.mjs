@@ -1,4 +1,18 @@
 /** @type {import('next').NextConfig} */
+
+// Fail the production build rather than deploy with a missing or weak signing key.
+// The secret is measured only; its value is never printed or included in errors.
+if (process.env.VERCEL === "1" && process.env.VERCEL_ENV === "production") {
+	const authSecret = process.env.AUTH_SECRET
+	const authSecretBytes = authSecret ? Buffer.byteLength(authSecret, "utf8") : 0
+
+	if (authSecretBytes < 32) {
+		throw new Error(
+			"Production deployment blocked: configure AUTH_SECRET as a unique random value containing at least 32 bytes in Vercel Production Environment Variables. The secret value is never logged.",
+		)
+	}
+}
+
 // Vercel preview deployments must never compete with the public production origin.
 const previewNoindexHeaders =
 	process.env.VERCEL_ENV === "preview"
