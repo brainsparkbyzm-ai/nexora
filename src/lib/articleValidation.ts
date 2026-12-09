@@ -17,13 +17,25 @@ export const createArticleApiSchema = z
     authorId: z.string().min(1).max(128),
     categoryId: z.string().min(1).max(128),
     heroImage: optionalText(2_048),
-    tagIds: z.array(z.string().min(1).max(128)).max(100).optional(),
+    tagIds: z
+      .array(z.string().min(1).max(128))
+      .max(100)
+      .refine((ids) => new Set(ids).size === ids.length, "Tag IDs must be unique.")
+      .optional(),
     status: z.enum(["DRAFT", "PUBLISHED", "ARCHIVED"]).optional(),
     featured: z.boolean().optional(),
     trending: z.boolean().optional(),
     seoTitle: optionalText(200),
     seoDescription: optionalText(500),
-    canonicalUrl: z.union([z.string().url().max(2_048), z.literal("")]).nullable().optional(),
+    canonicalUrl: z
+      .union([z.string().url().max(2_048), z.literal("")])
+      .refine((value) => {
+        if (!value) return true
+        const protocol = new URL(value).protocol
+        return protocol === "http:" || protocol === "https:"
+      }, "Canonical URL must use HTTP or HTTPS.")
+      .nullable()
+      .optional(),
     scheduledAt: z.string().max(40).nullable().optional(),
     publishedAt: z.string().max(40).nullable().optional(),
     schemaType: z.string().max(64).nullable().optional(),
