@@ -1,4 +1,5 @@
-import { createHash } from "node:crypto"
+import { createHmac } from "node:crypto"
+import { getAuthSecretKey } from "@/lib/authConfig"
 import { prisma } from "@/lib/prisma"
 
 type RateLimitRow = {
@@ -24,7 +25,7 @@ export function buildRateLimitKey(scope: string, identity: string): string {
     throw new Error("Invalid rate-limit key.")
   }
 
-  const digest = createHash("sha256")
+  const digest = createHmac("sha256", getAuthSecretKey())
     .update(identity.trim().toLowerCase())
     .digest("hex")
 
