@@ -56,7 +56,7 @@ export async function consumePersistentRateLimit(
     "VALUES ($1, 1, NOW() + ($2 * INTERVAL '1 millisecond'), NOW())",
     'ON CONFLICT ("key") DO UPDATE SET',
     '"count" = CASE WHEN "RateLimitBucket"."resetAt" <= NOW() THEN 1 ELSE LEAST("RateLimitBucket"."count" + 1, $3) END,',
-    '"resetAt" = CASE WHEN "RateLimitBucket"."resetAt" <= NOW() THEN NOW() + ($2 * INTERVAL '1 millisecond') ELSE "RateLimitBucket"."resetAt" END,',
+    "\"resetAt\" = CASE WHEN \"RateLimitBucket\".\"resetAt\" <= NOW() THEN NOW() + ($2 * INTERVAL '1 millisecond') ELSE \"RateLimitBucket\".\"resetAt\" END",
     '"updatedAt" = NOW()',
     'RETURNING "count", "resetAt"',
   ].join(" ")
