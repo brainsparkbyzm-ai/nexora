@@ -65,6 +65,11 @@ const nextConfig = {
 				source: "/:path*",
 				headers: [
 					{
+						// Enforce safe baseline directives while the fuller script policy is report-only.
+						key: "Content-Security-Policy",
+						value: "object-src 'none'; base-uri 'self'; frame-ancestors 'none'",
+					},
+					{
 						key: "Reporting-Endpoints",
 						value: 'csp-endpoint="https://www.nexorahub.space/api/security/csp-report"',
 					},
