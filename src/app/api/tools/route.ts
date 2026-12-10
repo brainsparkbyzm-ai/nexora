@@ -5,6 +5,7 @@ import { requireRole } from "@/lib/auth"
 import { listToolsDirectory } from "@/services/toolService"
 import { prisma } from "@/lib/prisma"
 import { slugify } from "@/lib/utils"
+import { buildRateLimitKey, consumePersistentRateLimit } from "@/lib/persistentRateLimit"
 
 export async function GET(request: NextRequest) {
 	const ip = getClientIp(request.headers)
@@ -28,6 +29,14 @@ export async function POST(request: NextRequest) {
 
 	if (!session) {
 		return apiError("Unauthorized. Admin role is required.", 401)
+	}
+
+	try {
+		const limit = await consumePersistentRateLimit(buildRateLimitKey("tool-create", session.sub), { windowMs: 60_000, limit: 10 })
+		if (!limit.allowed) return apiRateLimited(Math.max(1, Math.ceil((limit.resetAt.getTime() - Date.now()) / 1000)))
+	} catch (error) {
+		console.error("[tools] Rate-limit check failed", error)
+		return apiError("Tool creation is temporarily unavailable.", 503)
 	}
 
 	let body: Record<string, unknown>
