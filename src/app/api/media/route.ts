@@ -1,4 +1,5 @@
 import type { NextRequest } from "next/server"
+import { enforceSameOriginMutation } from "@/lib/requestSecurity"
 import { normalizeImageBuffer } from "@/lib/mediaValidation"
 import {
   apiError,
@@ -19,6 +20,8 @@ import {
 } from "@/lib/persistentRateLimit"
 
 export async function POST(request: NextRequest) {
+  const originFailure = enforceSameOriginMutation(request)
+  if (originFailure) return originFailure
   const session = await requireRole("ADMIN")
 
   if (!session) {
