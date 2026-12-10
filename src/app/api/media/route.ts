@@ -88,11 +88,9 @@ export async function POST(request: NextRequest) {
       return apiError("The normalized image is too large (max 4MB).", 413)
     }
 
-    // All uploaded media is normalized to WebP before it reaches object storage.
     const uploaded = await uploadMedia({
       buffer: normalizedBuffer,
       contentType: "image/webp",
-      filename: file.name,
     })
 
     const media = await prisma.media.create({
