@@ -1,4 +1,5 @@
 import type { NextRequest } from "next/server"
+import { enforceSameOriginMutation } from "@/lib/requestSecurity"
 import { apiError, apiRateLimited, apiSuccess } from "@/lib/apiResponse"
 import { checkRateLimit, getClientIp } from "@/lib/rateLimit"
 import {
@@ -33,6 +34,8 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
+	const originFailure = enforceSameOriginMutation(request)
+	if (originFailure) return originFailure
 	const ip = getClientIp(request.headers)
 	const limit = checkRateLimit(`unsubscribe-confirm:${ip}`, { windowMs: 60_000, limit: 10 })
 	if (!limit.allowed) return apiRateLimited(Math.max(1, Math.ceil((limit.resetAt - Date.now()) / 1000)))
