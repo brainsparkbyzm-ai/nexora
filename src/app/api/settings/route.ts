@@ -1,4 +1,5 @@
 import type { NextRequest } from "next/server"
+import { enforceSameOriginMutation } from "@/lib/requestSecurity"
 import { apiError, apiSuccess } from "@/lib/apiResponse"
 import { enforceRequestRateLimit } from "@/lib/requestRateLimit"
 import { requireRole } from "@/lib/auth"
@@ -26,6 +27,8 @@ const settingsSchema = z.object({
 }).strict()
 
 export async function PUT(request: NextRequest) {
+	const originFailure = enforceSameOriginMutation(request)
+	if (originFailure) return originFailure
 	const session = await requireRole("ADMIN")
 	if (!session) return apiError("Unauthorized. Admin role or higher is required.", 401)
 
