@@ -52,7 +52,7 @@ function safeUri(value: unknown): string | null {
     const parsed = new URL(raw)
     return (parsed.origin + parsed.pathname).slice(0, 300)
   } catch {
-    return raw.slice(0, 120)
+    return raw.split(/[?#]/, 1)[0].slice(0, 120)
   }
 }
 
