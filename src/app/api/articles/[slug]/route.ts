@@ -1,4 +1,5 @@
 import type { NextRequest } from "next/server"
+import { enforceSameOriginMutation } from "@/lib/requestSecurity"
 import { apiError, apiSuccess, apiRateLimited } from "@/lib/apiResponse"
 import { enforceRequestRateLimit } from "@/lib/requestRateLimit"
 import { requireRole } from "@/lib/auth"
@@ -33,6 +34,8 @@ export async function GET(request: NextRequest, { params }: RouteContext) {
 }
 
 export async function PUT(request: NextRequest, { params }: RouteContext) {
+  const originFailure = enforceSameOriginMutation(request)
+  if (originFailure) return originFailure
   const session = await requireRole("ADMIN")
   if (!session) return apiError("Unauthorized. Admin role is required.", 401)
 
@@ -87,7 +90,9 @@ export async function PUT(request: NextRequest, { params }: RouteContext) {
   }
 }
 
-export async function DELETE(_request: NextRequest, { params }: RouteContext) {
+export async function DELETE(request: NextRequest, { params }: RouteContext) {
+  const originFailure = enforceSameOriginMutation(request)
+  if (originFailure) return originFailure
   const session = await requireRole("ADMIN")
   if (!session) return apiError("Unauthorized. Admin role is required.", 401)
 
