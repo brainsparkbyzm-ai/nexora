@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server"
+import { enforceSameOriginMutation } from "@/lib/requestSecurity"
 import { z } from "zod"
 import { apiError, apiRateLimited } from "@/lib/apiResponse"
 import { getClientIp } from "@/lib/rateLimit"
@@ -23,6 +24,8 @@ const loginSchema = z
   .strict()
 
 export async function POST(request: NextRequest) {
+  const originFailure = enforceSameOriginMutation(request)
+  if (originFailure) return originFailure
   try {
     const ip = getClientIp(request.headers)
     const ipLimit = await consumePersistentRateLimit(
