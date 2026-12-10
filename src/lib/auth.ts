@@ -2,6 +2,7 @@ import { cookies } from "next/headers"
 import { redirect } from "next/navigation"
 import { SignJWT, jwtVerify } from "jose"
 import bcrypt from "bcryptjs"
+import { createHash } from "node:crypto"
 import { prisma } from "@/lib/prisma"
 import type { UserRole } from "@prisma/client"
 import {
@@ -22,14 +23,33 @@ export type SessionPayload = {
   userUpdatedAt: string
 }
 
+const PASSWORD_HASH_PREFIX = "s256:"
+
+function prehashPassword(password: string): string {
+  if (Buffer.byteLength(password, "utf8") > 128) {
+    throw new Error("Passwords must not exceed 128 UTF-8 bytes.")
+  }
+
+  return createHash("sha256").update(password, "utf8").digest("base64url")
+}
+
 export async function hashPassword(password: string): Promise<string> {
-  return bcrypt.hash(password, 12)
+  const digest = prehashPassword(password)
+  return PASSWORD_HASH_PREFIX + await bcrypt.hash(digest, 12)
 }
 
 export async function verifyPassword(
   password: string,
   hash: string,
 ): Promise<boolean> {
+  if (hash.startsWith(PASSWORD_HASH_PREFIX)) {
+    const digest = prehashPassword(password)
+    return bcrypt.compare(digest, hash.slice(PASSWORD_HASH_PREFIX.length))
+  }
+
+  // Older stored hashes used raw bcrypt inputs. Reject longer candidates
+  // rather than silently treating different passwords as the same 72 bytes.
+  if (Buffer.byteLength(password, "utf8") > 72) return false
   return bcrypt.compare(password, hash)
 }
 
