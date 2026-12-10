@@ -1,4 +1,5 @@
 import type { NextRequest } from "next/server"
+import { enforceSameOriginMutation } from "@/lib/requestSecurity"
 import { apiError, apiRateLimited, apiSuccess } from "@/lib/apiResponse"
 import { checkRateLimit, getClientIp } from "@/lib/rateLimit"
 import { requireRole } from "@/lib/auth"
@@ -25,6 +26,8 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
+	const originFailure = enforceSameOriginMutation(request)
+	if (originFailure) return originFailure
 	const session = await requireRole("ADMIN")
 
 	if (!session) {
