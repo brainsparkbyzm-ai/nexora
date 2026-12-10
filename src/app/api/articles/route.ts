@@ -1,4 +1,5 @@
 import type { NextRequest } from "next/server"
+import { enforceSameOriginMutation } from "@/lib/requestSecurity"
 import type { CreateArticleInput } from "@/services/articleService"
 import { apiError, apiSuccess, apiRateLimited } from "@/lib/apiResponse"
 import { enforceRequestRateLimit } from "@/lib/requestRateLimit"
@@ -62,6 +63,8 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
+  const originFailure = enforceSameOriginMutation(request)
+  if (originFailure) return originFailure
   const session = await requireRole("ADMIN")
   if (!session) {
     return apiError("Unauthorized. Admin role is required.", 401)

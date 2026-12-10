@@ -1,12 +1,26 @@
 import type { NextRequest } from "next/server"
+import { enforceSameOriginMutation } from "@/lib/requestSecurity"
 import { apiError, apiRateLimited, apiSuccess } from "@/lib/apiResponse"
 import { resolveAffiliateClick } from "@/services/toolService"
-import { checkRateLimit, getClientIp } from "@/lib/rateLimit"
+import { getClientIp } from "@/lib/rateLimit"
+import { buildRateLimitKey, consumePersistentRateLimit } from "@/lib/persistentRateLimit"
 
 export async function POST(request: NextRequest) {
+	const originFailure = enforceSameOriginMutation(request)
+	if (originFailure) return originFailure
 	const ip = getClientIp(request.headers)
-	const limit = checkRateLimit(`affiliate-click:${ip}`, { windowMs: 60_000, limit: 30 })
-	if (!limit.allowed) return apiRateLimited(Math.max(1, Math.ceil((limit.resetAt - Date.now()) / 1000)))
+	try {
+		const limit = await consumePersistentRateLimit(
+			buildRateLimitKey("affiliate-click", ip),
+			{ windowMs: 60_000, limit: 30 },
+		)
+		if (!limit.allowed) {
+			return apiRateLimited(Math.max(1, Math.ceil((limit.resetAt.getTime() - Date.now()) / 1000)))
+		}
+	} catch (error) {
+		console.error("[affiliate-click] Rate-limit check failed", error)
+		return apiError("Click tracking is temporarily unavailable.", 503)
+	}
 
 	let body: unknown
 	try {

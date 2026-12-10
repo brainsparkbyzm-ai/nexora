@@ -1,4 +1,5 @@
 import { apiError, apiRateLimited, apiSuccess } from "@/lib/apiResponse"
+import { enforceSameOriginMutation } from "@/lib/requestSecurity"
 import { checkRateLimit, getClientIp } from "@/lib/rateLimit"
 import { requireRole } from "@/lib/auth"
 import { listCategories } from "@/repositories/categoryRepository"
@@ -17,6 +18,8 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
+	const originFailure = enforceSameOriginMutation(request)
+	if (originFailure) return originFailure
 	const session = await requireRole("ADMIN")
 
 	if (!session) {
