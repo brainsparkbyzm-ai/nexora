@@ -19,7 +19,7 @@ import {
 const loginSchema = z
   .object({
     email: z.string().trim().toLowerCase().email().max(254),
-    password: z.string().min(1).max(128),
+    password: z.string().min(1).max(128).refine((value) => Buffer.byteLength(value, "utf8") <= 128, "Password is too long."),
   })
   .strict()
 
