@@ -65,6 +65,11 @@ const nextConfig = {
 				source: "/:path*",
 				headers: [
 					{
+						// Report-Only first to identify external dependencies before enforcement.
+						key: "Content-Security-Policy-Report-Only",
+						value: "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://pagead2.googlesyndication.com; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: blob: https:; font-src 'self' data: https:; connect-src 'self' https: wss:; frame-src https://www.googletagmanager.com https://googleads.g.doubleclick.net https://tpc.googlesyndication.com; report-uri /api/security/csp-report; upgrade-insecure-requests",
+					},
+					{
 						key: "X-Content-Type-Options",
 						value: "nosniff",
 					},

@@ -1,5 +1,5 @@
 import type { NextRequest } from "next/server"
-import { matchesImageSignature } from "@/lib/mediaValidation"
+import { normalizeImageBuffer } from "@/lib/mediaValidation"
 import {
   apiError,
   apiSuccess,
@@ -75,21 +75,28 @@ export async function POST(request: NextRequest) {
   if (file.name.length > 255) return apiError("File name is too long.", 400)
 
   try {
-    const buffer = Buffer.from(await file.arrayBuffer())
-    if (!matchesImageSignature(file.type, buffer)) {
-      return apiError("The file contents do not match the selected image type.", 415)
+    const sourceBuffer = Buffer.from(await file.arrayBuffer())
+    let normalizedBuffer: Buffer
+
+    try {
+      normalizedBuffer = await normalizeImageBuffer(file.type, sourceBuffer)
+    } catch {
+      return apiError("The uploaded file is not a valid, safely decodable image.", 415)
+    }
+
+    if (normalizedBuffer.length > MAX_UPLOAD_BYTES) {
+      return apiError("The normalized image is too large (max 4MB).", 413)
     }
 
     const uploaded = await uploadMedia({
-      buffer,
-      contentType: file.type,
-      filename: file.name,
+      buffer: normalizedBuffer,
+      contentType: "image/webp",
     })
 
     const media = await prisma.media.create({
       data: {
         url: uploaded.url,
-        type: file.type,
+        type: "image/webp",
         alt,
         title: file.name,
       },

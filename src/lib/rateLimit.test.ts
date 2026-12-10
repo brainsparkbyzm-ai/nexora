@@ -29,16 +29,31 @@ describe("checkRateLimit", () => {
 })
 
 describe("getClientIp", () => {
-  it("prefers the Cloudflare client IP header", () => {
-    expect(getClientIp(new Headers({ "cf-connecting-ip": "203.0.113.10", "x-real-ip": "198.51.100.5" }))).toBe("203.0.113.10")
-  })
-
-  it("uses the Vercel real IP header when Cloudflare is absent", () => {
+  it("uses the Vercel-provided real IP header", () => {
     expect(getClientIp(new Headers({ "x-real-ip": "203.0.113.20" }))).toBe("203.0.113.20")
   })
 
-  it("ignores untrusted forwarded-for values", () => {
-    expect(getClientIp(new Headers({ "x-forwarded-for": "198.51.100.5, 203.0.113.20" }))).toBe("unknown")
+  it("does not trust caller-supplied Cloudflare or forwarded-for headers", () => {
+    expect(
+      getClientIp(
+        new Headers({
+          "cf-connecting-ip": "203.0.113.10",
+          "x-forwarded-for": "198.51.100.5, 203.0.113.20",
+        }),
+      ),
+    ).toBe("unknown")
+  })
+
+  it("prefers the Vercel-provided address over untrusted alternate headers", () => {
+    expect(
+      getClientIp(
+        new Headers({
+          "x-real-ip": "203.0.113.20",
+          "cf-connecting-ip": "198.51.100.5",
+          "x-forwarded-for": "198.51.100.6",
+        }),
+      ),
+    ).toBe("203.0.113.20")
   })
 
   it("rejects malformed edge IP headers", () => {

@@ -1,8 +1,9 @@
 import { isIP } from "node:net"
 
 /**
- * Best-effort fixed-window limiter. State is local to each server instance;
- * production deployments with multiple instances must use a shared store.
+ * Vercel overwrites x-real-ip with the connecting client's address.
+ * Do not trust caller-controlled headers such as cf-connecting-ip or
+ * arbitrary X-Forwarded-For values unless a trusted proxy is configured.
  */
 type Bucket = { count: number; resetAt: number }
 
@@ -17,8 +18,6 @@ function pruneBuckets(now: number) {
     if (bucket.resetAt <= now) buckets.delete(bucketKey)
   }
 
-  // Bound memory under high-cardinality traffic. Shared storage is still
-  // required for consistent limits across serverless instances.
   if (buckets.size >= MAX_BUCKETS) {
     const toRemove = Math.max(1, Math.ceil(MAX_BUCKETS * 0.1))
     let removed = 0
@@ -58,12 +57,11 @@ export function checkRateLimit(
 }
 
 /**
- * Trust only edge-provided client IP headers. X-Forwarded-For is ignored
- * because its left-most value can be supplied by the client.
+ * On this Vercel-hosted application, x-real-ip is platform-provided and
+ * corresponds to the client IP. Ignore cf-connecting-ip and x-forwarded-for:
+ * neither is configured as a trusted proxy source for this deployment.
  */
 export function getClientIp(headers: Headers): string {
-  const candidate = headers.get("cf-connecting-ip")?.trim()
-    || headers.get("x-real-ip")?.trim()
-    || ""
+  const candidate = headers.get("x-real-ip")?.trim() || ""
   return candidate && isIP(candidate) ? candidate : "unknown"
 }

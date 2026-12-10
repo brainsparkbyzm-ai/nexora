@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest"
+import { deleteMedia, getSignedUploadUrl } from "./storage"
 import { isAllowedMediaFile, MAX_UPLOAD_BYTES } from "./mediaUploadRules"
 
 describe("isAllowedMediaFile", () => {
@@ -14,5 +15,16 @@ describe("isAllowedMediaFile", () => {
     expect(isAllowedMediaFile("application/octet-stream", 1024)).toBe(false)
     expect(isAllowedMediaFile("image/jpeg", 0)).toBe(false)
     expect(isAllowedMediaFile("image/jpeg", MAX_UPLOAD_BYTES + 1)).toBe(false)
+  })
+})
+
+describe("managed storage keys", () => {
+  it("rejects path traversal and arbitrary object keys before storage access", async () => {
+    await expect(deleteMedia("../../private.txt")).rejects.toThrow(/invalid managed media object key/i)
+    await expect(getSignedUploadUrl("uploads/2026/../secret.webp", "image/webp")).rejects.toThrow(/invalid managed media object key/i)
+  })
+
+  it("rejects unsupported signed upload content types", async () => {
+    await expect(getSignedUploadUrl("uploads/2026/abcdefgh1234.webp", "image/svg+xml")).rejects.toThrow(/unsupported media content type/i)
   })
 })
