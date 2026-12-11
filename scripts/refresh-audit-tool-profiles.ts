@@ -395,6 +395,10 @@ async function main() {
       if (canonical.length === 1) return canonical[0]!
       throw new Error("Expected one canonical Zapier record at slug zapier; live candidates and references: " + JSON.stringify(matches.map((item) => ({ slug: item.slug, websiteUrl: item.websiteUrl, lastReviewedAt: item.lastReviewedAt, relatedArticles: item._count.relatedArticles, comparisonsA: item._count.comparisonsA, comparisonsB: item._count.comparisonsB, affiliateClicks: item._count.affiliateClicks }))))
     }
+    if (slug === "github-copilot-pro") {
+      const matches = allTools.filter((item) => item.name.toLowerCase().includes("copilot"))
+      throw new Error("Copilot profile alias needs disambiguation. Live candidates and references: " + JSON.stringify(matches.map((item) => ({ slug: item.slug, name: item.name, websiteUrl: item.websiteUrl, lastReviewedAt: item.lastReviewedAt, relatedArticles: item._count.relatedArticles, comparisonsA: item._count.comparisonsA, comparisonsB: item._count.comparisonsB, affiliateClicks: item._count.affiliateClicks }))))
+    }
     throw new Error("Missing tool " + slug + ".")
   }
   const resolvedTools = new Map<string, (typeof allTools)[number]>()
