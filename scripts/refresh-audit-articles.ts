@@ -71,6 +71,7 @@ async function main() {
     const current = bySlug.get(proposed.slug)
     if (!current) return []
     const differs =
+      (proposed.title !== undefined && current.title !== proposed.title) ||
       current.excerpt !== proposed.excerpt ||
       current.content !== proposed.content ||
       current.seoTitle !== proposed.seoTitle ||
@@ -130,6 +131,7 @@ async function main() {
       await tx.article.update({
         where: { id: current.id },
         data: {
+          ...(proposed.title !== undefined ? { title: proposed.title } : {}),
           excerpt: proposed.excerpt,
           content: proposed.content,
           seoTitle: proposed.seoTitle,
