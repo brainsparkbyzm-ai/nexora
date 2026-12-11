@@ -14,7 +14,7 @@ export default function CookiePolicyPage() {
 			<h1>Cookie Policy</h1>
 
 			<p>
-				<strong>Last updated: August 20, 2026</strong>
+				<strong>Last updated: December 11, 2026</strong>
 			</p>
 
 			<p>
@@ -32,38 +32,14 @@ export default function CookiePolicyPage() {
 				relevant services.
 			</p>
 
-			<h2>2. How NEXORA Uses Cookies</h2>
-
-			<p>
-				Depending on the features and services enabled on NEXORA, we
-				may use cookies and similar technologies for the following
-				purposes:
-			</p>
-
-			<h3>Essential / Session Cookies</h3>
-
-			<p>
-				These cookies may be used to operate essential website
-				functionality and to keep authorized administrative or editorial
-				users securely signed in.
-			</p>
-
-			<h3>Analytics Cookies</h3>
-
-			<p>
-				We may use analytics technologies to understand how visitors
-				use NEXORA, including pages viewed, navigation patterns,
-				traffic sources, and website performance.
-			</p>
-
-			<h3>Advertising Cookies</h3>
-
-			<p>
-				If advertising is enabled, NEXORA may use third-party
-				advertising services such as Google AdSense. Advertising
-				providers may use cookies or similar technologies to deliver,
-				measure, and personalize advertisements.
-			</p>
+			<h2>2. How NEXORA Uses Cookies and Similar Technologies</h2>
+			<p>NEXORA stores a consent choice in your browser's local storage under a site-specific setting. The choice is either to accept or reject non-essential analytics and advertising technologies. You can reopen Privacy settings from the site interface and change your choice.</p>
+			<h3>Essential website operation</h3>
+			<p>Essential application and security functions may use browser storage, session cookies or server-side processing needed to operate the site, protect forms and maintain authorised sessions.</p>
+			<h3>Analytics</h3>
+			<p>Google Analytics is loaded only when a measurement ID is configured and you have accepted non-essential technologies. Separately, the website records selected page views, article views, searches and affiliate-link clicks in its own server-side analytics store.</p>
+			<h3>Advertising</h3>
+			<p>Google AdSense is loaded only when advertising is enabled, an AdSense client ID is configured and you have accepted non-essential technologies. If those settings are absent or you reject non-essential technologies, the corresponding advertising script is not loaded by the site.</p>
 
 			<h2>3. Third-Party Cookies</h2>
 
@@ -93,25 +69,11 @@ export default function CookiePolicyPage() {
 			</p>
 
 			<h2>5. Your Cookie Choices</h2>
-
-			<p>
-				You can control or remove cookies through your browser settings.
-				You may also be able to control certain advertising and analytics
-				preferences through available consent-management and
-				third-party privacy controls.
-			</p>
-
-			<p>
-				Disabling certain cookies may affect some website functionality.
-			</p>
+			<p>Use the Privacy settings control on the website to accept or reject non-essential technologies. Your choice is saved in this browser's local storage. Clearing browser storage, using a different browser or device, or changing the consent version may cause the choice to be requested again.</p>
+			<p>You can also manage or delete cookies and local storage through your browser settings. Blocking essential technologies may affect site functionality.</p>
 
 			<h2>6. Consent</h2>
-
-			<p>
-				Where applicable law requires consent for non-essential cookies
-				or similar technologies, NEXORA will request consent before
-				using those technologies.
-			</p>
+			<p>The consent interface offers separate actions to accept non-essential technologies or reject them. Analytics and advertising scripts that depend on consent are not loaded before acceptance. This description reflects the website's current implementation and is not a statement that every third-party cookie is controlled by the site.</p>
 
 			<h2>7. Changes to This Cookie Policy</h2>
 
