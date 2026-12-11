@@ -379,18 +379,21 @@ const comparisonUpdates = [
 async function main() {
   const apply = process.argv.includes("--apply")
   if (apply && process.env.NEXORA_AUDIT_TOOL_REFRESH_CONFIRM !== "YES") throw new Error("Refusing to write without NEXORA_AUDIT_TOOL_REFRESH_CONFIRM=YES.")
-  const allTools = await prisma.tool.findMany({ include:{review:true}, orderBy:{slug:"asc"} })
+  const allTools = await prisma.tool.findMany({ include:{review:true,_count:{select:{relatedArticles:true,comparisonsA:true,comparisonsB:true,affiliateClicks:true}}}, orderBy:{slug:"asc"} })
   if (allTools.length < updates.length) throw new Error("Directory returned fewer records than the required verified profile set; found "+allTools.length+".")
   const bySlug = new Map(allTools.map((item)=>[item.slug,item]))
   const resolveTool = (slug: string): (typeof allTools)[number] => {
     const exact = bySlug.get(slug)
     if (exact) return exact
-    // Historical production data used a different Zapier slug; resolve only by a unique exact product name.
+    // Historical production data uses two Zapier labels; update only the canonical product row.
     if (slug === "zapier-ai") {
       const matches = allTools.filter((item) => item.name.trim().toLowerCase() === "zapier")
-      const match = matches[0]
-      if (matches.length === 1 && match) return match
-      throw new Error("Zapier alias needs disambiguation. Live candidates (slug and official website only): " + JSON.stringify(matches.map((item) => ({ slug: item.slug, websiteUrl: item.websiteUrl, lastReviewedAt: item.lastReviewedAt }))))
+      const canonical = matches.filter((item) =>
+        item.slug === "zapier" &&
+        new URL(item.websiteUrl).hostname.toLowerCase().replace(/^www\\./, "") === "zapier.com"
+      )
+      if (canonical.length === 1) return canonical[0]!
+      throw new Error("Expected one canonical Zapier record at slug zapier; live candidates and references: " + JSON.stringify(matches.map((item) => ({ slug: item.slug, websiteUrl: item.websiteUrl, lastReviewedAt: item.lastReviewedAt, relatedArticles: item._count.relatedArticles, comparisonsA: item._count.comparisonsA, comparisonsB: item._count.comparisonsB, affiliateClicks: item._count.affiliateClicks }))))
     }
     throw new Error("Missing tool " + slug + ".")
   }
