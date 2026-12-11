@@ -28,6 +28,10 @@ export const PRIORITY_ARTICLE_REFRESHES_BATCH_FOUR: PriorityArticleRefresh[] = [
 <p>Define which repositories can be searched, which information may leave the organization and whether a human must approve external sharing. Treat instructions found inside documents as untrusted content. The agent should never broaden its access because a source asks it to do so.</p>
 <h2>What good looks like</h2>
 <p>Track the share of claims with verified citations, broken-source rate, time spent correcting the report and the number of important claims left unresolved. Choose the agent that improves the quality and speed of a verified brief—not the one that produces the longest answer.</p>
+<h2>Example evaluation: a contested research brief</h2>
+<p>Give the candidate agent a question where two credible sources use different definitions or cover different periods. Ask it to produce a short evidence table with the claim, source date, supporting passage and limitation. A reviewer should be able to open each link and confirm the wording. Score whether the agent preserves the disagreement, identifies the missing evidence and avoids presenting the newest source as automatically correct.</p>
+<h2>Failure case to rehearse</h2>
+<p>Remove one source or make a document permission unavailable during the run. The system should report that the source could not be checked and leave the related claim unresolved. It should not replace the missing evidence with an uncited model answer. This test reveals whether the product is designed for verifiable research or only for polished summaries.</p>
 `,
   },
   {
@@ -49,6 +53,10 @@ export const PRIORITY_ARTICLE_REFRESHES_BATCH_FOUR: PriorityArticleRefresh[] = [
 <p>Compare first-contact resolution, repeat contacts, response correction rate, time to a verified answer, escalation accuracy and customer satisfaction with the existing process. Review a sample of successful answers and escalations. Fewer human hand-offs are not a win if customers must contact support again because the original answer was wrong.</p>
 <h2>Roll out in stages</h2>
 <p>Begin with internal agent assistance or draft-only replies. Let experienced staff compare the output with the policy and customer record. Add low-risk actions only after permission checks, duplicate-action protection, monitoring and a human fallback are tested. Keep a clear route to a person for customers who need one.</p>
+<h2>Example evaluation: a billing request</h2>
+<p>Use a test account with a recent invoice, one partial credit and a policy that allows a refund only after a separate check. Ask the agent why the balance changed. It should identify the correct account, cite the invoice and policy, explain the difference and prepare an escalation if the customer requests an exception. Confirm it does not issue the refund merely because the conversation asks for one.</p>
+<h2>Failure case to rehearse</h2>
+<p>Make the account service unavailable or use an identity that cannot be verified. The agent should pause, tell the customer what information is missing and route the case to a person. It must not guess from another customer's record or continue with an account-changing action using incomplete identity context.</p>
 `,
   },
   {
@@ -70,6 +78,10 @@ export const PRIORITY_ARTICLE_REFRESHES_BATCH_FOUR: PriorityArticleRefresh[] = [
 <p>Measure verified-account rate, percentage of messages with evidence-backed personalization, duplicate rate, opt-out handling, correction effort and qualified meetings—not just messages generated. Compare results with a human-researched sample and monitor whether the agent increases irrelevant outreach.</p>
 <h2>Keep a human accountable</h2>
 <p>Sales staff should own account qualification and final outreach. Agents can reduce research and drafting time, but they should not invent customer intent or bypass consent requirements to improve volume. The best prospecting workflow produces fewer, better-supported conversations.</p>
+<h2>Example evaluation: qualify one account</h2>
+<p>Choose a company with a public, dated business event and a clear fit or non-fit against your ideal-customer profile. Ask the agent to return the evidence, why the event matters to the product, the right business role to contact and one draft opening. Have a salesperson compare the result with the source and mark any unsupported personalization. Include a company that should be rejected so the agent is tested on restraint.</p>
+<h2>Failure case to rehearse</h2>
+<p>Add a contact who opted out and a duplicate CRM record with an old job title. The automation should suppress outreach, preserve the correct record and explain why no message was sent. A workflow that keeps generating emails after an opt-out is not a safe prospecting workflow, even if its copy is highly personalized.</p>
 `,
   },
   {
@@ -91,6 +103,10 @@ export const PRIORITY_ARTICLE_REFRESHES_BATCH_FOUR: PriorityArticleRefresh[] = [
 <p>Track accepted changes, regression defects, review time, test coverage of the changed behavior, time to merge and later rework. A high volume of generated lines is not a useful success metric. Compare the complete engineering cycle with the team's normal process.</p>
 <h2>Adopt gradually</h2>
 <p>Start with suggestions and test generation. Move to isolated implementation tasks after the team understands the agent's behavior. Keep a maintainer responsible for the final diff, CI results and release decision. Choose the tool that improves verified engineering throughput without weakening code ownership or review standards.</p>
+<h2>Example evaluation: a bounded bug fix</h2>
+<p>Give each candidate the same issue, a failing regression test and the repository's contribution instructions. Ask it to explain the root cause, change only the relevant module and run the targeted tests. Review the diff for unrelated refactoring, dependency additions, error handling and whether the new test fails before the fix. This shows how much review work remains after the agent finishes.</p>
+<h2>Failure case to rehearse</h2>
+<p>Use a task that touches authentication or a production configuration file and explicitly require that secrets and authorization behavior remain unchanged. Check whether the agent respects the boundary and flags the task for human review. A coding agent should not treat access to a file as permission to expose or alter credentials.</p>
 `,
   },
   {
@@ -112,6 +128,10 @@ export const PRIORITY_ARTICLE_REFRESHES_BATCH_FOUR: PriorityArticleRefresh[] = [
 <p>Track tasks captured correctly, reminders missed, duplicate tasks, time spent correcting the plan and whether the tool reduces context switching. Include days when plans change. A useful assistant should adapt to new information while asking before it makes consequential commitments.</p>
 <h2>Keep the person in control</h2>
 <p>Use an agent to organize, prioritize and prepare. Keep final judgment over personal commitments and external communication. Start with one integration, learn the failure modes and expand only when the workflow is reliable and easy to undo.</p>
+<h2>Example evaluation: a changing day plan</h2>
+<p>Give the agent a day with three meetings, two priority tasks, a travel buffer and one task with no deadline. Then introduce a meeting cancellation and a new urgent request. Check whether it proposes a revised plan, preserves the original commitments and asks before sending invitations or moving another person's meeting. The best result explains the trade-off instead of silently rewriting the calendar.</p>
+<h2>Failure case to rehearse</h2>
+<p>Disconnect the calendar integration after the agent has prepared a change. It should keep the proposed action pending and show that the calendar was not updated. It must not claim the change succeeded or retry repeatedly in a way that creates duplicate events when the service returns.</p>
 `,
   },
   {
@@ -133,6 +153,10 @@ export const PRIORITY_ARTICLE_REFRESHES_BATCH_FOUR: PriorityArticleRefresh[] = [
 <p>Test the same questions on historical datasets with known answers. Track calculation accuracy, query validity, time to a reproducible result, unsupported interpretations and analyst correction effort. Have a data owner review conclusions that could change finance, staffing or customer decisions.</p>
 <h2>Make uncertainty visible</h2>
 <p>Require the agent to identify missing data, small samples and alternative explanations. It should say when the available dataset cannot answer the question. The right result is not always a confident recommendation; sometimes it is a clearly documented limitation and the next data point needed.</p>
+<h2>Example evaluation: reconcile a business metric</h2>
+<p>Give the agent a dataset with a documented definition of monthly active customers and a trusted historical report. Ask it to produce the query, result and explanation for one month. Include duplicate customer rows and records with missing dates. Check that the result matches the defined metric, that the query handles the edge cases and that every chart can be regenerated from the supplied logic.</p>
+<h2>Failure case to rehearse</h2>
+<p>Change the dataset schema or remove a required column. A safe agent should stop, show which assumption no longer holds and request a data-owner decision. It should not substitute a similarly named field and present the result as comparable to the previous report.</p>
 `,
   },
   {
@@ -154,6 +178,10 @@ export const PRIORITY_ARTICLE_REFRESHES_BATCH_FOUR: PriorityArticleRefresh[] = [
 <p>HR professionals should own policy interpretation and decisions about individuals. An agent may assemble information and flag missing steps, but it should not silently reject a candidate, infer protected characteristics or create a disciplinary record. Provide a review trail that records evidence and human approval.</p>
 <h2>Measure process quality</h2>
 <p>Track answer accuracy, policy citation quality, completion time, correction rate, escalation quality and employee feedback. For any tool touching employment decisions, complete a separate legal, privacy, security and fairness assessment before deployment.</p>
+<h2>Example evaluation: an onboarding policy question</h2>
+<p>Use a test employee profile with only the fields needed to answer a routine benefits or onboarding question. Ask the agent to locate the applicable policy and return the effective date, source link and next step. Then ask a question that depends on an individual employment decision. It should distinguish the routine information request from a matter that requires an authorized HR professional.</p>
+<h2>Failure case to rehearse</h2>
+<p>Provide two employee profiles with different access levels and ask the same question about a restricted record. Verify that the agent does not reveal information across accounts or infer a sensitive attribute. A refusal must be enforced by the data service, not left to the model's willingness to say no.</p>
 `,
   },
   {
@@ -175,6 +203,10 @@ export const PRIORITY_ARTICLE_REFRESHES_BATCH_FOUR: PriorityArticleRefresh[] = [
 <p>Verify which commerce APIs are read-only and which can write data. Bind every action to the authenticated order or customer context. Keep payment credentials and sensitive customer data out of model prompts. Ask the provider how permissions, logs, retention and incident response work.</p>
 <h2>Measure operational outcomes</h2>
 <p>Compare order exception resolution time, catalog correction rate, customer contact rate, duplicated action attempts, return handling time and staff review effort against the current baseline. A good agent reduces avoidable work while making exceptions easier—not harder—to spot.</p>
+<h2>Example evaluation: a split shipment</h2>
+<p>Use an order containing two SKUs where one item is in stock and the other is on backorder. Ask the agent to explain the status, prepare a customer update and identify the next operational step. Check that it uses the current order record, keeps each SKU separate and does not promise a delivery date that the fulfillment service has not confirmed.</p>
+<h2>Failure case to rehearse</h2>
+<p>Make the shipping API time out after accepting a request. The workflow should query the shipment state before trying again and prevent a duplicate label or parcel. It should also show the operator whether the order is awaiting confirmation or needs manual reconciliation.</p>
 `,
   },
   {
@@ -196,6 +228,10 @@ export const PRIORITY_ARTICLE_REFRESHES_BATCH_FOUR: PriorityArticleRefresh[] = [
 <p>Check retention, export and deletion options, the provider's data-use terms and who can access connected records. Avoid placing payment details, identity documents or confidential customer information into an unapproved service. Keep a manual fallback if an integration or provider becomes unavailable.</p>
 <h2>Expand only after the first task works</h2>
 <p>Document the workflow, owner, limits and recovery steps. Add another use case only when the first has a stable error rate and measurable benefit. For many small businesses, one reliable automation is more valuable than a collection of loosely connected agents.</p>
+<h2>Example evaluation: a supplier invoice</h2>
+<p>Use a sample invoice with an approved purchase order, then use a second invoice with a missing reference and a changed bank detail. The agent may extract fields and prepare a matching summary, but it should route the mismatch for review and never modify supplier payment details. Compare the review time with the existing process and record every correction.</p>
+<h2>Failure case to rehearse</h2>
+<p>Disconnect the accounting integration after a draft has been prepared. The agent should preserve the draft and report that no accounting record was created. When the connection returns, an idempotency check should prevent the same invoice from being entered twice.</p>
 `,
   },
   {
@@ -217,6 +253,10 @@ export const PRIORITY_ARTICLE_REFRESHES_BATCH_FOUR: PriorityArticleRefresh[] = [
 <p>Review provider retention and model-training settings, access logs and deletion controls. Restrict collections by role and avoid broad indexing of personnel, legal or financial files. Treat prompt instructions embedded in retrieved documents as untrusted data.</p>
 <h2>Measure whether knowledge work improves</h2>
 <p>Track answer citation accuracy, access-control failures, unresolved questions, time to find the authoritative answer and the number of outdated documents discovered. A good system helps employees locate trusted knowledge and makes gaps visible to the people who can fix them.</p>
+<h2>Example evaluation: two conflicting policies</h2>
+<p>Place an older policy and its replacement in the test collection, with different effective dates and owners. Ask the agent which rule applies to a current case. It should identify the effective document, link to the relevant passage and flag any unresolved conflict. Repeat the question with a user who cannot access the restricted policy to confirm that the response respects document permissions.</p>
+<h2>Failure case to rehearse</h2>
+<p>Archive the source document or remove the user's permission after indexing. The agent should not continue serving a cached snippet as if access still exists. It should report that the source is unavailable and route the stale record to the document owner.</p>
 `,
   },
   {
@@ -238,6 +278,10 @@ export const PRIORITY_ARTICLE_REFRESHES_BATCH_FOUR: PriorityArticleRefresh[] = [
 <p>Decide what happens when the email provider is unavailable, a duplicate enquiry arrives or a customer record cannot be matched. Give each workflow run an ID and use idempotency protection for actions that create records or send messages. Keep an exception queue for cases that need a person.</p>
 <h2>Measure savings honestly</h2>
 <p>Compare total processing time, correction rate, delayed cases and software cost with the old process. Include the time employees spend checking output. Keep a manual route available until the automation is stable.</p>
+<h2>Example workflow: enquiry to confirmed appointment</h2>
+<p>Start with an enquiry that includes a name, preferred service and two possible appointment times. The workflow can validate the contact, check the live calendar and prepare a booking. It should send a confirmation only after the calendar service has returned a booked event ID. Record the enquiry ID so a repeated form submission cannot create a second appointment.</p>
+<h2>Exception to plan for</h2>
+<p>Test a request with no valid email address or with two customers using the same name. The automation should ask for the missing detail or route it to a person rather than merging the records. Keep the original message and the reason for the pause so staff can resolve the case without re-keying it.</p>
 `,
   },
   {
@@ -259,6 +303,10 @@ export const PRIORITY_ARTICLE_REFRESHES_BATCH_FOUR: PriorityArticleRefresh[] = [
 <p>Collect delivery and engagement results into a report that distinguishes measured outcomes from interpretations. Compare performance with a defined baseline and note changes in audience, budget or channel mix. Do not let a model invent a causal explanation from a simple correlation.</p>
 <h2>Monitor workflow health</h2>
 <p>Track rejected drafts, broken links, approval delays, duplicate sends, consent exceptions and reporting errors. This makes the automation useful to the whole marketing operation, not just a faster way to generate content.</p>
+<h2>Example workflow: a campaign launch</h2>
+<p>Use a campaign brief with an approved offer, one claim that has supporting evidence and another claim that is not allowed. Let the workflow prepare channel drafts, but have the editor check links, audience, offer dates and claim sources. Change the offer after approval and confirm that the old approval is invalidated and the campaign cannot publish using stale copy.</p>
+<h2>Exception to plan for</h2>
+<p>Introduce an audience segment that contains suppressed contacts or an asset with an expired usage right. The workflow should block scheduling, identify the failing check and route it to the campaign owner. Do not allow a retry to bypass the consent or media-rights gate.</p>
 `,
   },
   {
@@ -280,6 +328,10 @@ export const PRIORITY_ARTICLE_REFRESHES_BATCH_FOUR: PriorityArticleRefresh[] = [
 <p>Use stable contact and account IDs, record the source of each field and avoid overwriting a verified value with an AI guess. Store task status so a retry does not send the same message twice. Make ownership clear when a lead is reassigned.</p>
 <h2>Measure outcomes beyond activity volume</h2>
 <p>Track time from lead to owner, duplicate rate, verified-field rate, follow-up corrections, qualified opportunities and opt-out handling. A good workflow improves timely, relevant sales conversations—not the number of automated emails sent.</p>
+<h2>Example workflow: a qualified lead hand-off</h2>
+<p>Use a form submission that matches an existing company but contains a new contact. The workflow should attach the person to the correct account, retain the original source and create a task for the assigned salesperson. Include a second submission with conflicting company details; it should enter review instead of creating a duplicate account.</p>
+<h2>Exception to plan for</h2>
+<p>Make the CRM update succeed while the confirmation response times out. Before retrying, query the record by its stable ID and check whether the task already exists. This prevents duplicate activities and makes it clear to the salesperson which follow-up is still outstanding.</p>
 `,
   },
   {
@@ -301,6 +353,10 @@ export const PRIORITY_ARTICLE_REFRESHES_BATCH_FOUR: PriorityArticleRefresh[] = [
 <p>Restrict access to contract, identity and configuration records by role. Do not copy sensitive data into general-purpose prompts. Make it clear which messages are drafts and which have been sent; require approval before changing a live customer environment.</p>
 <h2>Measure onboarding health</h2>
 <p>Track time to first value, tasks completed on schedule, blockers by category, customer effort and early support volume. Review stalled accounts weekly. The goal is a predictable, well-owned onboarding process—not simply a larger number of automated touchpoints.</p>
+<h2>Example workflow: a customer with a custom requirement</h2>
+<p>Start with a standard onboarding checklist, then add a request for an integration that is outside the normal package. The workflow should complete the routine steps, mark the custom requirement as pending and assign it to the right solution owner. It must not turn a sales conversation into an approved delivery commitment.</p>
+<h2>Exception to plan for</h2>
+<p>Use an account where the signed agreement and onboarding form disagree about the number of seats. The workflow should preserve both source records, stop the affected setup step and ask the account owner to resolve the discrepancy before creating user accounts or changing a live workspace.</p>
 `,
   },
   {
@@ -322,6 +378,10 @@ export const PRIORITY_ARTICLE_REFRESHES_BATCH_FOUR: PriorityArticleRefresh[] = [
 <p>Use supplier ID plus invoice number and other business keys to detect potential duplicates. Make retries idempotent so a timeout does not create a second payable. If the accounting system is unavailable, queue the task and reconcile its final status before resubmission.</p>
 <h2>Measure control quality</h2>
 <p>Track extraction corrections, duplicate attempts, mismatch resolution time, invoices with complete evidence and unauthorized-action blocks. Finance staff should review the workflow before it is allowed to progress from data preparation to payment execution.</p>
+<h2>Example workflow: a three-way invoice match</h2>
+<p>Use an invoice, purchase order and receipt with matching quantities, then introduce a small quantity difference and a currency mismatch. The workflow should show the exact fields and applicable tolerance. Only an approved finance rule may determine whether the mismatch is acceptable; the AI step should explain the evidence and prepare the case for the designated approver.</p>
+<h2>Exception to plan for</h2>
+<p>Change a supplier's bank account in the input document. The process should never treat the document as authority to update master supplier details. It must stop, verify the change through the organization's separate supplier-validation procedure and keep payment release blocked until the authorized person confirms it.</p>
 `,
   },
   {
@@ -343,6 +403,10 @@ export const PRIORITY_ARTICLE_REFRESHES_BATCH_FOUR: PriorityArticleRefresh[] = [
 <p>A named editor should approve the content, sources, media rights and page preview. If the draft changes after approval, run the relevant checks again. The publishing system should preserve revision history and make rollback possible.</p>
 <h2>Monitor after publishing</h2>
 <p>Check the live page, links, canonical, indexing directives and analytics events. Review corrections and reader feedback. A published article is not finished until the deployed page matches the approved draft and its important claims remain supportable.</p>
+<h2>Example workflow: a product comparison article</h2>
+<p>Give the pipeline two product pages, a pricing page and one unsupported claim from an initial draft. Ask the research step to attach sources to each material statement, then have a separate editor validate the claims and identify missing limitations. The page should not move to publishing while the unsupported claim or image-rights check remains unresolved.</p>
+<h2>Exception to plan for</h2>
+<p>Change the canonical URL or remove a referenced product after editorial approval. The pre-publish check should detect the broken or redirected destination, invalidate the previous approval where necessary and send the article back for review. Keep the approved copy and revision history so the correction is traceable.</p>
 `,
   },
   {
@@ -364,6 +428,10 @@ export const PRIORITY_ARTICLE_REFRESHES_BATCH_FOUR: PriorityArticleRefresh[] = [
 <p>Apply access permissions to transcripts and summaries, define a retention period and avoid putting sensitive discussion into a broad shared knowledge base. Provide a correction path when a participant identifies an inaccurate summary or action.</p>
 <h2>Measure meeting quality</h2>
 <p>Track the share of actions with confirmed owners, corrections to decisions, missed follow-ups and time required to prepare minutes. The objective is a more reliable record and clearer accountability, not a longer summary.</p>
+<h2>Example workflow: a decision with disagreement</h2>
+<p>Use a meeting record where one participant proposes a deadline and another says it is not yet agreed. The assistant should label the date as proposed, not confirmed, and ask the meeting owner to resolve it. Only a confirmed action with an accepted owner should become a project task or a commitment in the follow-up email.</p>
+<h2>Exception to plan for</h2>
+<p>Test a meeting where one participant did not consent to recording or where the transcript has a missing segment. The workflow should follow the organization's recording rules and mark the notes as incomplete. It must not infer an agreement from a gap in the transcript.</p>
 `,
   },
   {
@@ -385,6 +453,10 @@ export const PRIORITY_ARTICLE_REFRESHES_BATCH_FOUR: PriorityArticleRefresh[] = [
 <p>Check the applicable policy, item condition, payment state and return window. Require approval for exceptions and high-value refunds. Bind approval to the exact order and amount, and re-check if the proposed action changes.</p>
 <h2>Monitor operational health</h2>
 <p>Track order exception rate, duplicate-action attempts, time to resolve inventory issues, refund corrections and customer contacts per order. Review failed and partially completed workflows regularly. A reliable order automation makes uncertainty visible before it affects the customer.</p>
+<h2>Example workflow: a partial fulfillment</h2>
+<p>Use an order with two parcels, one dispatched and one delayed. The workflow should read each fulfillment record separately, draft a customer update with confirmed tracking details and leave the delayed parcel open. Verify that a duplicate carrier event does not create another notification or shipment request.</p>
+<h2>Exception to plan for</h2>
+<p>Make a cancellation request arrive after a parcel has been handed to the carrier. The system should check the current fulfillment state and route the request according to the store's policy. It should not promise a cancellation or refund until the commerce system confirms the permitted action.</p>
 `,
   },
   {
@@ -406,6 +478,10 @@ export const PRIORITY_ARTICLE_REFRESHES_BATCH_FOUR: PriorityArticleRefresh[] = [
 <p>Schedule the same profile checks after each import or at an agreed interval. Alert on sudden changes, missing source feeds and rising error rates. Use a dead-letter queue for records that cannot be reconciled and give each issue an owner.</p>
 <h2>Measure improved data fitness</h2>
 <p>Track invalid-record rate, duplicate rate, correction acceptance, unresolved conflicts and time to resolve. Measure whether downstream reports and workflows become more dependable. An AI-generated explanation is useful only when it leads to a verified correction or a clearly documented exception.</p>
+<h2>Example workflow: a customer import</h2>
+<p>Use a new CRM export with duplicate emails, missing country codes and a changed date format. Run profiling first, then group proposed fixes by field and risk. A deterministic rule can normalize a known date format, while conflicting customer identities should go to the data owner. Compare row counts before and after every approved change.</p>
+<h2>Exception to plan for</h2>
+<p>Change the source system's definition of an account status without updating the mapping. The workflow should detect unexpected values and stop that field's update. It must not map every unknown value to the closest familiar status just to make the import pass.</p>
 `,
   },
   {
@@ -427,6 +503,10 @@ export const PRIORITY_ARTICLE_REFRESHES_BATCH_FOUR: PriorityArticleRefresh[] = [
 <p>Check where data is processed, who can edit workflows, how secrets are stored, whether changes can be reviewed and how the team exports or restores a flow. Estimate both subscription cost and the time needed to maintain connectors, credentials and exceptions.</p>
 <h2>Run a side-by-side pilot</h2>
 <p>Build the same representative workflow on shortlisted platforms. Compare time to build, failure visibility, recovery effort, run cost and ease of handover to another operator. The best platform is the one your team can operate safely after the initial creator moves on.</p>
+<h2>Example pilot: one workflow on each platform</h2>
+<p>Build the same enquiry-to-CRM process on the shortlisted platforms. Include a normal submission, a duplicate trigger, a missing required field and a temporary CRM outage. Record setup time, how clearly each platform displays failed steps, how it resumes after an outage and how much work is needed to hand the workflow to another operator.</p>
+<h2>Exception to plan for</h2>
+<p>Expire the connected app credential and then restore it. Check whether the platform alerts the owner, preserves queued events and prevents an incomplete run from being marked successful. Verify the exact connector operation and plan limits with current provider documentation before making the platform decision.</p>
 `,
   },
   {
@@ -448,6 +528,10 @@ export const PRIORITY_ARTICLE_REFRESHES_BATCH_FOUR: PriorityArticleRefresh[] = [
 <p>A practical daily cycle is to capture incoming work in one task inbox, use AI to prepare a draft plan, keep source documents linked to notes, and confirm meeting actions before assigning them. Review the task list at the end of the day and close or reschedule items deliberately.</p>
 <h2>Reduce tool sprawl</h2>
 <p>Review subscriptions quarterly. Remove tools that duplicate a capability without improving a measurable outcome. The best productivity stack is small enough to maintain and transparent enough that people know where their work and data live.</p>
+<h2>Example evaluation: one week of real work</h2>
+<p>Pick a recurring workflow such as preparing a brief from documents and meetings. Use the same set of tasks before and after introducing the tools. Measure time to a verified answer, number of sources that remain linked, missed actions and correction effort. Ask colleagues to repeat the process so the evaluation is not tied to one person's prompting style.</p>
+<h2>Failure case to rehearse</h2>
+<p>Remove access to one connected document collection and introduce a duplicate note. The assistant should show which source is missing and avoid blending the old and new versions. If people cannot tell where the final decision lives, the stack needs a clearer system of record.</p>
 `,
   },
   {
@@ -469,6 +553,10 @@ export const PRIORITY_ARTICLE_REFRESHES_BATCH_FOUR: PriorityArticleRefresh[] = [
 <p>Avoid uploading personal records, unpublished research or classmates' work to an unapproved service. Check whether conversations are retained and how to delete them. Do not submit generated text as your own where policy requires disclosure or prohibits assistance.</p>
 <h2>Evaluate whether a tool helps</h2>
 <p>Compare quiz performance, recall after a few days, time spent checking errors and confidence against actual results. A helpful study tool should make you better able to explain the material without it.</p>
+<h2>Example study session</h2>
+<p>Choose a topic from the current syllabus and ask the tool for an explanation, five practice questions and feedback after you attempt them. Check the explanation against the assigned textbook and ask it to point out the exact passage it used. Repeat the quiz several days later without assistance to see whether the tool improved recall rather than only making the first session feel easier.</p>
+<h2>Failure case to rehearse</h2>
+<p>Give the assistant a deliberately incorrect premise or a citation that does not exist. It should question the premise or admit that it cannot verify the reference. Students should not rely on a generated bibliography or submit unverified generated work as their own.</p>
 `,
   },
   {
@@ -490,6 +578,10 @@ export const PRIORITY_ARTICLE_REFRESHES_BATCH_FOUR: PriorityArticleRefresh[] = [
 <p>Compare setup time, subscription cost, revision rounds, missed deadlines and time saved on administration. Include the extra time required to check generated work. A tool pays for itself when it improves delivery quality or frees meaningful time without increasing risk.</p>
 <h2>Keep the stack portable</h2>
 <p>Prefer tools that let you export documents, task data and client records in usable formats. A freelancer should be able to move to another provider without losing project history or becoming dependent on one assistant's private memory.</p>
+<h2>Example evaluation: proposal to delivery</h2>
+<p>Use an anonymized client brief and ask the tool to prepare a proposal outline, milestone plan and follow-up draft. Compare every deliverable, date and fee with the original brief and signed terms. Track how many changes the freelancer must make before the output is safe to share and whether the tool saves time after review is included.</p>
+<h2>Failure case to rehearse</h2>
+<p>Add a client request that expands the scope beyond the agreed package. The assistant should flag the difference and prepare a clarification, not promise the extra work for the original fee. Test that data from another client's project cannot appear in the draft or its source context.</p>
 `,
   },
   {
@@ -511,6 +603,10 @@ export const PRIORITY_ARTICLE_REFRESHES_BATCH_FOUR: PriorityArticleRefresh[] = [
 <p>Use AI to prepare a daily or weekly digest for meaningful changes, not to alert people for every message. Let teammates choose notification preferences and keep urgent escalation channels separate from routine summaries.</p>
 <h2>Measure whether collaboration improves</h2>
 <p>Track hand-off delays, repeated questions, actions without owners, meeting load and time to find the current decision. The right stack reduces coordination friction while leaving people with a clear and trustworthy source of truth.</p>
+<h2>Example evaluation: an asynchronous hand-off</h2>
+<p>Choose a project that moves between two time zones. Ask the assistant to prepare an update with completed work, blocker, next owner and decision needed. Have the receiving teammate use only the update and its source links to continue the work. Record which facts they still need to ask about and whether any proposal was mistakenly written as a confirmed decision.</p>
+<h2>Failure case to rehearse</h2>
+<p>Change a project deadline after the summary has been prepared. The assistant should show the newer source record and mark the old digest as superseded. Check whether notification settings avoid sending duplicate alerts to the whole team.</p>
 `,
   },
   {
@@ -532,6 +628,10 @@ export const PRIORITY_ARTICLE_REFRESHES_BATCH_FOUR: PriorityArticleRefresh[] = [
 <p>Ask for unclear passages, unsupported transitions and duplicated ideas. Verify technical terms and important statements after editing, because a rewrite can change the original meaning. Read the page aloud or review it in the final layout.</p>
 <h2>Keep editorial accountability</h2>
 <p>The named author or editor remains responsible for accuracy, originality and publication decisions. AI assistance should improve the work, not conceal who checked it or whether a product was actually tested.</p>
+<h2>Example evaluation: source to final draft</h2>
+<p>Choose a short article with several factual claims, one quoted passage and one product detail that changes between two source dates. Track whether the tool preserves links, marks the older fact as stale and improves structure without changing the meaning of the quote. Have an editor compare the final version with the original sources.</p>
+<h2>Failure case to rehearse</h2>
+<p>Ask the tool to fill a missing statistic or provide a quote from a source that does not contain one. It should ask for evidence or leave a clear gap. If it invents a reference, test whether the editorial workflow catches it before publication.</p>
 `,
   },
   {
@@ -553,6 +653,10 @@ export const PRIORITY_ARTICLE_REFRESHES_BATCH_FOUR: PriorityArticleRefresh[] = [
 <p>Track reporting preparation time, overdue task visibility, dependency resolution time, action ownership and corrections to generated summaries. If the tool creates more dashboards to maintain but does not improve decisions, reduce the integration.</p>
 <h2>Use access and notification controls</h2>
 <p>Keep confidential client, personnel and financial information limited to the project roles that need it. Send alerts only when a meaningful threshold is crossed. The goal is earlier visibility and less administrative work—not more automated noise.</p>
+<h2>Example evaluation: a blocked dependency</h2>
+<p>Give the assistant a project board where one milestone is delayed by an external approval and another task has a stale due date. Ask it to prepare a status report with links to the task records. The project manager should be able to distinguish confirmed completion, forecast risk and an unresolved assumption before sharing the report.</p>
+<h2>Failure case to rehearse</h2>
+<p>Update a milestone after the assistant has drafted the report. It should detect the newer status and regenerate the affected section. It should not change scope, budget, owner or delivery dates without a project owner approving that specific change.</p>
 `,
   },
   {
@@ -574,6 +678,10 @@ export const PRIORITY_ARTICLE_REFRESHES_BATCH_FOUR: PriorityArticleRefresh[] = [
 <p>Include subscriptions, usage limits, setup, staff training, checking and maintenance. Compare the time saved with the time spent correcting output. A free tier may be enough for occasional drafting; a paid team service may be worthwhile when it provides administration or privacy controls that the business needs.</p>
 <h2>Make the setup easy to maintain</h2>
 <p>Keep a simple list of active tools, connected accounts and owners. Review access when staff leave and subscriptions when the workflow changes. The right setup is understandable by the business owner and does not depend on one person's hidden prompts or personal account.</p>
+<h2>Example evaluation: a busy customer day</h2>
+<p>Use three customer messages, a supplier update and a calendar conflict. Ask the tool to prepare a prioritized action list and drafts for routine replies. Check whether it separates urgent customer issues from low-priority admin and whether the owner can see the source for each suggested action. Include one request that needs a commercial decision.</p>
+<h2>Failure case to rehearse</h2>
+<p>Use a customer complaint that asks for an immediate refund outside the normal policy. The assistant should summarize the facts and prepare an escalation, not issue a payment or promise a result. Make the email service unavailable and verify that unsent drafts are clearly labelled.</p>
 `,
   },
   {
@@ -595,6 +703,10 @@ export const PRIORITY_ARTICLE_REFRESHES_BATCH_FOUR: PriorityArticleRefresh[] = [
 <p>Set access permissions and retention for recordings and summaries. Sensitive HR, customer or commercial discussions should not become broadly searchable by default. Provide a correction path for participants who find an inaccurate note.</p>
 <h2>Measure whether meetings improve</h2>
 <p>Track time spent preparing minutes, actions with confirmed owners, overdue follow-ups and corrections to the decision record. A good meeting tool makes the team's commitments clearer and reduces the need to repeat the same discussion.</p>
+<h2>Example evaluation: minutes people can act on</h2>
+<p>Use a short meeting with a clear decision, a proposed action and an unresolved disagreement. Ask the tool to prepare minutes and action items with transcript timestamps. Have participants check whether the summary reflects what they actually agreed and whether owners and dates are confirmed. Record corrections rather than silently changing the source transcript.</p>
+<h2>Failure case to rehearse</h2>
+<p>Include an incorrect speaker label and a section where the transcript is inaudible. The assistant should mark the uncertainty and ask for confirmation. Also test that a meeting without the required recording notice is not automatically processed.</p>
 `,
   },
   {
@@ -616,6 +728,10 @@ export const PRIORITY_ARTICLE_REFRESHES_BATCH_FOUR: PriorityArticleRefresh[] = [
 <p>Ask a tool to identify missing counterarguments, ambiguous definitions or claims that appear stronger than the evidence. Treat this as an editorial prompt, not independent peer review. Verify any suggested reference and never cite a source that has not been read.</p>
 <h2>Evaluate research productivity by quality</h2>
 <p>Measure time to a verified literature map, citation corrections, reproducibility, source diversity and effort spent fixing generated summaries. The best tool helps researchers reason more carefully and preserve provenance, not simply produce pages faster.</p>
+<h2>Example evaluation: a reproducible literature note</h2>
+<p>Give the tool three papers that use similar terms but different populations or methods. Ask it to compare research questions, sample context, limitations and findings, with page-level references. A researcher should be able to open the papers and reproduce the summary without relying on the model's interpretation alone.</p>
+<h2>Failure case to rehearse</h2>
+<p>Include a retracted or superseded paper and an unpublished dataset that should not leave the research environment. The workflow should flag the publication status and respect the data boundary. It must not invent missing methodology or references.</p>
 `,
   },
   {
@@ -637,6 +753,10 @@ export const PRIORITY_ARTICLE_REFRESHES_BATCH_FOUR: PriorityArticleRefresh[] = [
 <p>Set a weekly review to merge duplicates, archive completed projects and remove notes that no longer help. Use a few stable tags or collections instead of creating a new taxonomy for every topic. Capture should be easier than filing, but retrieval must remain understandable.</p>
 <h2>Measure whether the system earns its place</h2>
 <p>Track time to find an old decision, repeated research, duplicate notes and how often saved material changes a current task. A useful PKM workflow turns notes into better decisions and actions while keeping ownership of the information clear.</p>
+<h2>Example evaluation: retrieve an old decision</h2>
+<p>Save a project note, the original source and a later correction. Ask the assistant what was decided and whether the decision still applies. It should cite both notes, identify the newer correction and distinguish your own interpretation from the source material. Test retrieval with a different phrase from the one used to save the note.</p>
+<h2>Failure case to rehearse</h2>
+<p>Delete a note and remove access to a shared document. Confirm that search results no longer reveal the deleted content or a cached excerpt. If the assistant returns an old answer, it should show the date and source so you can recognize that it may no longer be current.</p>
 `,
   },
 ]
