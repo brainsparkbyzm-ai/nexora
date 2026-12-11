@@ -134,26 +134,26 @@ jobs:
           NEXORA_PRIORITY_ARTICLE_REFRESH_CONFIRM: "YES"
         run: npm run refresh:priority-articles -- --apply
 
-      - name: Dry-run the two audit-targeted articles
+      - name: Dry-run the four audit-targeted articles
         if: inputs.publish_mode == 'refresh-audit-dry-run' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[NEXORA_AUDIT_REFRESH]'))
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
         run: npm run refresh:audit-articles
 
-      - name: Dry-run the two audit-targeted tool profiles
+      - name: Dry-run the seven verified tool profiles
         if: inputs.publish_mode == 'refresh-audit-dry-run' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[NEXORA_AUDIT_REFRESH]'))
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
         run: npm run refresh:audit-tool-profiles
 
-      - name: Apply the two audit-targeted article updates
+      - name: Apply the four audit-targeted article updates
         if: inputs.publish_mode == 'refresh-audit' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[NEXORA_AUDIT_REFRESH]'))
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           NEXORA_AUDIT_ARTICLE_REFRESH_CONFIRM: "YES"
         run: npm run refresh:audit-articles -- --apply
 
-      - name: Apply the two audit-targeted tool profile updates
+      - name: Apply the verified tool profile and review updates
         if: inputs.publish_mode == 'refresh-audit' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[NEXORA_AUDIT_REFRESH]'))
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
