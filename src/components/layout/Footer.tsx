@@ -23,17 +23,15 @@ export function Footer() {
 						&copy; {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
 					</span>
 					<div className="flex gap-4">
-						<a href={siteConfig.socialLinks.twitter} className="hover:text-nexora-text">
-							Twitter/X
-						</a>
-						{siteConfig.socialLinks.linkedin ? (
-							<a href={siteConfig.socialLinks.linkedin} className="hover:text-nexora-text" target="_blank" rel="noopener noreferrer">
-								LinkedIn
-							</a>
+						{siteConfig.socialLinks.twitter ? (
+							<a href={siteConfig.socialLinks.twitter} className="hover:text-nexora-text" target="_blank" rel="noopener noreferrer">Twitter/X</a>
 						) : null}
-						<a href={siteConfig.socialLinks.youtube} className="hover:text-nexora-text">
-							YouTube
-						</a>
+						{siteConfig.socialLinks.linkedin ? (
+							<a href={siteConfig.socialLinks.linkedin} className="hover:text-nexora-text" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+						) : null}
+						{siteConfig.socialLinks.youtube ? (
+							<a href={siteConfig.socialLinks.youtube} className="hover:text-nexora-text" target="_blank" rel="noopener noreferrer">YouTube</a>
+						) : null}
 					</div>
 				</div>
 			</div>
