@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { buildMetadata } from "@/lib/seo"
+import { siteConfig } from "@/config/site"
 
 export const metadata: Metadata = buildMetadata({
 	title: "Contact NEXORA",
@@ -24,8 +25,8 @@ export default function ContactPage() {
 			<ul>
 				<li>
 					<strong>Email:</strong>{" "}
-					<a href="mailto:ziyadmustafa2030@gmail.com">
-						ziyadmustafa2030@gmail.com
+					<a href={`mailto:${siteConfig.contactEmail}`}>
+						{siteConfig.contactEmail}
 					</a>
 				</li>
 			</ul>
