@@ -1,8 +1,11 @@
 import type { ArticleDef } from "./seed";
+import type { PriorityArticleRefresh } from "./priority-article-refresh";
+import { PRIORITY_ARTICLE_REFRESHES_BATCH_THREE } from "./priority-article-refresh-batch-three";
+import { PRIORITY_ARTICLE_REFRESHES_BATCH_FOUR } from "./priority-article-refresh-batch-four";
 
 // Forty distinct editorial guides supporting the four non-comparison Popular Searches.
 // The ChatGPT vs Claude search is intentionally unchanged.
-export const POPULAR_SEARCH_ARTICLES: ArticleDef[] = [
+const BASE_POPULAR_SEARCH_ARTICLES: ArticleDef[] = [
   {
     "slug": "best-ai-agents-for-research-teams",
     "title": "AI Agents for Research Teams: A Practical Selection Guide",
@@ -884,3 +887,28 @@ export const POPULAR_SEARCH_ARTICLES: ArticleDef[] = [
     ]
   }
 ];
+
+
+// Use the current editorial refresh copy for all 40 guides while retaining
+// each article's existing category, author, tags, images, and publication date.
+const popularSearchRefreshes = new Map<string, PriorityArticleRefresh>(
+  [
+    ...PRIORITY_ARTICLE_REFRESHES_BATCH_THREE,
+    ...PRIORITY_ARTICLE_REFRESHES_BATCH_FOUR,
+  ].map((article) => [article.slug, article] as const),
+);
+
+export const POPULAR_SEARCH_ARTICLES: ArticleDef[] =
+  BASE_POPULAR_SEARCH_ARTICLES.map((article) => {
+    const refreshed = popularSearchRefreshes.get(article.slug);
+    if (!refreshed) return article;
+
+    return {
+      ...article,
+      excerpt: refreshed.excerpt,
+      content: refreshed.content,
+      readingTime: refreshed.readingTime,
+      seoTitle: refreshed.seoTitle,
+      seoDescription: refreshed.seoDescription,
+    };
+  });
