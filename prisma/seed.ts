@@ -624,7 +624,7 @@ const TOOLS: ToolDef[] = [
     toolCategoryName: "AI Audio",
 },
 {
-    slug: "zapier-ai",
+    slug: "zapier",
     name: "Zapier",
     description: "The market-leading no-code automation platform connects 7,000+ apps with a point-and-click workflow builder. Zapier's AI features — including Zaps with AI steps and AI-powered workflow generation — make it more powerful than ever.",
     websiteUrl: "https://zapier.com",
@@ -990,7 +990,7 @@ const AUDITED_TOOL_PROFILE_UPDATES: Record<string, {
       "Custom Agents with credit requirements"
     ]
   },
-  "zapier-ai": {
+  "zapier": {
     "description": "Zapier connects supported business apps through automated workflows and includes AI steps and agent-related features. The provider's listed US plans start with 100 tasks per month on Free, 750 on Professional and 2,000 on Team; price, task usage and AI model allowances depend on the selected plan and volume.",
     "pros": [
       "Managed integrations connect supported business applications without custom code.",
@@ -1474,7 +1474,7 @@ const ARTICLE_DEFINITIONS: ArticleDef[] = [
     schemaType: "Article",
     publishedAt: new Date("2026-04-28"),
     tagNames: ["Guides", "Automation", "AI Tools", "No-Code"],
-    toolSlugs: ["zapier-ai", "n8n", "make-com"],
+    toolSlugs: ["zapier", "n8n", "make-com"],
 },
 // ====== AI WRITING (5) ======
 {
@@ -1570,7 +1570,7 @@ const ARTICLE_DEFINITIONS: ArticleDef[] = [
     schemaType: "Article",
     publishedAt: new Date("2026-05-05"),
     tagNames: ["Guides", "Content Creation", "Automation", "AI Writing"],
-    toolSlugs: ["chatgpt-plus", "claude", "perplexity-pro", "zapier-ai"],
+    toolSlugs: ["chatgpt-plus", "claude", "perplexity-pro", "zapier"],
 },
 {
     slug: "grammarly-review-2026",
@@ -1818,7 +1818,7 @@ const ARTICLE_DEFINITIONS: ArticleDef[] = [
     schemaType: "Article",
     publishedAt: new Date("2026-06-01"),
     tagNames: ["AI Agents", "Automation", "LLM"],
-    toolSlugs: ["n8n", "zapier-ai"],
+    toolSlugs: ["n8n", "zapier"],
 },
 {
     slug: "zapier-vs-make-vs-n8n",
@@ -1852,7 +1852,7 @@ const ARTICLE_DEFINITIONS: ArticleDef[] = [
     schemaType: "Article",
     publishedAt: new Date("2026-05-22"),
     tagNames: ["Comparisons", "Automation", "No-Code", "SaaS"],
-    toolSlugs: ["zapier-ai", "make-com", "n8n"],
+    toolSlugs: ["zapier", "make-com", "n8n"],
 },
 {
     slug: "ai-automation-small-business",
@@ -1887,7 +1887,7 @@ const ARTICLE_DEFINITIONS: ArticleDef[] = [
     schemaType: "Article",
     publishedAt: new Date("2026-05-10"),
     tagNames: ["Automation", "Business AI", "Guides", "No-Code"],
-    toolSlugs: ["zapier-ai", "make-com", "n8n", "fireflies-ai"],
+    toolSlugs: ["zapier", "make-com", "n8n", "fireflies-ai"],
 },
 {
     slug: "n8n-review-2026",
@@ -2261,7 +2261,7 @@ const ARTICLE_DEFINITIONS: ArticleDef[] = [
     schemaType: "Article",
     publishedAt: new Date("2026-04-05"),
     tagNames: ["AI Productivity", "Productivity", "Guides", "Future of Work"],
-    toolSlugs: ["chatgpt-plus", "perplexity-pro", "fireflies-ai", "zapier-ai"],
+    toolSlugs: ["chatgpt-plus", "perplexity-pro", "fireflies-ai", "zapier"],
 },
 {
     slug: "choose-the-right-ai-assistant-for-work",
@@ -3058,7 +3058,7 @@ const REVIEW_DEFS: ReviewDef[] = [
       cons: ["Some AI features are limited-trial or beta on lower tiers.","Workspace quality and permissions affect answer usefulness and safety.","Teams should confirm data retention, meeting consent and credit requirements."],
 },
 {
-      toolSlug: "zapier-ai",
+      toolSlug: "zapier",
       rating: null,
       summary: "A source-led analysis of Zapier's app automation and AI workflow features, with current US task allowances, plan starting prices and reliability checks.",
       content: "<p><strong>Editorial method:</strong> Source-led product overview, not a hands-on benchmark of a live Zapier account. Based on Zapier's public pricing and help documentation checked December 11, 2026.</p><h2>What Zapier does</h2><p>Zapier connects supported web applications through triggers, actions and multi-step workflows known as Zaps. AI steps can classify, extract or draft information as part of a larger process. It is relevant when a task moves structured information between services rather than simply generating text in a chat window.</p><h2>Current US plan context</h2><table><thead><tr><th>Plan</th><th>Starting price</th><th>Tasks shown</th></tr></thead><tbody><tr><td>Free</td><td>US$0/month</td><td>100/month</td></tr><tr><td>Professional</td><td>From US$19.99/month</td><td>750/month</td></tr><tr><td>Team</td><td>From US$69/month</td><td>2,000/month</td></tr><tr><td>Enterprise</td><td>Contact sales</td><td>Custom task limits</td></tr></tbody></table><p>These are starting figures on the live <a href=\\\"https://zapier.com/pricing\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Zapier pricing page</a>. AI model tiers can affect task consumption; check current multipliers in the <a href=\\\"https://help.zapier.com/\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Help Centre</a>.</p><h2>What to test</h2><p>Confirm exact triggers and actions, test missing fields and duplicates, force temporary downstream errors and inspect execution history. Check whether retries create duplicate records, messages or financial actions. Review connected-account permissions and estimate monthly task consumption including exceptional runs.</p><h2>Limitations</h2><p>Not every connector action is available on every plan. Premium apps, AI steps, retries and volume can change total cost. Validate AI output before writing to a system of record and keep human approval for external messages, financial actions, account changes and destructive operations.</p><h2>Editorial view</h2><p>Zapier is worth evaluating for managed app connections and visual workflow orchestration. Compare it with Make, n8n and custom code on the same workflow and failure cases. NEXORA has not independently benchmarked a live Zapier account for this profile.</p><p>Sources: <a href=\\\"https://zapier.com/pricing\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Zapier pricing</a> · <a href=\\\"https://help.zapier.com/\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Zapier Help Centre</a>.</p>",
@@ -3263,7 +3263,7 @@ console.log("  ✓ Comparison: cursor-vs-github-copilot-2026");
 // Source-led comparison added during the December 11 audit.
 
 {
-  const toolA = assertExists(toolMap.get("zapier-ai"), "zapier-ai tool");
+  const toolA = assertExists(toolMap.get("zapier"), "zapier-ai tool");
   const toolB = assertExists(toolMap.get("make-com"), "make-com tool");
   const table = [
   {
