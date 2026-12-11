@@ -2891,68 +2891,68 @@ console.log("  ✓ Reviews:", reviewsCreated);
 const chatgptId = assertExists(toolMap.get("chatgpt-plus"), "chatgpt-plus tool");
 const claudeId = assertExists(toolMap.get("claude-pro"), "claude-pro tool");
 const featureTable = [
-{ feature: "Context window", chatgpt: "128K (GPT-4o) / 200K (o1)", claude: "200K tokens" },
-{ feature: "Image generation", chatgpt: "Yes (DALL-E 3)", claude: "No" },
-{ feature: "Web browsing", chatgpt: "Yes", claude: "Limited" },
-{ feature: "Voice interface", chatgpt: "Advanced Voice (best-in-class)", claude: "No" },
-{ feature: "Plugin ecosystem", chatgpt: "Yes (GPT Store)", claude: "No" },
-{ feature: "Long document analysis", chatgpt: "Good", claude: "Excellent (200K native)" },
-{ feature: "Writing quality", chatgpt: "Very good", claude: "Excellent" },
-{ feature: "Reasoning (hard problems)", chatgpt: "Excellent (o1)", claude: "Very good" },
-{ feature: "Code execution", chatgpt: "Yes (Code Interpreter)", claude: "No" },
-{ feature: "Projects / Memory", chatgpt: "Memory + Projects", claude: "Projects (Pro)" },
-{ feature: "Price (individual)", chatgpt: "$20/month", claude: "$20/month" },
-{ feature: "Commercial API", chatgpt: "OpenAI API", claude: "Anthropic API" },
+{ feature: "Research and web search", chatgpt: "Deep Research and web search; access and usage limits vary by plan", claude: "Research and web search; Research access and usage limits vary by plan" },
+{ feature: "Image creation and design", chatgpt: "Image creation is listed; access and limits vary by plan", claude: "Claude Design and visual workspace features are listed; not a like-for-like image-generation benchmark" },
+{ feature: "Coding workflow", chatgpt: "Codex access and usage vary by plan", claude: "Claude Code is included on current Pro and higher individual plans" },
+{ feature: "Files and data work", chatgpt: "File uploads, data analysis and tool limits vary by plan", claude: "Create files and run code; spreadsheet and data features vary by plan" },
+{ feature: "Voice", chatgpt: "Voice features are available with plan-specific usage limits", claude: "Check current app and plan availability; limits and access may vary" },
+{ feature: "Projects and memory", chatgpt: "Projects and memory; capacity and access depend on plan and settings", claude: "Projects and memory; free and paid plan allowances differ" },
+{ feature: "Integrations", chatgpt: "Custom GPTs, apps and connected tools; availability varies", claude: "Connectors, Claude in Chrome, Microsoft 365 and other integrations; plan and workspace dependent" },
+{ feature: "Context window", chatgpt: "Varies by model and plan; check the selected model's current specifications", claude: "Varies by model and plan; check the selected model's current specifications" },
+{ feature: "Usage limits", chatgpt: "Limits vary by plan, model, tool and current account allowance", claude: "Limits vary by plan, model, feature and rolling usage window" },
+{ feature: "Individual plan price", chatgpt: "Check current regional pricing and plan details on the official pricing page", claude: "US Claude Pro: $20 monthly or $200 annually; local pricing and taxes may differ" },
+{ feature: "API access", chatgpt: "Developer API usage and billing are separate from consumer ChatGPT plan limits", claude: "Claude API usage is separate from the consumer Pro subscription" },
+{ feature: "Business administration", chatgpt: "Compare Business and Enterprise separately for team controls and data terms", claude: "Compare Team and Enterprise separately for team controls and data terms" },
 ];
 const faq = [
 {
-      question: "Is Claude better than ChatGPT for writing?",
-      answer: "For most writing tasks, yes. Claude's prose tends to be more measured and human-feeling, with less reliance on bullet points and more sustained coherence across long pieces. ChatGPT is more versatile across all formats.",
+      question: "Is ChatGPT or Claude better overall?",
+      answer: "There is no universal winner. Compare the specific task, model, plan limits, integrations, privacy terms and total cost. ChatGPT lists image creation, custom GPTs, Codex and ChatGPT Work across eligible plans. Claude lists Research, Claude Code, Projects and integrations on its current plans. Feature availability changes, so test both on the same real task.",
 },
 {
-      question: "Which has the bigger context window?",
-      answer: "Claude Pro offers 200K tokens natively. ChatGPT Plus offers 128K for GPT-4o and up to 200K for o1. For practical long-document work, Claude is generally more reliable at using its full context.",
+      question: "How much does Claude Pro cost?",
+      answer: "The current US individual pricing page lists Claude Pro at $20 per month, or $200 when billed annually. Taxes, currency and availability may differ by region, and provider pricing can change.",
 },
 {
-      question: "Can I use both?",
-      answer: "Many power users do. The $20/month cost for each is the main barrier. Users who can justify both find that Claude handles documents and long-form writing while ChatGPT covers voice, image generation and coding.",
+      question: "Is ChatGPT Plus the same price as Claude Pro?",
+      answer: "Do not rely on a static comparison price. Check the live ChatGPT pricing page for the region and billing option on your account, then compare it with Claude's current monthly or annual offer.",
 },
 {
-      question: "Which is better for coding?",
-      answer: "ChatGPT Plus, primarily because of Code Interpreter — which can execute and test code in the chat environment. Claude is excellent for reading and reasoning about large codebases, but can't run code natively.",
+      question: "Which has the larger context window?",
+      answer: "There is no single plan-wide number that makes this comparison fair. Context capacity varies by model and plan. Check the specifications for the exact model you intend to use and test how it handles your documents.",
 },
 {
-      question: "Is one safer than the other?",
-      answer: "Both have strong safety systems. Claude's Constitutional AI training tends to produce more measured responses on sensitive topics. ChatGPT is generally less restrictive, which is a feature for some users and a concern for others.",
+      question: "Does a consumer subscription include API usage?",
+      answer: "Consumer chat subscriptions and developer API billing are separate products. Review each provider's API pricing and terms before building an application or estimating production costs.",
+},
+{
+      question: "How should I choose between them?",
+      answer: "List your recurring tasks, try the same representative prompts and files in both products, and record output quality, correction time, usage limits, integrations and cost. Choose the workflow that performs best for your needs rather than relying on a universal rating.",
 },
 ];
 await prisma.comparison.upsert({
     where: { slug: "chatgpt-vs-claude-2026" },
     update: {
-      title: "ChatGPT Plus vs Claude Pro 2026: Complete Comparison",
-      summary:
-"The two most capable AI assistants in 2026 serve overlapping but distinct use cases. ChatGPT Plus wins on breadth and ecosystem; Claude Pro wins on long-context processing and writing quality. Both cost $20/month. The right choice depends on how you work.",
+      title: "ChatGPT vs Claude 2026: Features, Plans and Use Cases",
+      summary: "ChatGPT and Claude overlap across research, voice, files, projects and coding. Their plan tiers, usage limits and included tools differ. This comparison summarizes features listed on the providers' current official plan pages; it is not an independent model-performance benchmark. Plan facts checked December 11, 2026; confirm regional pricing and availability before subscribing.",
       toolAId: chatgptId,
       toolBId: claudeId,
       winnerToolId: null,
       featureTable: featureTable as unknown as import("@prisma/client").Prisma.InputJsonValue,
-      verdict:
-"There is no universal winner. ChatGPT Plus is the better choice for users who need voice, image generation, code execution and access to a broad plugin ecosystem. Claude Pro is the better choice for users who primarily work with long documents, prioritise writing quality and value measured, careful reasoning. Power users who can justify both subscriptions will find them genuinely complementary.",
+      verdict: "There is no universal winner. ChatGPT may fit users who value image creation, custom GPTs, Codex and ChatGPT Work. Claude may fit users who value Research, Claude Code, Projects and its current connector ecosystem. Availability, model capabilities and usage limits vary by plan. Test both on the same representative work before choosing.",
       faq: faq as unknown as import("@prisma/client").Prisma.InputJsonValue,
-},
+    },
     create: {
       slug: "chatgpt-vs-claude-2026",
-      title: "ChatGPT Plus vs Claude Pro 2026: Complete Comparison",
-      summary:
-"The two most capable AI assistants in 2026 serve overlapping but distinct use cases. ChatGPT Plus wins on breadth and ecosystem; Claude Pro wins on long-context processing and writing quality. Both cost $20/month. The right choice depends on how you work.",
+      title: "ChatGPT vs Claude 2026: Features, Plans and Use Cases",
+      summary: "ChatGPT and Claude overlap across research, voice, files, projects and coding. Their plan tiers, usage limits and included tools differ. This comparison summarizes features listed on the providers' current official plan pages; it is not an independent model-performance benchmark. Plan facts checked December 11, 2026; confirm regional pricing and availability before subscribing.",
       toolAId: chatgptId,
       toolBId: claudeId,
       winnerToolId: null,
       featureTable: featureTable as unknown as import("@prisma/client").Prisma.InputJsonValue,
-      verdict:
-"There is no universal winner. ChatGPT Plus is the better choice for users who need voice, image generation, code execution and access to a broad plugin ecosystem. Claude Pro is the better choice for users who primarily work with long documents, prioritise writing quality and value measured, careful reasoning. Power users who can justify both subscriptions will find them genuinely complementary.",
+      verdict: "There is no universal winner. ChatGPT may fit users who value image creation, custom GPTs, Codex and ChatGPT Work. Claude may fit users who value Research, Claude Code, Projects and its current connector ecosystem. Availability, model capabilities and usage limits vary by plan. Test both on the same representative work before choosing.",
       faq: faq as unknown as import("@prisma/client").Prisma.InputJsonValue,
-},
+    },
 });
 console.log("  ✓ Comparison: chatgpt-vs-claude-2026");
 // ─────────────────────────────────────────────
