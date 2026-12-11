@@ -4,9 +4,8 @@ import { mkdir, writeFile } from "node:fs/promises"
 import { resolve } from "node:path"
 
 import { prisma } from "../src/lib/prisma"
-import { PRIORITY_ARTICLE_REFRESHES } from "../prisma/priority-article-refresh"
-import { PRIORITY_ARTICLE_REFRESHES_BATCH_THREE } from "../prisma/popular-search-article-refresh-batch-three"
-import { PRIORITY_ARTICLE_REFRESHES_BATCH_FOUR } from "../prisma/popular-search-article-refresh-batch-four"
+import { PRIORITY_ARTICLE_REFRESHES_BATCH_THREE } from "../prisma/priority-article-refresh-batch-three"
+import { PRIORITY_ARTICLE_REFRESHES_BATCH_FOUR } from "../prisma/priority-article-refresh-batch-four"
 import { canonicalArticleRedirectSlugs } from "../src/lib/articleRedirects"
 
 const popularSearchArticleRefreshes = [
@@ -28,11 +27,11 @@ function countWords(html: string): number {
 async function main() {
 	const apply = process.argv.includes("--apply")
 	const confirmed =
-		process.env.NEXORA_NEXORA_POPULAR_SEARCH_REFRESH_CONFIRM === "YES"
+		process.env.NEXORA_POPULAR_SEARCH_REFRESH_CONFIRM === "YES"
 
 	if (apply && !confirmed) {
 		throw new Error(
-			"Refusing to write. Set NEXORA_NEXORA_POPULAR_SEARCH_REFRESH_CONFIRM=YES and pass --apply after verifying DATABASE_URL and the production backup plan.",
+			"Refusing to write. Set NEXORA_POPULAR_SEARCH_REFRESH_CONFIRM=YES and pass --apply after verifying DATABASE_URL and the production backup plan.",
 		)
 	}
 
@@ -127,7 +126,7 @@ async function main() {
 
 	if (!apply) {
 		console.log(
-			"\nNo database changes made. Review the target list and backup plan, then rerun with --apply and NEXORA_NEXORA_POPULAR_SEARCH_REFRESH_CONFIRM=YES.",
+			"\nNo database changes made. Review the target list and backup plan, then rerun with --apply and NEXORA_POPULAR_SEARCH_REFRESH_CONFIRM=YES.",
 		)
 		return
 	}
