@@ -1,5 +1,6 @@
 export type PriorityArticleRefresh = {
   slug: string
+  title?: string
   excerpt: string
   seoTitle: string
   seoDescription: string
