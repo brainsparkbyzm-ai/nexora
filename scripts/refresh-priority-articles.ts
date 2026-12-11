@@ -7,12 +7,14 @@ import { prisma } from "../src/lib/prisma"
 import { PRIORITY_ARTICLE_REFRESHES } from "../prisma/priority-article-refresh"
 import { PRIORITY_ARTICLE_REFRESHES_BATCH_TWO } from "../prisma/priority-article-refresh-batch-two"
 import { PRIORITY_ARTICLE_REFRESHES_BATCH_THREE } from "../prisma/priority-article-refresh-batch-three"
+import { PRIORITY_ARTICLE_REFRESHES_BATCH_FOUR } from "../prisma/priority-article-refresh-batch-four"
 import { canonicalArticleRedirectSlugs } from "../src/lib/articleRedirects"
 
 const priorityArticleRefreshes = [
 	...PRIORITY_ARTICLE_REFRESHES,
 	...PRIORITY_ARTICLE_REFRESHES_BATCH_TWO,
 	...PRIORITY_ARTICLE_REFRESHES_BATCH_THREE,
+	...PRIORITY_ARTICLE_REFRESHES_BATCH_FOUR,
 ]
 
 function countWords(html: string): number {
