@@ -18,7 +18,7 @@ import {
 import { sanitizeHtml } from "@/lib/sanitize"
 import { getReviewFreshness } from "@/lib/editorialFreshness"
 
-export const revalidate = 600
+export const revalidate = 60
 
 type Props = {
 	params: Promise<{
