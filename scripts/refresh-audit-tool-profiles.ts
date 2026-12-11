@@ -380,7 +380,7 @@ async function main() {
   const apply = process.argv.includes("--apply")
   if (apply && process.env.NEXORA_AUDIT_TOOL_REFRESH_CONFIRM !== "YES") throw new Error("Refusing to write without NEXORA_AUDIT_TOOL_REFRESH_CONFIRM=YES.")
   const allTools = await prisma.tool.findMany({ include:{review:true}, orderBy:{slug:"asc"} })
-  if (allTools.length !== 50) throw new Error("Expected 50 tools; found "+allTools.length+".")
+  if (allTools.length < updates.length) throw new Error("Directory returned fewer records than the required verified profile set; found "+allTools.length+".")
   const bySlug = new Map(allTools.map((item)=>[item.slug,item]))
   for (const item of updates) if (!bySlug.has(item.slug)) throw new Error("Missing tool "+item.slug+".")
   const reviewsToApply = productReviews.map((r)=>({ ...r,toolId:bySlug.get(r.slug)!.id }))
