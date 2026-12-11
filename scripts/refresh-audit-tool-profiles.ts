@@ -390,7 +390,7 @@ async function main() {
       const matches = allTools.filter((item) => item.name.trim().toLowerCase() === "zapier")
       const match = matches[0]
       if (matches.length === 1 && match) return match
-      throw new Error("Expected one live Zapier record for legacy slug alias zapier-ai; found " + matches.length + ".")
+      throw new Error("Zapier alias needs disambiguation. Live candidates (slug and official website only): " + JSON.stringify(matches.map((item) => ({ slug: item.slug, websiteUrl: item.websiteUrl, lastReviewedAt: item.lastReviewedAt }))))
     }
     throw new Error("Missing tool " + slug + ".")
   }
