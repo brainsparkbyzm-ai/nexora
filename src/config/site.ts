@@ -125,7 +125,6 @@ export const mobileNav: NavItem[] = [
 	{ label: "AI Coding", href: "/ai-coding" },
 	{ label: "AI Image", href: "/ai-image" },
 	{ label: "Agent Builders", href: "/ai-agent-builders" },
-	{ label: "AI Image", href: "/ai-image" },
 	{ label: "About", href: "/about" },
 ]
 
