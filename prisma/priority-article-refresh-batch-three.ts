@@ -10,8 +10,7 @@ export const PRIORITY_ARTICLE_REFRESHES_BATCH_THREE: PriorityArticleRefresh[] = 
     seoTitle: "Multi-Agent Systems for Business Processes: Architecture Guide",
     seoDescription: "Design business process agents with clear roles, permissions, approvals, shared state, exception handling and operational metrics.",
     readingTime: 3,
-    content: `
-<h2>Start with the process, not the agent count</h2>
+    content: `<h2>Start with the process, not the agent count</h2>
 <p>A multi-agent system is useful when a business process contains genuinely different kinds of work that need separate context, permissions or review. It is not automatically better than one capable agent. Before designing roles, map the process as it runs today: the event that starts it, the records it reads, the decisions it makes, the systems it changes and the people who own exceptions.</p>
 <p>For example, an invoice-exception process may need to identify the supplier, compare purchase-order data, check a finance policy and prepare an approval request. Those are distinct responsibilities. Splitting them into agents can help only when the boundaries make the work easier to control.</p>
 
@@ -38,7 +37,10 @@ export const PRIORITY_ARTICLE_REFRESHES_BATCH_THREE: PriorityArticleRefresh[] = 
 <li>Review exceptions weekly and expand only when error rates and handling time improve.</li>
 </ol>
 <p>Keep a manual fallback and a way to stop the workflow. If the system cannot explain which approved evidence supported a proposed action, it is not ready to automate that action.</p>
-`,
+
+<h2>Worked example and pilot acceptance checks</h2><p>A business process might use one agent to classify an incoming case, a second to gather permitted context and a final reviewer agent to check completeness. A deterministic workflow should control the hand-offs and final action.</p><p>Define a narrow contract for every role: allowed inputs, output schema, tools, stopping condition and escalation route. Keep business rules outside free-form agent negotiation.</p><h3>Checks before a wider rollout</h3><ul><li>Test missing outputs, conflicting recommendations, repeated hand-offs and one agent receiving data it should not access.</li><li>When roles disagree, route the case to a human or a deterministic rule; do not let agents vote their way into an irreversible action.</li></ul><p><strong>Success measures:</strong> Track end-to-end completion, hand-off errors, repeated work, cost per resolved case and the share of cases needing human repair.</p>
+<h2>Related Nexora guides</h2><ul><li><a href="/articles/ai-agents-explained-2026">AI Agents Explained: What They Are, How They Work and Why They Matter</a></li><li><a href="/articles/evaluate-ai-tools-before-paying">The AI Tool Evaluation Checklist</a></li></ul>
+<h2>Further reading and source documentation</h2><p>These primary sources provide additional technical or risk-management context for the practices discussed in this guide. They are reference material, not product endorsements.</p><ul><li><a href="https://developers.openai.com/tracks/building-agents" target="_blank" rel="noopener noreferrer">OpenAI: Building agents</a></li><li><a href="https://developers.openai.com/api/docs/guides/agent-evals" target="_blank" rel="noopener noreferrer">OpenAI: Evaluate agent workflows</a></li><li><a href="https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence" target="_blank" rel="noopener noreferrer">NIST: Generative AI Risk Management Profile</a></li></ul>`,
   },
   {
     slug: "multi-agent-systems-for-software-development",
@@ -46,8 +48,7 @@ export const PRIORITY_ARTICLE_REFRESHES_BATCH_THREE: PriorityArticleRefresh[] = 
     seoTitle: "Multi-Agent Systems for Software Development: Safe Team Design",
     seoDescription: "Use coding agents for scoped software tasks with dependency planning, isolated branches, CI checks, code review and release controls.",
     readingTime: 3,
-    content: `
-<h2>Parallel work only helps when tasks are separable</h2>
+    content: `<h2>Parallel work only helps when tasks are separable</h2>
 <p>Multiple coding agents can speed up a project when work can be divided into independent areas. They can also multiply confusion when several agents edit the same files, invent incompatible interfaces or make assumptions about unfinished work. Start by turning the request into a dependency graph rather than assigning one agent to every feature.</p>
 <p>A useful decomposition might be: one agent inspects the existing implementation and writes an interface proposal; another adds a tested utility; a third updates a page that consumes the stable interface; and a reviewer checks the integrated change. The reviewer should receive the requirement and acceptance criteria, not simply ask whether the code looks plausible.</p>
 
@@ -69,7 +70,10 @@ export const PRIORITY_ARTICLE_REFRESHES_BATCH_THREE: PriorityArticleRefresh[] = 
 
 <h2>When this architecture is not worth it</h2>
 <p>Use one agent for a small, localized bug, a straightforward documentation change or a task with tightly coupled files. The coordination cost of multiple agents includes context transfer, duplicate tool calls, merge conflicts and review time. Track total time to a verified, maintainable change—not the number of tasks completed in parallel.</p>
-`,
+
+<h2>Worked example and pilot acceptance checks</h2><p>A development team may separate planning, implementation and test review, but every agent should work against the same issue scope and repository state. A person remains responsible for the final patch.</p><p>Use versioned task contracts and branch isolation. Have the reviewer inspect actual diffs and test outputs rather than relying on the implementer's summary.</p><h3>Checks before a wider rollout</h3><ul><li>Test merge conflicts, stale assumptions, dependency changes, a reviewer missing a regression and tasks that span more files than expected.</li><li>If agents disagree about architecture or acceptance criteria, pause and ask the maintainer to resolve the decision before more code is written.</li></ul><p><strong>Success measures:</strong> Track accepted changes, defect escape rate, duplicate effort, review time and the number of agent hand-offs required per issue.</p>
+<h2>Related Nexora guides</h2><ul><li><a href="/articles/ai-agents-explained-2026">AI Agents Explained: What They Are, How They Work and Why They Matter</a></li><li><a href="/articles/evaluate-ai-tools-before-paying">The AI Tool Evaluation Checklist</a></li></ul>
+<h2>Further reading and source documentation</h2><p>These primary sources provide additional technical or risk-management context for the practices discussed in this guide. They are reference material, not product endorsements.</p><ul><li><a href="https://developers.openai.com/api/docs/guides/agents/sdk" target="_blank" rel="noopener noreferrer">OpenAI Agents SDK guide</a></li><li><a href="https://developers.openai.com/api/docs/guides/agent-evals" target="_blank" rel="noopener noreferrer">OpenAI: Evaluate agent workflows</a></li><li><a href="https://developers.openai.com/api/docs/guides/agents/guardrails-approvals" target="_blank" rel="noopener noreferrer">OpenAI: Guardrails and human review</a></li></ul>`,
   },
   {
     slug: "multi-agent-systems-for-research",
@@ -77,8 +81,7 @@ export const PRIORITY_ARTICLE_REFRESHES_BATCH_THREE: PriorityArticleRefresh[] = 
     seoTitle: "Multi-Agent Systems for Research: Evidence-First Workflow",
     seoDescription: "Build research agents around source discovery, evidence extraction, claim verification, synthesis and human review.",
     readingTime: 3,
-    content: `
-<h2>Why research needs evidence boundaries</h2>
+    content: `<h2>Why research needs evidence boundaries</h2>
 <p>Research is not a single summarization task. It includes finding relevant material, deciding whether a source is credible, extracting what it actually says, comparing conflicting evidence and writing a conclusion with appropriate uncertainty. A multi-agent design can separate these jobs, but only if every conclusion remains connected to its original source.</p>
 
 <h2>Assign research roles by evidence function</h2>
@@ -99,7 +102,10 @@ export const PRIORITY_ARTICLE_REFRESHES_BATCH_THREE: PriorityArticleRefresh[] = 
 <h2>Example: a market landscape brief</h2>
 <p>For a market brief, the discovery worker collects official product pages, regulatory material and reputable industry reporting. The extraction worker records each vendor's stated capabilities and dated public facts. Verification checks the original pages and flags claims that are marketing language. Synthesis groups vendors by use case while separating reported capabilities from NEXORA's analysis. A human editor decides whether the evidence is broad enough to support the conclusion.</p>
 <p>The best result is not the fastest report. It is a concise answer whose important claims can be checked, whose gaps are visible and whose evidence trail another person can reproduce.</p>
-`,
+
+<h2>Worked example and pilot acceptance checks</h2><p>Research roles can be split into source discovery, evidence extraction and synthesis, provided that each result retains provenance back to the original source.</p><p>Pass structured records between roles: source URL, publication date, research method, extracted claim, supporting passage and uncertainty. Do not pass unsupported summaries as evidence.</p><h3>Checks before a wider rollout</h3><ul><li>Test duplicate papers, conflicting findings, inaccessible full text and a citation that does not support the extracted statement.</li><li>The synthesis role should be allowed to report that evidence is insufficient. A person must review claims that drive important conclusions.</li></ul><p><strong>Success measures:</strong> Track source traceability, extraction agreement, conflicting evidence surfaced, duplicate work and reviewer corrections.</p>
+<h2>Related Nexora guides</h2><ul><li><a href="/articles/ai-agents-explained-2026">AI Agents Explained: What They Are, How They Work and Why They Matter</a></li><li><a href="/articles/evaluate-ai-tools-before-paying">The AI Tool Evaluation Checklist</a></li></ul>
+<h2>Further reading and source documentation</h2><p>These primary sources provide additional technical or risk-management context for the practices discussed in this guide. They are reference material, not product endorsements.</p><ul><li><a href="https://developers.openai.com/tracks/building-agents" target="_blank" rel="noopener noreferrer">OpenAI: Building agents</a></li><li><a href="https://developers.openai.com/api/docs/guides/agent-evals" target="_blank" rel="noopener noreferrer">OpenAI: Evaluate agent workflows</a></li><li><a href="https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence" target="_blank" rel="noopener noreferrer">NIST: Generative AI Risk Management Profile</a></li></ul>`,
   },
   {
     slug: "multi-agent-systems-for-customer-support",
@@ -107,8 +113,7 @@ export const PRIORITY_ARTICLE_REFRESHES_BATCH_THREE: PriorityArticleRefresh[] = 
     seoTitle: "Multi-Agent Systems for Customer Support: Safe Architecture",
     seoDescription: "Design support agents for triage, policy retrieval, account lookup, drafting and escalation with permissions and human approval.",
     readingTime: 3,
-    content: `
-<h2>Separate the customer's request from the action</h2>
+    content: `<h2>Separate the customer's request from the action</h2>
 <p>A support conversation may contain several jobs: understand the issue, locate the relevant policy, retrieve account facts, propose a remedy and communicate a response. Splitting those responsibilities can improve control, but the system must distinguish a question from permission to change an account. A customer asking why a charge occurred has not automatically authorized a refund.</p>
 
 <h2>A support workflow with four workers</h2>
@@ -133,7 +138,10 @@ export const PRIORITY_ARTICLE_REFRESHES_BATCH_THREE: PriorityArticleRefresh[] = 
 
 <h2>Start with draft-only assistance</h2>
 <p>Begin with triage and response drafts while people continue to make account changes. Compare the drafts with experienced support decisions. Add low-risk actions only after authorization, error handling, audit trails and rollback paths have been tested. Customers should always have a clear path to a human when the automated process does not understand the problem.</p>
-`,
+
+<h2>Worked example and pilot acceptance checks</h2><p>A support system might route a case, retrieve policy and draft a reply using separate specialised roles. The workflow engine should enforce identity checks, permissions and escalation rules around them.</p><p>Keep customer identity and account access in the trusted application layer. Pass only the minimum case context each role needs and log every proposed action.</p><h3>Checks before a wider rollout</h3><ul><li>Test policy conflicts, missing customer identity, a repeated request, a refund request and a prompt that asks the agent to ignore its instructions.</li><li>Any account-changing action or uncertain policy interpretation should go to an authorised staff member, not another autonomous agent.</li></ul><p><strong>Success measures:</strong> Track correct routing, grounded replies, inappropriate action attempts, escalation precision and total handling time.</p>
+<h2>Related Nexora guides</h2><ul><li><a href="/articles/ai-agents-explained-2026">AI Agents Explained: What They Are, How They Work and Why They Matter</a></li><li><a href="/articles/evaluate-ai-tools-before-paying">The AI Tool Evaluation Checklist</a></li></ul>
+<h2>Further reading and source documentation</h2><p>These primary sources provide additional technical or risk-management context for the practices discussed in this guide. They are reference material, not product endorsements.</p><ul><li><a href="https://developers.openai.com/api/docs/guides/agents/guardrails-approvals" target="_blank" rel="noopener noreferrer">OpenAI: Guardrails and human review</a></li><li><a href="https://developers.openai.com/api/docs/guides/agent-evals" target="_blank" rel="noopener noreferrer">OpenAI: Evaluate agent workflows</a></li><li><a href="https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence" target="_blank" rel="noopener noreferrer">NIST: Generative AI Risk Management Profile</a></li></ul>`,
   },
   {
     slug: "multi-agent-systems-or-single-agent",
@@ -141,8 +149,7 @@ export const PRIORITY_ARTICLE_REFRESHES_BATCH_THREE: PriorityArticleRefresh[] = 
     seoTitle: "Multi-Agent vs Single-Agent Systems: How to Choose",
     seoDescription: "Compare single-agent and multi-agent architectures by task complexity, hand-offs, reliability, cost, permissions and maintenance.",
     readingTime: 3,
-    content: `
-<h2>The default should be the simplest architecture that works</h2>
+    content: `<h2>The default should be the simplest architecture that works</h2>
 <p>A multi-agent system is not a more advanced version of every single-agent system. It adds coordination, message passing, shared state, failure handling and more places where context can be lost. Start with one agent that has a clear task and limited tools. Split the system only when a real requirement makes the boundary valuable.</p>
 
 <h2>Compare the operating trade-offs</h2>
@@ -176,7 +183,10 @@ export const PRIORITY_ARTICLE_REFRESHES_BATCH_THREE: PriorityArticleRefresh[] = 
 
 <h2>Do not confuse agents with software services</h2>
 <p>Separate services, queues and functions can provide modularity without autonomous model decisions. If a step is predictable, use ordinary code. Reserve agents for work that needs flexible interpretation or planning, and place deterministic validation around the actions they propose. The best architecture may be one agent, several small agents, or no agent at all.</p>
-`,
+
+<h2>Worked example and pilot acceptance checks</h2><p>Use a single agent when one bounded task can be completed with a clear tool set and reliable evaluation. Add multiple agents only when specialisation, isolation or independent review produces a measurable benefit.</p><p>Run the same representative task in both designs and compare quality, latency, total tokens, failure recovery and maintenance effort.</p><h3>Checks before a wider rollout</h3><ul><li>Test whether the second agent catches a real error or merely repeats the first agent's assumptions. Measure the cost of hand-offs and shared-state complexity.</li><li>If a multi-agent design adds coordination without improving outcomes, simplify it. Keep one owner for the final result.</li></ul><p><strong>Success measures:</strong> Track quality improvement per added role, duplicated work, end-to-end latency, cost per successful task and operational incidents.</p>
+<h2>Related Nexora guides</h2><ul><li><a href="/articles/ai-agents-explained-2026">AI Agents Explained: What They Are, How They Work and Why They Matter</a></li><li><a href="/articles/evaluate-ai-tools-before-paying">The AI Tool Evaluation Checklist</a></li></ul>
+<h2>Further reading and source documentation</h2><p>These primary sources provide additional technical or risk-management context for the practices discussed in this guide. They are reference material, not product endorsements.</p><ul><li><a href="https://developers.openai.com/tracks/building-agents" target="_blank" rel="noopener noreferrer">OpenAI: Building agents</a></li><li><a href="https://developers.openai.com/api/docs/guides/agent-evals" target="_blank" rel="noopener noreferrer">OpenAI: Evaluate agent workflows</a></li></ul>`,
   },
   {
     slug: "multi-agent-systems-orchestration-patterns",
@@ -184,8 +194,7 @@ export const PRIORITY_ARTICLE_REFRESHES_BATCH_THREE: PriorityArticleRefresh[] = 
     seoTitle: "Multi-Agent Orchestration Patterns: Router, Supervisor and Pipeline",
     seoDescription: "Understand six multi-agent orchestration patterns, when each fits, and how to handle state, retries, timeouts and partial failures.",
     readingTime: 3,
-    content: `
-<h2>Orchestration is a control-flow decision</h2>
+    content: `<h2>Orchestration is a control-flow decision</h2>
 <p>Orchestration defines who selects the next task, how results move between workers and what happens when a step fails. The right pattern depends on the shape of the workflow. Do not choose a supervisor simply because it sounds intelligent; a fixed sequence may be easier to inspect and cheaper to operate.</p>
 
 <h2>Sequential pipeline: when steps depend on earlier output</h2>
@@ -208,7 +217,10 @@ export const PRIORITY_ARTICLE_REFRESHES_BATCH_THREE: PriorityArticleRefresh[] = 
 
 <h2>Choose by failure behavior</h2>
 <p>Write down the expected result when a worker times out, returns malformed data, disagrees with another worker or produces no answer. The pattern is not complete until retries, cancellation, partial results and human escalation are designed. Test the orchestration with delayed, duplicate and failed worker responses before connecting production tools.</p>
-`,
+
+<h2>Worked example and pilot acceptance checks</h2><p>Choose an orchestration pattern from the workflow shape: a router for distinct task types, a supervisor for bounded delegation or a pipeline for ordered transformations.</p><p>Specify who owns the task, how outputs are validated, when a role may retry and what event ends the run. Keep retries bounded and observable.</p><h3>Checks before a wider rollout</h3><ul><li>Test a wrong route, a failed subtask, circular delegation, missing output fields and a slow worker that returns after a retry.</li><li>Use a deterministic fallback or human queue when no route fits; do not let agents recursively delegate without a limit.</li></ul><p><strong>Success measures:</strong> Track route accuracy, retries per task, time spent waiting, incomplete runs and the percentage of outputs passing schema validation.</p>
+<h2>Related Nexora guides</h2><ul><li><a href="/articles/ai-agents-explained-2026">AI Agents Explained: What They Are, How They Work and Why They Matter</a></li><li><a href="/articles/evaluate-ai-tools-before-paying">The AI Tool Evaluation Checklist</a></li></ul>
+<h2>Further reading and source documentation</h2><p>These primary sources provide additional technical or risk-management context for the practices discussed in this guide. They are reference material, not product endorsements.</p><ul><li><a href="https://developers.openai.com/tracks/building-agents" target="_blank" rel="noopener noreferrer">OpenAI: Building agents</a></li><li><a href="https://developers.openai.com/api/docs/guides/agents/sdk" target="_blank" rel="noopener noreferrer">OpenAI Agents SDK guide</a></li><li><a href="https://developers.openai.com/api/docs/guides/agent-evals" target="_blank" rel="noopener noreferrer">OpenAI: Evaluate agent workflows</a></li></ul>`,
   },
   {
     slug: "multi-agent-systems-memory-and-shared-state",
@@ -216,8 +228,7 @@ export const PRIORITY_ARTICLE_REFRESHES_BATCH_THREE: PriorityArticleRefresh[] = 
     seoTitle: "Multi-Agent Systems Memory and Shared State: Design Guide",
     seoDescription: "Design multi-agent memory with explicit ownership, typed state, versioning, retention, concurrency and access controls.",
     readingTime: 3,
-    content: `
-<h2>Separate memory from the current task state</h2>
+    content: `<h2>Separate memory from the current task state</h2>
 <p>Agents often need two different kinds of information. Task state records what is happening now: the case ID, completed steps, open questions, evidence and next action. Memory stores information intended to remain useful across tasks, such as approved preferences or stable project context. Combining them in one unstructured conversation log makes it hard to know what is current, who may read it and when it should expire.</p>
 
 <h2>Give each worker private context and a shared contract</h2>
@@ -240,7 +251,10 @@ export const PRIORITY_ARTICLE_REFRESHES_BATCH_THREE: PriorityArticleRefresh[] = 
 
 <h2>Test memory as part of the system</h2>
 <p>Test stale values, concurrent writes, deletion requests, cross-user access, conflicting updates and attempts to inject instructions through retrieved documents. A multi-agent system is reliable only when its shared state remains understandable after retries, hand-offs and human corrections.</p>
-`,
+
+<h2>Worked example and pilot acceptance checks</h2><p>Shared memory should contain only information that later roles genuinely need, with a source, timestamp, owner and retention rule. Avoid treating a model-generated summary as an authoritative database.</p><p>Use structured state for task status and permissions; store evidence separately from working summaries. Make updates attributable and resolve concurrent edits explicitly.</p><h3>Checks before a wider rollout</h3><ul><li>Test stale facts, contradictory writes, duplicate updates, access leakage and a role reading a value from an earlier task.</li><li>When state is uncertain, re-read the source of truth or pause for review rather than propagating an unverified memory.</li></ul><p><strong>Success measures:</strong> Track stale-state incidents, conflicting writes, retrieval accuracy, unnecessary context volume and the time required to correct shared records.</p>
+<h2>Related Nexora guides</h2><ul><li><a href="/articles/ai-agents-explained-2026">AI Agents Explained: What They Are, How They Work and Why They Matter</a></li><li><a href="/articles/evaluate-ai-tools-before-paying">The AI Tool Evaluation Checklist</a></li></ul>
+<h2>Further reading and source documentation</h2><p>These primary sources provide additional technical or risk-management context for the practices discussed in this guide. They are reference material, not product endorsements.</p><ul><li><a href="https://developers.openai.com/api/docs/guides/agents/sdk" target="_blank" rel="noopener noreferrer">OpenAI Agents SDK guide</a></li><li><a href="https://developers.openai.com/api/docs/guides/agent-evals" target="_blank" rel="noopener noreferrer">OpenAI: Evaluate agent workflows</a></li><li><a href="https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence" target="_blank" rel="noopener noreferrer">NIST: Generative AI Risk Management Profile</a></li></ul>`,
   },
   {
     slug: "multi-agent-systems-evaluation-and-testing",
@@ -248,8 +262,7 @@ export const PRIORITY_ARTICLE_REFRESHES_BATCH_THREE: PriorityArticleRefresh[] = 
     seoTitle: "How to Evaluate and Test Multi-Agent Systems Before Launch",
     seoDescription: "Evaluate agent teams with task-based datasets, trace review, tool checks, safety tests, latency and cost metrics.",
     readingTime: 3,
-    content: `
-<h2>Evaluate the workflow, not the conversation</h2>
+    content: `<h2>Evaluate the workflow, not the conversation</h2>
 <p>A multi-agent demo can look convincing while hiding duplicated work, weak evidence, unsafe tool calls or failures that occur only after a hand-off. The unit of evaluation should be the end-to-end task: did the system reach the correct outcome, use permitted tools, preserve the required evidence and stop when it should?</p>
 
 <h2>Build a representative task set</h2>
@@ -278,7 +291,10 @@ export const PRIORITY_ARTICLE_REFRESHES_BATCH_THREE: PriorityArticleRefresh[] = 
 
 <h2>Set release gates and monitor drift</h2>
 <p>Choose thresholds for critical failures, task success, unauthorized actions, latency and cost before launch. Block release if a critical security or data-integrity test fails, even when average task success is high. Run the same regression set after prompt, model, tool or policy changes. After launch, sample real tasks and watch for changes in vendor behavior, input distribution and tool reliability.</p>
-`,
+
+<h2>Worked example and pilot acceptance checks</h2><p>Evaluate the complete system on a fixed set of representative tasks, including normal cases, ambiguous requests, tool failures and adversarial inputs. Score the final outcome as well as each hand-off.</p><p>Keep test data versioned and compare runs against the same expected result. Record model version, tool version, prompts, cost and latency so changes can be diagnosed.</p><h3>Checks before a wider rollout</h3><ul><li>Test partial completion, malformed messages, duplicated tool calls, disagreement between roles and retries after a timeout.</li><li>A passing average must not hide a critical safety failure. Define stop-ship thresholds for privacy, permission and irreversible-action errors.</li></ul><p><strong>Success measures:</strong> Track end-to-end success, per-role accuracy, hand-off failures, regression rate, p95 latency and cost per successful task.</p>
+<h2>Related Nexora guides</h2><ul><li><a href="/articles/ai-agents-explained-2026">AI Agents Explained: What They Are, How They Work and Why They Matter</a></li><li><a href="/articles/evaluate-ai-tools-before-paying">The AI Tool Evaluation Checklist</a></li></ul>
+<h2>Further reading and source documentation</h2><p>These primary sources provide additional technical or risk-management context for the practices discussed in this guide. They are reference material, not product endorsements.</p><ul><li><a href="https://developers.openai.com/api/docs/guides/agent-evals" target="_blank" rel="noopener noreferrer">OpenAI: Evaluate agent workflows</a></li><li><a href="https://developers.openai.com/api/docs/guides/agents/guardrails-approvals" target="_blank" rel="noopener noreferrer">OpenAI: Guardrails and human review</a></li><li><a href="https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence" target="_blank" rel="noopener noreferrer">NIST: Generative AI Risk Management Profile</a></li></ul>`,
   },
   {
     slug: "multi-agent-systems-security-and-permissions",
@@ -286,8 +302,7 @@ export const PRIORITY_ARTICLE_REFRESHES_BATCH_THREE: PriorityArticleRefresh[] = 
     seoTitle: "Multi-Agent Systems Security: Permissions, Isolation and Audit Trails",
     seoDescription: "Secure agent teams with least privilege, untrusted-input controls, tenant isolation, human approvals and auditable actions.",
     readingTime: 3,
-    content: `
-<h2>Start with the assets and possible harm</h2>
+    content: `<h2>Start with the assets and possible harm</h2>
 <p>Before assigning agents to tools, list the data they can read, systems they can change and consequences of a mistaken action. An agent that drafts a report has a different risk profile from one that can change a supplier bank account, send customer messages or deploy code. Threat modelling should identify who may influence the inputs, what the system trusts and which actions need independent approval.</p>
 
 <h2>Give each agent a separate identity and narrow scope</h2>
@@ -307,7 +322,10 @@ export const PRIORITY_ARTICLE_REFRESHES_BATCH_THREE: PriorityArticleRefresh[] = 
 
 <h2>Test the controls, not just the model response</h2>
 <p>Run negative tests for cross-tenant access, missing approvals, expired credentials, malicious retrieved instructions, invalid tool arguments and unavailable authorization services. Confirm that blocked actions leave the underlying system unchanged. Security depends on deterministic enforcement outside the model, with monitoring that makes violations visible.</p>
-`,
+
+<h2>Worked example and pilot acceptance checks</h2><p>Treat each agent as a separate principal with only the permissions required for its assigned role. Keep secrets in the application environment and pass scoped capabilities rather than shared credentials.</p><p>Validate tool arguments at the boundary, isolate untrusted retrieved content from instructions and log the actor, resource and outcome of sensitive operations.</p><h3>Checks before a wider rollout</h3><ul><li>Test a prompt injection in a document, cross-user data access, a tool call with excessive scope and an attempt to expose credentials through an output.</li><li>Block or require human approval for data deletion, payments, permission changes and external communications. Provide a way to revoke a role's access quickly.</li></ul><p><strong>Success measures:</strong> Track denied unsafe actions, access-scope violations, audit completeness, incident recovery time and the number of permissions each role actually uses.</p>
+<h2>Related Nexora guides</h2><ul><li><a href="/articles/ai-agents-explained-2026">AI Agents Explained: What They Are, How They Work and Why They Matter</a></li><li><a href="/articles/evaluate-ai-tools-before-paying">The AI Tool Evaluation Checklist</a></li></ul>
+<h2>Further reading and source documentation</h2><p>These primary sources provide additional technical or risk-management context for the practices discussed in this guide. They are reference material, not product endorsements.</p><ul><li><a href="https://developers.openai.com/api/docs/guides/agents/guardrails-approvals" target="_blank" rel="noopener noreferrer">OpenAI: Guardrails and human review</a></li><li><a href="https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence" target="_blank" rel="noopener noreferrer">NIST: Generative AI Risk Management Profile</a></li><li><a href="https://docs.n8n.io/hosting/securing/security-audit/" target="_blank" rel="noopener noreferrer">n8n: Security audit</a></li></ul>`,
   },
   {
     slug: "multi-agent-systems-for-workflow-automation",
@@ -315,8 +333,7 @@ export const PRIORITY_ARTICLE_REFRESHES_BATCH_THREE: PriorityArticleRefresh[] = 
     seoTitle: "Multi-Agent Systems for Workflow Automation: Practical Blueprint",
     seoDescription: "Build reliable agentic workflows with triggers, task queues, scoped workers, durable state, safe retries and monitoring.",
     readingTime: 3,
-    content: `
-<h2>Model the workflow as states and transitions</h2>
+    content: `<h2>Model the workflow as states and transitions</h2>
 <p>Before adding agents to an automation, write down the trigger, required inputs, states, allowed transitions and final outcomes. A flow that cannot be expressed clearly as a state machine will be difficult to debug when an agent pauses, repeats work or receives conflicting instructions. Identify which steps are deterministic and keep them in ordinary code.</p>
 
 <h2>Choose workers for variable decisions</h2>
@@ -343,6 +360,9 @@ export const PRIORITY_ARTICLE_REFRESHES_BATCH_THREE: PriorityArticleRefresh[] = 
 <li>Expand only after the workflow meets its reliability and recovery targets.</li>
 </ol>
 <p>A reliable automation is one an operator can pause, understand, resume and correct. More agents do not compensate for unclear ownership or missing recovery controls.</p>
-`,
+
+<h2>Worked example and pilot acceptance checks</h2><p>A workflow can use specialised roles for intake, validation and exception explanation while deterministic steps manage records, approvals and notifications. The agents should not own the transaction state.</p><p>Define schemas and state transitions before adding roles. Make actions idempotent, set retry limits and attach a trace ID to every event in the run.</p><h3>Checks before a wider rollout</h3><ul><li>Test duplicate triggers, partial failure, a slow downstream service, inconsistent agent outputs and a transaction that must be rolled back.</li><li>Keep failed cases in a durable retry or human-review queue; never restart the whole workflow blindly after a partial success.</li></ul><p><strong>Success measures:</strong> Track successful end-to-end runs, duplicate side effects, exception recovery time, hand-off errors and cost per completed workflow.</p>
+<h2>Related Nexora guides</h2><ul><li><a href="/articles/ai-agents-explained-2026">AI Agents Explained: What They Are, How They Work and Why They Matter</a></li><li><a href="/articles/evaluate-ai-tools-before-paying">The AI Tool Evaluation Checklist</a></li></ul>
+<h2>Further reading and source documentation</h2><p>These primary sources provide additional technical or risk-management context for the practices discussed in this guide. They are reference material, not product endorsements.</p><ul><li><a href="https://developers.openai.com/tracks/building-agents" target="_blank" rel="noopener noreferrer">OpenAI: Building agents</a></li><li><a href="https://developers.openai.com/api/docs/guides/agent-evals" target="_blank" rel="noopener noreferrer">OpenAI: Evaluate agent workflows</a></li><li><a href="https://help.make.com/Overview-of-error-handling" target="_blank" rel="noopener noreferrer">Make: Overview of error handling</a></li></ul>`,
   },
 ]
