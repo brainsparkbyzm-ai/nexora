@@ -3163,6 +3163,199 @@ await prisma.comparison.upsert({
     },
 });
 console.log("  ✓ Comparison: chatgpt-vs-claude-2026");
+
+// Source-led comparison added during the December 11 audit.
+
+{
+  const toolA = assertExists(toolMap.get("cursor"), "cursor tool");
+  const toolB = assertExists(toolMap.get("github-copilot-free"), "github-copilot-free tool");
+  const table = [
+  {
+    "feature": "Primary workflow",
+    "cursor": "AI-first editor with repository-aware chat and agent workflow.",
+    "copilot": "Coding assistance across supported editors and GitHub surfaces."
+  },
+  {
+    "feature": "Inline completion",
+    "cursor": "Available; model and usage access depend on plan and settings.",
+    "copilot": "Core code completion feature; monthly allowance differs between Free and paid tiers."
+  },
+  {
+    "feature": "Repository context",
+    "cursor": "Chat and agent workflows can use indexed repository context; inspect indexing and privacy settings.",
+    "copilot": "Chat and agent features use workspace/repository context where supported by the editor and plan."
+  },
+  {
+    "feature": "Multi-file changes",
+    "cursor": "Agent can propose changes across multiple files; review the complete diff.",
+    "copilot": "Agent workflows can edit multiple files in supported environments; availability depends on plan/editor."
+  },
+  {
+    "feature": "Terminal and tests",
+    "cursor": "Agent workflows can use terminal commands under configured permissions; require approval for sensitive commands.",
+    "copilot": "Agent mode can use tools and terminal tasks where the supported editor and plan permit."
+  },
+  {
+    "feature": "GitHub workflow",
+    "cursor": "Connects to repository workflows, but the main surface is the Cursor editor.",
+    "copilot": "Native GitHub integration includes supported PR, issue and code-review workflows."
+  },
+  {
+    "feature": "Pricing and usage",
+    "cursor": "Check live plan pricing and included model usage; usage limits and third-party model costs can change.",
+    "copilot": "GitHub lists Free, Pro, Pro+ and Max tiers with different AI-credit allowances; metered usage may apply."
+  },
+  {
+    "feature": "Privacy and controls",
+    "cursor": "Review code indexing, privacy mode, retention and provider/model routing.",
+    "copilot": "Review policy settings, model availability, content exclusions and organisation controls."
+  },
+  {
+    "feature": "Best evaluation",
+    "cursor": "Run the same bug fix and multi-file feature task in a representative repository.",
+    "copilot": "Run the identical completion, bug fix, PR review and bounded agent task."
+  }
+];
+  const faqItems = [
+  {
+    "question": "Which tool writes code faster?",
+    "answer": "This comparison does not claim a speed winner. Benchmark both on the same repository, task, model and acceptance criteria, and include human review time."
+  },
+  {
+    "question": "Can Copilot Free be compared with paid Cursor?",
+    "answer": "Only as a clearly labelled plan comparison. Free and paid tiers have different model and usage allowances; compare the exact plan used for each trial."
+  },
+  {
+    "question": "Should AI agents be allowed to merge code automatically?",
+    "answer": "Keep human review before merging, deploying or changing production configuration. Run project tests and security checks on every proposed diff."
+  }
+];
+  const sources = ["https://cursor.com/pricing","https://cursor.com/security","https://github.com/features/copilot/plans","https://docs.github.com/en/copilot"];
+  const verdictWithSources = "Choose based on the development workflow you need. Cursor is an AI-focused editor with repository-aware chat and agent workflows. GitHub Copilot combines coding assistance with GitHub issues, pull requests and supported editor integrations. Both require code review and tests; model access and usage vary by plan." + " Sources: " + sources.join(" · ");
+  await prisma.comparison.upsert({
+    where: { slug: "cursor-vs-github-copilot-2026" },
+    update: {
+      title: "Cursor vs GitHub Copilot 2026: IDE, Agents and Developer Workflow",
+      summary: "A source-led comparison of Cursor and GitHub Copilot across code completion, repository context, agent workflows, GitHub integration, privacy controls and plan-dependent usage. It is not an independent speed or code-quality benchmark.",
+      toolAId: toolA,
+      toolBId: toolB,
+      winnerToolId: null,
+      featureTable: table as unknown as import("@prisma/client").Prisma.InputJsonValue,
+      verdict: verdictWithSources,
+      faq: faqItems as unknown as import("@prisma/client").Prisma.InputJsonValue,
+    },
+    create: {
+      slug: "cursor-vs-github-copilot-2026",
+      title: "Cursor vs GitHub Copilot 2026: IDE, Agents and Developer Workflow",
+      summary: "A source-led comparison of Cursor and GitHub Copilot across code completion, repository context, agent workflows, GitHub integration, privacy controls and plan-dependent usage. It is not an independent speed or code-quality benchmark.",
+      toolAId: toolA,
+      toolBId: toolB,
+      winnerToolId: null,
+      featureTable: table as unknown as import("@prisma/client").Prisma.InputJsonValue,
+      verdict: verdictWithSources,
+      faq: faqItems as unknown as import("@prisma/client").Prisma.InputJsonValue,
+    },
+  });
+}
+
+console.log("  ✓ Comparison: cursor-vs-github-copilot-2026");
+
+// Source-led comparison added during the December 11 audit.
+
+{
+  const toolA = assertExists(toolMap.get("zapier-ai"), "zapier-ai tool");
+  const toolB = assertExists(toolMap.get("make-com"), "make-com tool");
+  const table = [
+  {
+    "feature": "Workflow model",
+    "zapier": "Zaps use triggers and actions, including multi-step workflows.",
+    "make": "Scenarios connect modules with routers, filters and data transformations."
+  },
+  {
+    "feature": "Usage measurement",
+    "zapier": "Billing uses tasks; task count depends on successful actions and plan rules.",
+    "make": "Billing uses operations/credits; module execution and scenario design affect consumption. These units are not directly interchangeable."
+  },
+  {
+    "feature": "App integrations",
+    "zapier": "Broad app directory; confirm that the exact trigger and action exist for your app and plan.",
+    "make": "App modules and HTTP/API options; confirm the required module and fields are supported."
+  },
+  {
+    "feature": "AI steps",
+    "zapier": "AI by Zapier and related automation capabilities are plan/model dependent; check task multipliers.",
+    "make": "AI modules and agent-related features are available in supported workflows; connection, model and credit requirements vary."
+  },
+  {
+    "feature": "Branching and data handling",
+    "zapier": "Filters, paths and app steps support common conditional routing.",
+    "make": "Visual routers, filters and mapping provide explicit branching and data transformation."
+  },
+  {
+    "feature": "Error recovery",
+    "zapier": "Execution history and supported replay/error-handling options should be tested for the selected plan.",
+    "make": "Error-handler routes and incomplete executions can provide recovery options; configure them for each scenario."
+  },
+  {
+    "feature": "Hosting",
+    "zapier": "Managed cloud service; review account access, retention and security settings.",
+    "make": "Managed cloud service; review account access, retention and security settings."
+  },
+  {
+    "feature": "Cost estimate",
+    "zapier": "Estimate tasks from successful action volume, AI steps, retries and premium app use.",
+    "make": "Estimate operations/credits from module execution count, loops, retries and scheduled frequency."
+  },
+  {
+    "feature": "Best evaluation",
+    "zapier": "Build the same form-to-CRM workflow and test duplicate triggers, failed actions and task volume.",
+    "make": "Build the same workflow and test routers, error handlers, incomplete executions and operation usage."
+  }
+];
+  const faqItems = [
+  {
+    "question": "Is one Zapier task equal to one Make operation?",
+    "answer": "No. The billing units are defined differently. Model the exact workflow in each provider and estimate usage from its execution history."
+  },
+  {
+    "question": "Which platform is easier for beginners?",
+    "answer": "It depends on the apps, branches and maintenance owner. Build a small workflow in both and ask the person who will maintain it to troubleshoot a failed run."
+  },
+  {
+    "question": "Can either platform safely run AI actions unattended?",
+    "answer": "Only low-risk, reversible tasks should be considered for unattended execution after testing. Keep approval before financial, account-changing, destructive or customer-facing actions."
+  }
+];
+  const sources = ["https://zapier.com/pricing","https://help.zapier.com/","https://www.make.com/en/pricing","https://help.make.com/Overview-of-error-handling"];
+  const verdictWithSources = "Neither platform is a universal winner. Zapier is worth evaluating for managed integrations and straightforward trigger/action workflows. Make offers a visual scenario builder with routers, filters and data transformation. Test the same process and failure cases in both, and compare the exact monthly usage model." + " Sources: " + sources.join(" · ");
+  await prisma.comparison.upsert({
+    where: { slug: "zapier-vs-make-2026" },
+    update: {
+      title: "Zapier vs Make 2026: Automation Workflows, Errors and Pricing Models",
+      summary: "A source-led comparison of Zapier and Make for app automation. It explains the difference between task and operation billing, workflow design, AI steps and error handling; it is not a live-account benchmark.",
+      toolAId: toolA,
+      toolBId: toolB,
+      winnerToolId: null,
+      featureTable: table as unknown as import("@prisma/client").Prisma.InputJsonValue,
+      verdict: verdictWithSources,
+      faq: faqItems as unknown as import("@prisma/client").Prisma.InputJsonValue,
+    },
+    create: {
+      slug: "zapier-vs-make-2026",
+      title: "Zapier vs Make 2026: Automation Workflows, Errors and Pricing Models",
+      summary: "A source-led comparison of Zapier and Make for app automation. It explains the difference between task and operation billing, workflow design, AI steps and error handling; it is not a live-account benchmark.",
+      toolAId: toolA,
+      toolBId: toolB,
+      winnerToolId: null,
+      featureTable: table as unknown as import("@prisma/client").Prisma.InputJsonValue,
+      verdict: verdictWithSources,
+      faq: faqItems as unknown as import("@prisma/client").Prisma.InputJsonValue,
+    },
+  });
+}
+
+console.log("  ✓ Comparison: zapier-vs-make-2026");
+
 // ─────────────────────────────────────────────
 // 12. SITE SETTINGS
 // ─────────────────────────────────────────────
