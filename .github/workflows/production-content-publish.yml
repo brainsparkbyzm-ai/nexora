@@ -25,6 +25,7 @@ on:
           - "both"
           - "new-articles"
           - "refresh-priority"
+          - "refresh-audit"
 
 permissions:
   contents: read
@@ -125,6 +126,13 @@ jobs:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           NEXORA_PRIORITY_ARTICLE_REFRESH_CONFIRM: "YES"
         run: npm run refresh:priority-articles -- --apply
+
+      - name: Refresh the two audit-targeted tool profiles
+        if: inputs.publish_mode == 'refresh-audit'
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          NEXORA_AUDIT_TOOL_REFRESH_CONFIRM: "YES"
+        run: npm run refresh:audit-tool-profiles -- --apply
 
       - name: Upload the pre-update and post-run refresh backups
         if: always()
