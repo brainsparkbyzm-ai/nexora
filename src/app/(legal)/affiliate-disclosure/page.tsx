@@ -15,7 +15,7 @@ export default function AffiliateDisclosurePage() {
 			<h1>Affiliate Disclosure</h1>
 
 			<p>
-				<strong>Last updated: August 20, 2026</strong>
+				<strong>Last updated: December 11, 2026</strong>
 			</p>
 
 			<p>
