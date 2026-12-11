@@ -174,6 +174,15 @@ export default async function ComparisonPage({ params }: Props) {
 					</Link>{" "}
 					for how we distinguish source-led analysis from hands-on testing.
 				</p>
+				<p className="mt-3 text-small leading-7 text-nexora-muted">
+					Provider plan references (checked December 11, 2026):{" "}
+					<a href="https://chatgpt.com/pricing" target="_blank" rel="noopener noreferrer" className="text-nexora-turquoise underline underline-offset-4">
+						ChatGPT pricing
+					</a>{" "}and{" "}
+					<a href="https://claude.com/pricing" target="_blank" rel="noopener noreferrer" className="text-nexora-turquoise underline underline-offset-4">
+						Claude pricing
+					</a>. Plan terms, regional prices and feature limits may change.
+				</p>
 			</section>
 
 			{comparison.verdict ? (
