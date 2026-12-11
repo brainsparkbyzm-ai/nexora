@@ -2430,10 +2430,29 @@ if (process.env.NEXORA_SAFE_CONTENT_ONLY === "1") {
   });
 
   const authorDefinitions = [
-    { slug: "elena-cho", name: "Elena Cho", role: "Senior AI Editor", bio: "Elena Cho has spent seven years covering AI and technology for editorial publications. She leads NEXORA's AI tools coverage and specialises in AI assistant reviews, editorial workflow integration and AI literacy. She holds an MSc in Human-Computer Interaction from UCL." },
-    { slug: "marcus-webb", name: "Marcus Webb", role: "AI Tools Reviewer", bio: "Marcus Webb is a developer-turned-journalist who has shipped production code in four languages and now writes about the tools that help developers work faster. At NEXORA he covers AI coding tools, automation platforms and developer-focused AI. He is based in Toronto." },
+    {
+      slug: "elena-cho",
+      name: "Elena Cho",
+      role: "Senior AI Editor",
+      bio: "NEXORA editorial contributor covering AI assistants, product research, and practical AI workflows. This profile describes the topics and editorial role associated with the byline; external qualifications are not stated here.",
+    },
+    {
+      slug: "marcus-webb",
+      name: "Marcus Webb",
+      role: "AI Tools Reviewer",
+      bio: "NEXORA editorial contributor covering AI software profiles, coding tools, and workflow automation. This profile describes the topics and editorial role associated with the byline; external qualifications are not stated here.",
+    },
   ];
-  await prisma.author.createMany({ data: authorDefinitions, skipDuplicates: true });
+  // Keep existing author records aligned with the transparent public profile copy.
+  await Promise.all(
+    authorDefinitions.map((author) =>
+      prisma.author.upsert({
+        where: { slug: author.slug },
+        create: author,
+        update: { name: author.name, role: author.role, bio: author.bio },
+      }),
+    ),
+  );
   await prisma.tag.createMany({
     data: TAG_NAMES.map((name) => ({ slug: slugify(name), name })),
     skipDuplicates: true,
