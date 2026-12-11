@@ -115,6 +115,7 @@ jobs:
           if (actual !== expected.toLowerCase()) throw new Error("Unexpected production database host; no schema changes were made.");
           NODE
           npx prisma db execute --file prisma/migrations/20261209000000_rate_limit_bucket/migration.sql
+          npx prisma db execute --file prisma/migrations/20261211000000_nullable_review_rating/migration.sql
 
       - name: Insert only missing published articles
         if: >-
