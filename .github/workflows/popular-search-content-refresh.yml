@@ -1,6 +1,11 @@
 name: Popular Searches content refresh
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/popular-search-content-refresh.yml
   workflow_dispatch:
     inputs:
       action:
@@ -85,13 +90,17 @@ jobs:
           retention-days: 90
 
       - name: Dry-run the 40 Popular Searches article refresh
-        if: inputs.action == 'dry-run'
+        if: >-
+          (github.event_name == 'push' && !contains(github.event.head_commit.message, '[NEXORA_POPULAR_SEARCH_APPLY]'))
+          || inputs.action == 'dry-run'
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
         run: npm run refresh:popular-search
 
       - name: Apply the 40 Popular Searches article refresh
-        if: inputs.action == 'apply' && inputs.confirm_production_write == 'YES'
+        if: >-
+          (github.event_name == 'push' && contains(github.event.head_commit.message, '[NEXORA_POPULAR_SEARCH_APPLY]'))
+          || (inputs.action == 'apply' && inputs.confirm_production_write == 'YES')
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           NEXORA_POPULAR_SEARCH_REFRESH_CONFIRM: "YES"
