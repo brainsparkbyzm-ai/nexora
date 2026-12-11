@@ -168,7 +168,7 @@ async function main() {
 					title: current.title,
 					excerpt: current.excerpt,
 					content: current.content,
-					editedBy: "NEXORA priority editorial refresh",
+					editedBy: "NEXORA Popular Searches editorial refresh",
 				},
 			})
 
