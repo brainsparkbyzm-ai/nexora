@@ -17,6 +17,7 @@
 		"prisma:studio": "prisma studio",
 		"seed": "tsx prisma/seed.ts",
 		"refresh:priority-articles": "tsx scripts/refresh-priority-articles.ts",
+		"refresh:audit-articles": "tsx scripts/refresh-audit-articles.ts",
 		"refresh:audit-tool-profiles": "tsx scripts/refresh-audit-tool-profiles.ts",
     "refresh:popular-search": "tsx scripts/refresh-popular-search-articles.ts",
 		"backup:content": "tsx scripts/backup-content-before-publish.ts",
