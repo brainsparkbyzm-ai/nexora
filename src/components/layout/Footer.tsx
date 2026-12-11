@@ -26,9 +26,11 @@ export function Footer() {
 						<a href={siteConfig.socialLinks.twitter} className="hover:text-nexora-text">
 							Twitter/X
 						</a>
-						<a href={siteConfig.socialLinks.linkedin} className="hover:text-nexora-text">
-							LinkedIn
-						</a>
+						{siteConfig.socialLinks.linkedin ? (
+							<a href={siteConfig.socialLinks.linkedin} className="hover:text-nexora-text" target="_blank" rel="noopener noreferrer">
+								LinkedIn
+							</a>
+						) : null}
 						<a href={siteConfig.socialLinks.youtube} className="hover:text-nexora-text">
 							YouTube
 						</a>
