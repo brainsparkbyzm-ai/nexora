@@ -6,11 +6,13 @@ import { resolve } from "node:path"
 import { prisma } from "../src/lib/prisma"
 import { PRIORITY_ARTICLE_REFRESHES } from "../prisma/priority-article-refresh"
 import { PRIORITY_ARTICLE_REFRESHES_BATCH_TWO } from "../prisma/priority-article-refresh-batch-two"
+import { PRIORITY_ARTICLE_REFRESHES_BATCH_THREE } from "../prisma/priority-article-refresh-batch-three"
 import { canonicalArticleRedirectSlugs } from "../src/lib/articleRedirects"
 
 const priorityArticleRefreshes = [
 	...PRIORITY_ARTICLE_REFRESHES,
 	...PRIORITY_ARTICLE_REFRESHES_BATCH_TWO,
+	...PRIORITY_ARTICLE_REFRESHES_BATCH_THREE,
 ]
 
 function countWords(html: string): number {
