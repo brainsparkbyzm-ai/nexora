@@ -63,8 +63,8 @@ async function main() {
   const bySlug = new Map(existing.map((article) => [article.slug, article]))
   const missing = slugs.filter((slug) => !bySlug.has(slug))
   if (missing.length) throw new Error("Audit article targets missing; no changes made: " + missing.join(", "))
-  if (existing.length !== 2 || existing.some((article) => article.status !== "PUBLISHED")) {
-    throw new Error("Expected exactly two published audit-targeted articles; no changes made.")
+  if (existing.length !== slugs.length || existing.some((article) => article.status !== "PUBLISHED")) {
+    throw new Error("Expected every configured published audit-targeted article; no changes made.")
   }
 
   const changed = PRIORITY_ARTICLE_REFRESHES_BATCH_FIVE.flatMap((proposed) => {
