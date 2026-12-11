@@ -11,7 +11,7 @@ import { buildMetadata } from "@/lib/seo"
 
 import type { ToolCardData } from "@/types/content"
 
-export const revalidate = 600
+export const revalidate = 60
 
 const toolsDirectoryDescription =
 	"Explore AI agents, automation platforms and productivity tools. Compare key features, listed pricing, strengths and limitations before visiting providers."
