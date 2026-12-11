@@ -386,15 +386,24 @@ async function main() {
   const resolveTool = (slug: string): (typeof allTools)[number] => {
     const exact = bySlug.get(slug)
     if (exact) return exact
-    // Historical production data uses two Zapier labels; update only the canonical product row.
-    if (slug === "zapier-ai") {
-      const matches = allTools.filter((item) => item.name.trim().toLowerCase() === "zapier")
-      const canonical = matches.filter((item) =>
-        item.slug === "zapier" &&
-        new URL(item.websiteUrl).hostname.toLowerCase().replace(/^www\\./, "") === "zapier.com"
-      )
+    // Resolve historical seed slugs only through exact product names and official provider domains.
+    const aliases: Record<string, { name: string; hostname: string; canonicalSlug?: string }> = {
+      "zapier-ai": { name: "zapier", hostname: "zapier.com", canonicalSlug: "zapier" },
+      "cursor": { name: "cursor", hostname: "cursor.com" },
+      "make-com": { name: "make", hostname: "make.com" },
+    }
+    const alias = aliases[slug]
+    if (alias) {
+      const matches = allTools.filter((item) => {
+        let hostname = ""
+        try { hostname = new URL(item.websiteUrl).hostname.toLowerCase().replace(/^www[.]/, "") } catch {}
+        return item.name.trim().toLowerCase() === alias.name && hostname === alias.hostname
+      })
+      const canonical = alias.canonicalSlug
+        ? matches.filter((item) => item.slug === alias.canonicalSlug)
+        : matches
       if (canonical.length === 1) return canonical[0]!
-      throw new Error("Expected one canonical Zapier record at slug zapier; live candidates and references: " + JSON.stringify(matches.map((item) => ({ slug: item.slug, websiteUrl: item.websiteUrl, lastReviewedAt: item.lastReviewedAt, relatedArticles: item._count.relatedArticles, comparisonsA: item._count.comparisonsA, comparisonsB: item._count.comparisonsB, affiliateClicks: item._count.affiliateClicks }))))
+      throw new Error("Could not uniquely resolve " + slug + " using official provider identity. Candidates and references: " + JSON.stringify(matches.map((item) => ({ slug: item.slug, name: item.name, websiteUrl: item.websiteUrl, lastReviewedAt: item.lastReviewedAt, relatedArticles: item._count.relatedArticles, comparisonsA: item._count.comparisonsA, affiliateClicks: item._count.affiliateClicks }))))
     }
     throw new Error("Missing tool " + slug + ".")
   }
@@ -405,6 +414,7 @@ async function main() {
     resolvedTools.set(item.toolA, resolveTool(item.toolA))
     resolvedTools.set(item.toolB, resolveTool(item.toolB))
   }
+  for (const [requestedSlug, resolved] of resolvedTools) if (requestedSlug !== resolved.slug) console.log("Resolved existing tool slug:", requestedSlug, "->", resolved.slug, "(", resolved.name, resolved.websiteUrl, ")")
   const reviewsToApply = productReviews.map((r)=>({ ...r,toolId:resolvedTools.get(r.slug)!.id }))
   const pendingProfiles = updates.filter((p)=>{
     const current=resolvedTools.get(p.slug)!
