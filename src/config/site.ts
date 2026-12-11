@@ -79,6 +79,8 @@ export const siteConfig = {
 
 	url: normalizedSiteUrl,
 	domain: siteDomain,
+	contactEmail:
+		process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "ziyadmustafa2030@gmail.com",
 
 	locale: "en_US",
 	twitterHandle: "@nexoraAI",
@@ -120,6 +122,8 @@ export const primaryNav: NavItem[] = [
 
 export const mobileNav: NavItem[] = [
 	...primaryNav,
+	{ label: "AI Coding", href: "/ai-coding" },
+	{ label: "AI Image", href: "/ai-image" },
 	{ label: "Agent Builders", href: "/ai-agent-builders" },
 	{ label: "AI Image", href: "/ai-image" },
 	{ label: "About", href: "/about" },
@@ -129,6 +133,9 @@ export const footerNav = {
 	explore: [
 		{ label: "All Articles", href: "/articles" },
 		{ label: "AI Assistants", href: "/ai-assistants" },
+		{ label: "AI Writing", href: "/ai-writing" },
+		{ label: "AI Coding", href: "/ai-coding" },
+		{ label: "AI Image", href: "/ai-image" },
 		{ label: "Agent Builders", href: "/ai-agent-builders" },
 		{ label: "Automation", href: "/automation" },
 		{ label: "AI Tools", href: "/tools" },
