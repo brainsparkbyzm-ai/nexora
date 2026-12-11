@@ -6,6 +6,7 @@ import bcrypt from "bcryptjs";
 import * as crypto from "crypto";
 import { POPULAR_SEARCH_ARTICLES } from "./popular-search-articles";
 import { siteConfig } from "../src/config/site";
+import { PRIORITY_ARTICLE_REFRESHES_BATCH_FIVE } from "./priority-article-refresh-batch-five";
 
 // ─────────────────────────────────────────────
 // HELPERS
@@ -131,7 +132,7 @@ type ToolDef = {
   description: string;
   websiteUrl: string;
   pricing: string;
-  rating: number;
+  rating: number | null;
   pros: string[];
   cons: string[];
   bestFor: string;
@@ -914,6 +915,55 @@ const TOOLS: ToolDef[] = [
     toolCategoryName: "Developer Tools",
 },
 ];
+
+// Keep the audited ChatGPT and Claude directory records aligned with the source-led
+// profile refresh. A numeric rating is omitted until NEXORA publishes a rating rubric.
+const AUDITED_TOOL_PROFILE_UPDATES: Record<string, {
+  description: string;
+  pros: string[];
+  cons: string[];
+  features: string[];
+}> = {
+  chatgpt: {
+    description: "OpenAI's general-purpose AI assistant supports writing, research, file analysis, coding and multimodal workflows. Available models, tools, usage limits and regional access vary by plan and account; check the provider's current documentation before relying on a specific feature.",
+    pros: [
+      "Supports a broad range of writing, research and productivity workflows.",
+      "Files, multimodal tools and coding capabilities are available on supported plans.",
+      "A free plan provides a way to evaluate common tasks before upgrading.",
+    ],
+    cons: [
+      "Models, tools and usage limits vary by plan, account and region.",
+      "Generated facts, citations, calculations and code need independent review.",
+      "Sensitive information should only be shared after checking the applicable data controls.",
+    ],
+    features: ["Writing and editing", "Web search and research", "File uploads and analysis", "Image creation", "Voice features", "Projects and custom GPTs", "Coding tools"],
+  },
+  claude: {
+    description: "Anthropic's general-purpose AI assistant supports writing, document analysis, research and coding workflows. Models, context limits, connected tools and usage allowances vary by plan and product surface; confirm current capabilities in Anthropic's official documentation.",
+    pros: [
+      "Supports writing, analysis and document-centred workflows.",
+      "Projects, Research and Claude Code are available in supported plans and surfaces.",
+      "A free plan provides a way to assess common tasks before upgrading.",
+    ],
+    cons: [
+      "Model access, context limits and usage allowances vary by plan.",
+      "Generated analysis, citations and code still require independent verification.",
+      "Connected tools and advanced workflows may not be available on every account.",
+    ],
+    features: ["Writing and editing", "Document uploads and analysis", "Research and web search", "Projects", "Claude Code", "Connected tools", "Model-specific context options"],
+  },
+};
+for (const tool of TOOLS) {
+  const update = AUDITED_TOOL_PROFILE_UPDATES[tool.slug];
+  if (!update) continue;
+  tool.description = update.description;
+  tool.pros = update.pros;
+  tool.cons = update.cons;
+  tool.features = update.features;
+  tool.rating = null;
+  tool.lastReviewedAt = new Date("2026-12-11T00:00:00.000Z");
+}
+
 // Runtime validation of TOOLS array
 if (TOOLS.length !== 50) {
 throw new Error(
@@ -2393,6 +2443,23 @@ const ARTICLE_DEFINITIONS: ArticleDef[] = [
 },
 ];
 ARTICLE_DEFINITIONS.push(...POPULAR_SEARCH_ARTICLES);
+
+// Keep the two audit-remediated articles aligned with the approved editorial
+// refresh during future full seed runs, without changing slugs or relationships.
+for (const refreshed of PRIORITY_ARTICLE_REFRESHES_BATCH_FIVE) {
+  const article = ARTICLE_DEFINITIONS.find((item) => item.slug === refreshed.slug);
+  if (!article) {
+    throw new Error("[SEED CONFIG ERROR] Audit refresh target is not defined: " + refreshed.slug);
+  }
+  Object.assign(article, {
+    ...(refreshed.title !== undefined ? { title: refreshed.title } : {}),
+    excerpt: refreshed.excerpt,
+    content: refreshed.content,
+    seoTitle: refreshed.seoTitle,
+    seoDescription: refreshed.seoDescription,
+    readingTime: refreshed.readingTime,
+  });
+}
 if (ARTICLE_DEFINITIONS.length !== 86) {
 throw new Error(
 "[SEED CONFIG ERROR] ARTICLE_DEFINITIONS must have exactly 86 entries. Found: " +

@@ -87,7 +87,8 @@ export const siteConfig = {
 
 	socialLinks: {
 		twitter: "https://twitter.com/nexoraAI",
-		linkedin: "https://linkedin.com/company/nexora",
+		// Add the official NEXORA company page only after the destination is verified.
+		linkedin: null,
 		youtube: "https://youtube.com/@nexoraAI",
 	},
 

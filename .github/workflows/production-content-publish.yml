@@ -6,6 +6,11 @@ on:
       - main
     paths:
       - .github/workflows/production-content-publish.yml
+      - scripts/refresh-audit-articles.ts
+      - scripts/refresh-audit-tool-profiles.ts
+      - prisma/priority-article-refresh-batch-five.ts
+      - prisma/seed.ts
+      - package.json
   workflow_dispatch:
     inputs:
       confirm_production_write:
@@ -25,6 +30,8 @@ on:
           - "both"
           - "new-articles"
           - "refresh-priority"
+          - "refresh-audit"
+          - "refresh-audit-dry-run"
 
 permissions:
   contents: read
@@ -37,6 +44,7 @@ jobs:
   publish:
     if: >-
       (github.event_name == 'push' && contains(github.event.head_commit.message, '[NEXORA_AUTHOR_PROFILE_UPDATE]'))
+      || (github.event_name == 'push' && contains(github.event.head_commit.message, '[NEXORA_AUDIT_REFRESH]'))
       || (github.event_name == 'workflow_dispatch' && inputs.confirm_production_write == 'YES')
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -125,6 +133,32 @@ jobs:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           NEXORA_PRIORITY_ARTICLE_REFRESH_CONFIRM: "YES"
         run: npm run refresh:priority-articles -- --apply
+
+      - name: Dry-run the two audit-targeted articles
+        if: inputs.publish_mode == 'refresh-audit-dry-run' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[NEXORA_AUDIT_REFRESH]'))
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: npm run refresh:audit-articles
+
+      - name: Dry-run the two audit-targeted tool profiles
+        if: inputs.publish_mode == 'refresh-audit-dry-run' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[NEXORA_AUDIT_REFRESH]'))
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: npm run refresh:audit-tool-profiles
+
+      - name: Apply the two audit-targeted article updates
+        if: inputs.publish_mode == 'refresh-audit' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[NEXORA_AUDIT_REFRESH]'))
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          NEXORA_AUDIT_ARTICLE_REFRESH_CONFIRM: "YES"
+        run: npm run refresh:audit-articles -- --apply
+
+      - name: Apply the two audit-targeted tool profile updates
+        if: inputs.publish_mode == 'refresh-audit' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[NEXORA_AUDIT_REFRESH]'))
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          NEXORA_AUDIT_TOOL_REFRESH_CONFIRM: "YES"
+        run: npm run refresh:audit-tool-profiles -- --apply
 
       - name: Upload the pre-update and post-run refresh backups
         if: always()
