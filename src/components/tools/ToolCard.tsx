@@ -1,8 +1,11 @@
 import Link from "next/link"
 import type { ToolCardData } from "@/types/content"
 import { formatDate } from "@/lib/utils"
+import { getReviewFreshness } from "@/lib/editorialFreshness"
 
 export function ToolCard({ tool }: { tool: ToolCardData }) {
+	const reviewFreshness = getReviewFreshness(tool.lastReviewedAt)
+
 	return (
 		<Link
 			href={`/tools/${tool.slug}`}
@@ -46,11 +49,12 @@ export function ToolCard({ tool }: { tool: ToolCardData }) {
 				) : null}
 			</div>
 
-			{tool.lastReviewedAt ? (
-				<span className="text-caption text-nexora-muted-2">
-					Last reviewed {formatDate(tool.lastReviewedAt, { month: "short", year: "numeric" })}
-				</span>
-			) : null}
+			<span className="text-caption text-nexora-muted-2">
+				{tool.lastReviewedAt
+					? `Last reviewed ${formatDate(tool.lastReviewedAt, { month: "short", year: "numeric" })}`
+					: "Review date not recorded"}
+				{reviewFreshness === "due" ? " · Recheck due" : ""}
+			</span>
 
 			{tool.featured ? (
 				<span className="w-fit rounded-full bg-nexora-blue/15 px-2 py-1 text-caption font-semibold text-nexora-cyan">

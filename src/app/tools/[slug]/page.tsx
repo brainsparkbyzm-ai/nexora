@@ -16,6 +16,7 @@ import {
 	serializeJsonLd,
 } from "@/lib/seo"
 import { sanitizeHtml } from "@/lib/sanitize"
+import { getReviewFreshness } from "@/lib/editorialFreshness"
 
 export const revalidate = 600
 
@@ -49,6 +50,8 @@ export default async function ToolReviewPage({ params }: Props) {
 	if (!tool) {
 		notFound()
 	}
+
+	const reviewFreshness = getReviewFreshness(tool.lastReviewedAt)
 
 	return (
 		<div className="nexora-page relative min-h-screen overflow-hidden pb-24 pt-8 sm:pt-12">
@@ -372,15 +375,32 @@ export default async function ToolReviewPage({ params }: Props) {
 						) : null}
 
 						{/* Review metadata */}
-						<div className="mt-8 rounded-card border border-nexora-border bg-nexora-surface/20 px-5 py-4">
+						<div className="mt-8 rounded-card border border-nexora-border bg-nexora-surface/20 px-5 py-4" aria-live="polite">
 							<p className="text-caption leading-6 text-nexora-muted-2">
-								Editorial content last reviewed{" "}
+								Review freshness:{" "}
+								<strong className="text-nexora-text">
+									{reviewFreshness === "current"
+									? "Date recorded — recheck provider details before purchase"
+									: reviewFreshness === "due"
+										? "Recheck due — review date is at least 90 days old"
+										: "No review date recorded"}
+								</strong>
+							</p>
+							<p className="mt-2 text-caption leading-6 text-nexora-muted-2">
+								Editorial information last checked:{" "}
 								<span className="text-nexora-muted">
-									{tool.lastReviewedAt ? formatDate(tool.lastReviewedAt) : "date not recorded"}
+									{tool.lastReviewedAt ? formatDate(tool.lastReviewedAt) : "not recorded"}
 								</span>
-								. Profile record last updated{" "}
-								<span className="text-nexora-muted">{formatDate(tool.profileUpdatedAt)}</span>
-								. This editorial summary is not a claim of independent hands-on testing. Features and pricing may change; confirm current details with the provider.
+								. Profile record last updated:{" "}
+								<span className="text-nexora-muted">{formatDate(tool.profileUpdatedAt)}</span>.
+							</p>
+							<p className="mt-2 text-caption leading-6 text-nexora-muted-2">
+								This is an editorial overview, not a claim of independent hands-on testing.
+								Features, models, usage limits, and prices can change; confirm current details
+								with the provider. See our{" "}
+								<Link href="/editorial-policy" className="text-nexora-turquoise underline underline-offset-4">
+									review methodology
+								</Link>.
 							</p>
 						</div>
 					</div>

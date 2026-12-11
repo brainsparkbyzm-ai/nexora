@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation"
+import Link from "next/link"
 import type { Metadata } from "next"
 
 import { Breadcrumbs } from "@/components/article/Breadcrumbs"
@@ -154,6 +155,35 @@ export default async function ComparisonPage({ params }: Props) {
 			<p className="mt-4 text-body text-nexora-muted">
 				{comparison.summary}
 			</p>
+
+			<section className="mt-6 rounded-card border border-nexora-border bg-nexora-surface/20 p-5" aria-labelledby="comparison-method-heading">
+				<h2 id="comparison-method-heading" className="text-h4 text-nexora-text">
+					How to interpret this comparison
+				</h2>
+				<p className="mt-3 text-small leading-7 text-nexora-muted">
+					The table below is an editorial comparison of the product information recorded for
+					these tools. It is not a controlled performance benchmark or a promise that one
+					product will perform better for every user. A benchmark claim requires a published
+					test protocol, comparable tasks, product and plan context, a test date, and results.
+				</p>
+				<p className="mt-3 text-small leading-7 text-nexora-muted">
+					Product capabilities, usage limits, and prices change. Check the providers&apos; current
+					documentation and plan pages before purchasing. Read the{" "}
+					<Link href="/editorial-policy" className="text-nexora-turquoise underline underline-offset-4">
+						NEXORA comparison methodology
+					</Link>{" "}
+					for how we distinguish source-led analysis from hands-on testing.
+				</p>
+				<p className="mt-3 text-small leading-7 text-nexora-muted">
+					Provider plan references (checked December 11, 2026):{" "}
+					<a href="https://chatgpt.com/pricing" target="_blank" rel="noopener noreferrer" className="text-nexora-turquoise underline underline-offset-4">
+						ChatGPT pricing
+					</a>{" "}and{" "}
+					<a href="https://claude.com/pricing" target="_blank" rel="noopener noreferrer" className="text-nexora-turquoise underline underline-offset-4">
+						Claude pricing
+					</a>. Plan terms, regional prices and feature limits may change.
+				</p>
+			</section>
 
 			{comparison.verdict ? (
 				<div className="mt-6 rounded-card border border-nexora-blue/40 bg-nexora-blue/10 p-4 text-small text-nexora-text">
