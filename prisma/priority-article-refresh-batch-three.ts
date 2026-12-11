@@ -9,7 +9,7 @@ export const PRIORITY_ARTICLE_REFRESHES_BATCH_THREE: PriorityArticleRefresh[] = 
     excerpt: "A practical architecture guide to using multiple AI agents in business processes, including role boundaries, approvals, shared state, exception handling and measurable operating controls.",
     seoTitle: "Multi-Agent Systems for Business Processes: Architecture Guide",
     seoDescription: "Design business process agents with clear roles, permissions, approvals, shared state, exception handling and operational metrics.",
-    readingTime: 5,
+    readingTime: 3,
     content: `
 <h2>Start with the process, not the agent count</h2>
 <p>A multi-agent system is useful when a business process contains genuinely different kinds of work that need separate context, permissions or review. It is not automatically better than one capable agent. Before designing roles, map the process as it runs today: the event that starts it, the records it reads, the decisions it makes, the systems it changes and the people who own exceptions.</p>
@@ -45,7 +45,7 @@ export const PRIORITY_ARTICLE_REFRESHES_BATCH_THREE: PriorityArticleRefresh[] = 
     excerpt: "How to divide software work among coding agents without creating merge conflicts, duplicated research or unreviewed changes in a production repository.",
     seoTitle: "Multi-Agent Systems for Software Development: Safe Team Design",
     seoDescription: "Use coding agents for scoped software tasks with dependency planning, isolated branches, CI checks, code review and release controls.",
-    readingTime: 5,
+    readingTime: 3,
     content: `
 <h2>Parallel work only helps when tasks are separable</h2>
 <p>Multiple coding agents can speed up a project when work can be divided into independent areas. They can also multiply confusion when several agents edit the same files, invent incompatible interfaces or make assumptions about unfinished work. Start by turning the request into a dependency graph rather than assigning one agent to every feature.</p>
@@ -76,7 +76,7 @@ export const PRIORITY_ARTICLE_REFRESHES_BATCH_THREE: PriorityArticleRefresh[] = 
     excerpt: "A source-traceable multi-agent research workflow that separates discovery, extraction, claim checking and synthesis so a polished report does not hide weak evidence.",
     seoTitle: "Multi-Agent Systems for Research: Evidence-First Workflow",
     seoDescription: "Build research agents around source discovery, evidence extraction, claim verification, synthesis and human review.",
-    readingTime: 5,
+    readingTime: 3,
     content: `
 <h2>Why research needs evidence boundaries</h2>
 <p>Research is not a single summarization task. It includes finding relevant material, deciding whether a source is credible, extracting what it actually says, comparing conflicting evidence and writing a conclusion with appropriate uncertainty. A multi-agent design can separate these jobs, but only if every conclusion remains connected to its original source.</p>
@@ -106,7 +106,7 @@ export const PRIORITY_ARTICLE_REFRESHES_BATCH_THREE: PriorityArticleRefresh[] = 
     excerpt: "A practical support architecture for routing requests, retrieving policy, checking account data, drafting replies and escalating sensitive cases without giving every agent unrestricted access.",
     seoTitle: "Multi-Agent Systems for Customer Support: Safe Architecture",
     seoDescription: "Design support agents for triage, policy retrieval, account lookup, drafting and escalation with permissions and human approval.",
-    readingTime: 5,
+    readingTime: 3,
     content: `
 <h2>Separate the customer's request from the action</h2>
 <p>A support conversation may contain several jobs: understand the issue, locate the relevant policy, retrieve account facts, propose a remedy and communicate a response. Splitting those responsibilities can improve control, but the system must distinguish a question from permission to change an account. A customer asking why a charge occurred has not automatically authorized a refund.</p>
@@ -140,7 +140,7 @@ export const PRIORITY_ARTICLE_REFRESHES_BATCH_THREE: PriorityArticleRefresh[] = 
     excerpt: "A decision framework for choosing one capable agent or a multi-agent architecture by task boundaries, coordination cost, reliability, permissions and operational complexity.",
     seoTitle: "Multi-Agent vs Single-Agent Systems: How to Choose",
     seoDescription: "Compare single-agent and multi-agent architectures by task complexity, hand-offs, reliability, cost, permissions and maintenance.",
-    readingTime: 5,
+    readingTime: 3,
     content: `
 <h2>The default should be the simplest architecture that works</h2>
 <p>A multi-agent system is not a more advanced version of every single-agent system. It adds coordination, message passing, shared state, failure handling and more places where context can be lost. Start with one agent that has a clear task and limited tools. Split the system only when a real requirement makes the boundary valuable.</p>
@@ -183,7 +183,7 @@ export const PRIORITY_ARTICLE_REFRESHES_BATCH_THREE: PriorityArticleRefresh[] = 
     excerpt: "Choose among sequential pipelines, supervisor, router, parallel fan-out, event-driven and shared-workspace orchestration patterns using the workflow's dependencies and failure behavior.",
     seoTitle: "Multi-Agent Orchestration Patterns: Router, Supervisor and Pipeline",
     seoDescription: "Understand six multi-agent orchestration patterns, when each fits, and how to handle state, retries, timeouts and partial failures.",
-    readingTime: 5,
+    readingTime: 3,
     content: `
 <h2>Orchestration is a control-flow decision</h2>
 <p>Orchestration defines who selects the next task, how results move between workers and what happens when a step fails. The right pattern depends on the shape of the workflow. Do not choose a supervisor simply because it sounds intelligent; a fixed sequence may be easier to inspect and cheaper to operate.</p>
@@ -215,7 +215,7 @@ export const PRIORITY_ARTICLE_REFRESHES_BATCH_THREE: PriorityArticleRefresh[] = 
     excerpt: "How to design private agent context, shared task state, memory ownership, versioning, retention and conflict resolution without turning a team of agents into a data-leak risk.",
     seoTitle: "Multi-Agent Systems Memory and Shared State: Design Guide",
     seoDescription: "Design multi-agent memory with explicit ownership, typed state, versioning, retention, concurrency and access controls.",
-    readingTime: 5,
+    readingTime: 3,
     content: `
 <h2>Separate memory from the current task state</h2>
 <p>Agents often need two different kinds of information. Task state records what is happening now: the case ID, completed steps, open questions, evidence and next action. Memory stores information intended to remain useful across tasks, such as approved preferences or stable project context. Combining them in one unstructured conversation log makes it hard to know what is current, who may read it and when it should expire.</p>
@@ -247,7 +247,7 @@ export const PRIORITY_ARTICLE_REFRESHES_BATCH_THREE: PriorityArticleRefresh[] = 
     excerpt: "A reproducible evaluation plan for multi-agent systems covering task success, tool correctness, hand-off quality, safety, latency, cost and regression tests.",
     seoTitle: "How to Evaluate and Test Multi-Agent Systems Before Launch",
     seoDescription: "Evaluate agent teams with task-based datasets, trace review, tool checks, safety tests, latency and cost metrics.",
-    readingTime: 5,
+    readingTime: 3,
     content: `
 <h2>Evaluate the workflow, not the conversation</h2>
 <p>A multi-agent demo can look convincing while hiding duplicated work, weak evidence, unsafe tool calls or failures that occur only after a hand-off. The unit of evaluation should be the end-to-end task: did the system reach the correct outcome, use permitted tools, preserve the required evidence and stop when it should?</p>
@@ -285,7 +285,7 @@ export const PRIORITY_ARTICLE_REFRESHES_BATCH_THREE: PriorityArticleRefresh[] = 
     excerpt: "A threat-model-led guide to agent identity, least-privilege tools, untrusted instructions, approval gates, tenant isolation, audit trails and emergency shutdown.",
     seoTitle: "Multi-Agent Systems Security: Permissions, Isolation and Audit Trails",
     seoDescription: "Secure agent teams with least privilege, untrusted-input controls, tenant isolation, human approvals and auditable actions.",
-    readingTime: 5,
+    readingTime: 3,
     content: `
 <h2>Start with the assets and possible harm</h2>
 <p>Before assigning agents to tools, list the data they can read, systems they can change and consequences of a mistaken action. An agent that drafts a report has a different risk profile from one that can change a supplier bank account, send customer messages or deploy code. Threat modelling should identify who may influence the inputs, what the system trusts and which actions need independent approval.</p>
@@ -314,7 +314,7 @@ export const PRIORITY_ARTICLE_REFRESHES_BATCH_THREE: PriorityArticleRefresh[] = 
     excerpt: "A step-by-step design for multi-agent workflow automation with event triggers, scoped workers, durable state, idempotent actions, retries and human exception queues.",
     seoTitle: "Multi-Agent Systems for Workflow Automation: Practical Blueprint",
     seoDescription: "Build reliable agentic workflows with triggers, task queues, scoped workers, durable state, safe retries and monitoring.",
-    readingTime: 5,
+    readingTime: 3,
     content: `
 <h2>Model the workflow as states and transitions</h2>
 <p>Before adding agents to an automation, write down the trigger, required inputs, states, allowed transitions and final outcomes. A flow that cannot be expressed clearly as a state machine will be difficult to debug when an agent pauses, repeats work or receives conflicting instructions. Identify which steps are deterministic and keep them in ordinary code.</p>
