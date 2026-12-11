@@ -110,7 +110,7 @@ async function main() {
     backupPath,
     JSON.stringify({
       createdAt: new Date().toISOString(),
-      purpose: "Pre-update snapshot for the two December audit-targeted articles.",
+      purpose: "Pre-update snapshot for all configured December audit-targeted articles.",
       records: changed.map(({ current }) => current),
     }, null, 2) + "\n",
     { encoding: "utf8", flag: "wx" },
@@ -146,7 +146,7 @@ async function main() {
     where: { slug: { in: slugs } },
     select: { slug: true, content: true, readingTime: true, status: true },
   })
-  if (verified.length !== 2 || verified.some((item) => item.status !== "PUBLISHED" || !item.content)) {
+  if (verified.length !== slugs.length || verified.some((item) => item.status !== "PUBLISHED" || !item.content)) {
     throw new Error("Post-update verification failed for audit-targeted articles.")
   }
   console.log("Updated and verified published articles:", verified.length)
