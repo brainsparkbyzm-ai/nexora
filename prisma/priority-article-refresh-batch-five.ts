@@ -104,6 +104,7 @@ export const PRIORITY_ARTICLE_REFRESHES_BATCH_FIVE: PriorityArticleRefresh[] = [
   },
   {
     slug: "best-ai-writing-tools-2026",
+    title: "6 AI Writing Tools to Evaluate in 2026",
     excerpt: "Compare six AI writing and content-workflow products by the job they solve, evidence to check, privacy and plan limits—without unsupported test scores or outdated model names.",
     seoTitle: "6 AI Writing Tools to Evaluate in 2026",
     seoDescription: "A source-led comparison of ChatGPT, Claude, Grammarly, Jasper, Copy.ai and Writesonic, with use cases, selection criteria and a repeatable evaluation checklist.",
