@@ -382,13 +382,14 @@ async function main() {
   const allTools = await prisma.tool.findMany({ include:{review:true}, orderBy:{slug:"asc"} })
   if (allTools.length < updates.length) throw new Error("Directory returned fewer records than the required verified profile set; found "+allTools.length+".")
   const bySlug = new Map(allTools.map((item)=>[item.slug,item]))
-  const resolveTool = (slug: string) => {
+  const resolveTool = (slug: string): (typeof allTools)[number] => {
     const exact = bySlug.get(slug)
     if (exact) return exact
     // Historical production data used a different Zapier slug; resolve only by a unique exact product name.
     if (slug === "zapier-ai") {
       const matches = allTools.filter((item) => item.name.trim().toLowerCase() === "zapier")
-      if (matches.length === 1) return matches[0]
+      const match = matches[0]
+      if (matches.length === 1 && match) return match
       throw new Error("Expected one live Zapier record for legacy slug alias zapier-ai; found " + matches.length + ".")
     }
     throw new Error("Missing tool " + slug + ".")
