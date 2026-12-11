@@ -152,26 +152,27 @@ const updates = [
     ]
   },
   {
-    "slug": "github-copilot-pro",
-    "description": "GitHub Copilot Pro is the individual paid tier for broader coding assistance across supported editors and GitHub workflows. GitHub currently lists Pro at US$10 per month, Pro+ at US$39 and Max at US$100; included AI credits and metered usage differ by tier.",
-    "pricing": "Paid",
+    "slug": "github-copilot",
+    "description": "GitHub Copilot Business is the organization-focused Copilot plan for supported editors and GitHub workflows. GitHub currently lists Business at US$19 per granted seat per month, with 1,900 AI Credits per user and centralized policy, access and budget controls. Model access and metered usage remain subject to administrator settings and plan rules.",
+    "pricing": "Paid (US$19/user/month)",
     "pros": [
-      "Integrates code assistance with supported editors and GitHub workflows.",
-      "Offers broader usage and model options than the Free plan.",
-      "Can support chat, agent tasks and code-review workflows where enabled."
+      "Provides organization-level Copilot access across supported editors and GitHub surfaces.",
+      "Includes 1,900 AI Credits per granted seat each month and a broad model catalogue.",
+      "Adds centralized policy, budget, access management and organization controls."
     ],
     "cons": [
+      "Designed for organizations, not an individual Pro subscription.",
       "AI-credit allowances and metered usage affect total cost.",
-      "Some features depend on editor support or organisation policy.",
-      "Developers must inspect diffs, verify dependencies and run tests."
+      "Feature and model availability can be restricted by administrator policies."
     ],
     "features": [
-      "Code completions",
-      "Chat and agent mode",
-      "Model selection on supported tiers",
-      "Pull-request and code review assistance",
-      "Copilot CLI and app",
-      "Plan-dependent AI credit allowance"
+      "Unlimited code completion",
+      "Cloud agent",
+      "Code review",
+      "Broad model catalogue",
+      "Organization access and policy controls",
+      "Budget controls",
+      "1,900 AI Credits per granted seat/month"
     ]
   }
 ]
@@ -394,10 +395,6 @@ async function main() {
       )
       if (canonical.length === 1) return canonical[0]!
       throw new Error("Expected one canonical Zapier record at slug zapier; live candidates and references: " + JSON.stringify(matches.map((item) => ({ slug: item.slug, websiteUrl: item.websiteUrl, lastReviewedAt: item.lastReviewedAt, relatedArticles: item._count.relatedArticles, comparisonsA: item._count.comparisonsA, comparisonsB: item._count.comparisonsB, affiliateClicks: item._count.affiliateClicks }))))
-    }
-    if (slug === "github-copilot-pro") {
-      const matches = allTools.filter((item) => item.name.toLowerCase().includes("copilot"))
-      throw new Error("Copilot profile alias needs disambiguation. Live candidates and references: " + JSON.stringify(matches.map((item) => ({ slug: item.slug, name: item.name, websiteUrl: item.websiteUrl, lastReviewedAt: item.lastReviewedAt, relatedArticles: item._count.relatedArticles, comparisonsA: item._count.comparisonsA, comparisonsB: item._count.comparisonsB, affiliateClicks: item._count.affiliateClicks }))))
     }
     throw new Error("Missing tool " + slug + ".")
   }
