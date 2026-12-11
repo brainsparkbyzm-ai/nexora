@@ -14,7 +14,7 @@ export default function PrivacyPolicyPage() {
 			<h1>Privacy Policy</h1>
 
 			<p>
-				<strong>Last updated: August 20, 2026</strong>
+				<strong>Last updated: December 11, 2026</strong>
 			</p>
 
 			<p>
@@ -25,41 +25,13 @@ export default function PrivacyPolicyPage() {
 			</p>
 
 			<h2>1. Information We Collect</h2>
-
-			<h3>Information You Provide</h3>
-			<ul>
-				<li>
-					<strong>Newsletter information:</strong> When you subscribe to
-					our newsletter, we may collect your email address and, if
-					provided, your first name.
-				</li>
-				<li>
-					<strong>Contact information:</strong> If you contact us, we
-					may receive the information you choose to provide, such as
-					your name, email address, and message.
-				</li>
-				<li>
-					<strong>Account information:</strong> Authorized editorial
-					or administrative users may have account information such as
-					their name, email address, and securely hashed password.
-				</li>
-			</ul>
-
-			<h3>Automatically Collected Information</h3>
-			<p>
-				When you visit NEXORA, certain technical and usage information
-				may be collected automatically, including:
-			</p>
-			<ul>
-				<li>Pages or articles viewed</li>
-				<li>Searches performed</li>
-				<li>Referring and exit pages</li>
-				<li>General browser and device information</li>
-				<li>Approximate geographic information</li>
-				<li>IP address or similar technical identifiers</li>
-				<li>Website interactions and link clicks</li>
-				<li>Date and time of visits</li>
-			</ul>
+			<h3>Newsletter</h3>
+			<p>When you subscribe, NEXORA stores the email address you provide so it can manage the subscription. An optional first name may be used to personalise the welcome message, but the newsletter subscription record stores the email address rather than a first-name profile.</p>
+			<h3>Contact and editorial correspondence</h3>
+			<p>The Contact page opens an email link. Messages you send are handled through your email provider and may be received in the mailbox shown on that page. NEXORA does not currently describe that link as a website contact form.</p>
+			<h3>Website operations and usage</h3>
+			<p>The website may record operational events needed to run and improve the service, such as page or article views, on-site search terms and clicks on tool or affiliate links. These events are recorded by the website's server-side analytics layer. Hosting, security and delivery providers may also process technical request information under their own service terms.</p>
+			<p>We do not claim to collect precise location information through the website analytics layer. Avoid sending passwords, payment information or other sensitive personal information through search, newsletter or contact fields.</p>
 
 			<h2>2. Cookies and Similar Technologies</h2>
 			<p>
@@ -100,11 +72,8 @@ export default function PrivacyPolicyPage() {
 			</p>
 
 			<h2>4. Analytics</h2>
-			<p>
-				NEXORA may use third-party analytics services to understand how
-				visitors use the website, including which pages are visited, how
-				users navigate the website, and how the website performs.
-			</p>
+			<p>NEXORA records selected website events, including page and article views, search activity and affiliate-link clicks, to understand how the site is used. Google Analytics is loaded only when a measurement ID is configured and the visitor has accepted non-essential cookies. If no measurement ID is configured, Google Analytics is not loaded.</p>
+			<p>Advertising scripts are also conditional: they are loaded only when advertising is enabled, a publisher client ID is configured and the visitor has accepted non-essential cookies. The privacy settings control can be reopened from the website interface.</p>
 
 			<h2>5. How We Use Information</h2>
 			<ul>
