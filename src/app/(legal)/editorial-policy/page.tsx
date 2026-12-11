@@ -5,7 +5,7 @@ import { buildMetadata } from "@/lib/seo"
 export const metadata: Metadata = buildMetadata({
 	title: "Editorial Policy",
 	description:
-		"How NEXORA researches, writes, reviews, sources, and corrects its content.",
+		"How NEXORA researches, evaluates, sources, updates, and corrects its AI and technology coverage.",
 	path: "/editorial-policy",
 })
 
@@ -13,92 +13,108 @@ export default function EditorialPolicyPage() {
 	return (
 		<div className="prose-nexora mx-auto w-full max-w-article px-4 py-16">
 			<h1>Editorial Policy</h1>
-
+			<p><strong>Last updated: December 11, 2026</strong></p>
 			<p>
-				<strong>Last updated: August 20, 2026</strong>
+				NEXORA publishes explainers, software profiles, comparisons, and practical guides
+				about AI and technology. Our goal is to help readers make informed decisions by
+				separating verifiable product information from analysis, opinion, and claims that
+				have not been independently tested.
 			</p>
 
+			<h2>Research and sources</h2>
 			<p>
-				NEXORA is committed to publishing useful, accurate, transparent,
-				and independently produced technology content for its readers.
+				For product facts, we prioritize the provider&apos;s official documentation, current
+				pricing and plan pages, release notes, security or privacy documentation, and
+				other primary sources. We use independent reporting and specialist sources for
+				context, and we distinguish a provider&apos;s own claims from findings we have verified.
+			</p>
+			<p>
+				Material claims should be traceable to a source or a clearly described test.
+				Where an important detail cannot be confirmed, we qualify the statement, omit it,
+				or tell readers to verify it with the provider. Search snippets and marketing
+				copy alone are not treated as proof of product performance.
 			</p>
 
-			<h2>Editorial Independence</h2>
-
+			<h2>Reviews and testing labels</h2>
 			<p>
-				Our editorial team decides what to cover and how to cover it
-				independently of advertisers, affiliate partners, and sponsors.
-				Commercial relationships do not determine our editorial coverage,
-				ratings, rankings, or recommendations.
+				NEXORA distinguishes hands-on testing from source-led product research. We describe
+				a product as hands-on tested only when a reviewer has actually used the stated
+				product or plan for the tasks described. A hands-on review should explain the
+				test date, product or plan context, tasks attempted, evaluation criteria, material
+				limitations, and what was not tested.
+			</p>
+			<p>
+				A source-led overview relies on public documentation, vendor materials, and
+				editorial analysis. It is not a benchmark, lab test, or claim of independent
+				product use. Where this evidence is the basis of a page, we label it accordingly
+				and do not present an unsupported performance score as a test result.
+			</p>
+			<p>
+				A review date records when the editorial information was last checked; it does
+				not by itself prove continuous monitoring or hands-on testing. Missing or old
+				review dates should be treated as a reason to verify features, availability, and
+				pricing with the provider before making a purchase decision.
 			</p>
 
-			<h2>Sourcing and Accuracy</h2>
-
+			<h2>Comparisons and ratings</h2>
 			<p>
-				We prioritize original research, hands-on testing, official
-				documentation, primary sources, and other verifiable sources.
-				We aim to distinguish factual information from analysis and
-				editorial opinion.
+				Comparisons should use criteria that matter to the stated audience and use case,
+				such as task fit, workflow, integrations, administration, privacy controls,
+				accessibility, limits, deployment options, and total cost. We explain trade-offs
+				instead of declaring a universal winner where the evidence does not support one.
+			</p>
+			<p>
+				A comparison table is an editorial summary of documented capabilities unless
+				the page publishes a repeatable test protocol and results. We do not describe
+				feature summaries as performance benchmarks. Ratings, when used, must have
+				published criteria and must not be bought or influenced by affiliate payments.
 			</p>
 
+			<h2>Tool directory and freshness</h2>
 			<p>
-				We do not knowingly publish fabricated statistics, fake reviews,
-				misleading claims, or unsupported factual statements.
+				Tool profiles are informational listings, not endorsements or guarantees.
+				Pricing, model names, features, limits, and availability can change quickly.
+				We show recorded review dates where available and flag old or missing review
+				dates so readers know when a listing needs another check. Always confirm current
+				terms on the provider&apos;s own website before subscribing.
 			</p>
 
-			<h2>Reviews and Ratings</h2>
-
+			<h2>Authors and expertise</h2>
 			<p>
-				AI tool reviews may include direct testing by our editorial team.
-				When we review a product, we consider factors such as ease of use,
-				capabilities, reliability, pricing, features, and overall value.
+				Author pages identify the byline and the coverage areas associated with it.
+				We publish degrees, professional credentials, employment history, or other
+				biographical claims only when they have been supplied and verified. An editorial
+				role or topic assignment is not a claim of an external qualification.
 			</p>
 
+			<h2>Editorial independence and affiliate links</h2>
 			<p>
-				Affiliate relationships, advertising arrangements, or payments do
-				not determine review scores or recommendations.
+				Editorial decisions are separate from advertising and commercial relationships.
+				Affiliate links may earn NEXORA a commission at no extra cost to the reader.
+				Compensation does not purchase coverage, a positive review, a rating, or a
+				position in a comparison. We disclose affiliate relationships near relevant
+				content and on our <Link href="/affiliate-disclosure">Affiliate Disclosure</Link> page.
 			</p>
 
-			<h2>AI-Assisted Content</h2>
-
+			<h2>AI-assisted content</h2>
 			<p>
-				Where AI-assisted tools are used during the research, drafting,
-				editing, or production process, our editorial team remains
-				responsible for reviewing the final published content for accuracy,
-				clarity, and usefulness.
+				AI tools may assist research, drafting, editing, or production. NEXORA remains
+				responsible for the published page. Editors must check factual claims, links,
+				quotations, product details, and any calculations before publication. AI output
+				is not treated as a source or independent verification.
 			</p>
 
-			<h2>Corrections and Updates</h2>
-
+			<h2>Corrections and updates</h2>
 			<p>
-				We make reasonable efforts to correct factual errors when they are
-				identified. Published content may also be updated when information,
-				pricing, product features, or other relevant details change.
+				We correct material errors when they are identified and update pages when
+				important product or policy details change. A correction request should include
+				the page URL, the statement in question, and supporting evidence where possible.
+				We may amend or remove content that cannot be substantiated.
 			</p>
-
-			<h2>Reader Feedback</h2>
-
 			<p>
-				If you believe an article contains an error or misleading
-				information, please contact us through our{" "}
-				<Link href="/contact">Contact page</Link>.
+				Send editorial feedback or correction requests through our <Link href="/contact">Contact page</Link>.
+				For information about data practices, see our <Link href="/privacy">Privacy Policy</Link>.
 			</p>
-
-			<h2>Related Policies</h2>
-
-			<ul>
-				<li>
-					<Link href="/affiliate-disclosure">
-						Affiliate Disclosure
-					</Link>
-				</li>
-				<li>
-					<Link href="/privacy">Privacy Policy</Link>
-				</li>
-				<li>
-					<Link href="/terms">Terms of Use</Link>
-				</li>
-			</ul>
 		</div>
 	)
 }
