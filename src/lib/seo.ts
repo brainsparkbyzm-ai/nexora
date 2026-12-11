@@ -62,7 +62,7 @@ export function organizationSchema() {
 		name: siteConfig.name,
 		url: siteConfig.url,
 		logo: new URL(siteConfig.logo.mark, siteConfig.url).toString(),
-		sameAs: Object.values(siteConfig.socialLinks).filter((value): value is string => typeof value === "string" && value.length > 0),
+		sameAs: (Object.values(siteConfig.socialLinks) as Array<string | null>).filter((value): value is string => Boolean(value)),
 	}
 }
 
