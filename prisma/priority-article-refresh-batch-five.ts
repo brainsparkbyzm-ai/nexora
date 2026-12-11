@@ -11,7 +11,7 @@ export const PRIORITY_ARTICLE_REFRESHES_BATCH_FIVE: PriorityArticleRefresh[] = [
     excerpt: "Build a reliable AI workflow by defining one measurable task, mapping inputs and approvals, validating outputs, handling failures and measuring results before rollout.",
     seoTitle: "How to Build an AI Workflow From Scratch: A Practical Guide",
     seoDescription: "A practical AI workflow blueprint covering task selection, triggers, prompts, validation, human approval, error handling, privacy and rollout.",
-    readingTime: 8,
+    readingTime: 9,
     content: `
 <p><strong>Updated December 11, 2026.</strong> An AI workflow is a repeatable process that uses a model for one or more steps inside a wider task. A reliable workflow is more than a prompt connected to an automation tool: it has a clear trigger, defined inputs, checks on model output, limits on what it may do and a recovery path when something goes wrong.</p>
 <p>This guide describes a practical design that can be built with a no-code platform or custom code. It is an implementation guide, not a claim that NEXORA tested a particular vendor or measured a production time saving.</p>
@@ -107,7 +107,7 @@ export const PRIORITY_ARTICLE_REFRESHES_BATCH_FIVE: PriorityArticleRefresh[] = [
     excerpt: "Compare six AI writing and content-workflow products by the job they solve, evidence to check, privacy and plan limits—without unsupported test scores or outdated model names.",
     seoTitle: "6 AI Writing Tools to Evaluate in 2026",
     seoDescription: "A source-led comparison of ChatGPT, Claude, Grammarly, Jasper, Copy.ai and Writesonic, with use cases, selection criteria and a repeatable evaluation checklist.",
-    readingTime: 9,
+    readingTime: 11,
     content: `
 <p><strong>Updated December 11, 2026.</strong> AI writing products now range from general-purpose assistants and editing partners to brand-governed marketing systems and AI-search visibility platforms. The right choice depends on what you write, how your team reviews work, and which integrations, privacy controls and usage limits you need.</p>
 <p>This is a source-led comparison of six products, not a hands-on test or ranked benchmark. NEXORA has not published controlled task results, comparable output samples or a reproducible scoring dataset for these products, so this guide does not assign test scores or claim that one tool writes best.</p>
