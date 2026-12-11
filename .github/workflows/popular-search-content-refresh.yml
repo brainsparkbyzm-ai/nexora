@@ -1,0 +1,107 @@
+name: Popular Searches content refresh
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "Run a read-only dry run or apply the approved 40-article refresh"
+        type: choice
+        required: true
+        default: "dry-run"
+        options:
+          - "dry-run"
+          - "apply"
+      confirm_production_write:
+        description: "Required confirmation before production content is changed"
+        type: choice
+        required: true
+        default: "NO"
+        options:
+          - "NO"
+          - "YES"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nexora-popular-search-content-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: inputs.action == 'dry-run' || inputs.confirm_production_write == 'YES'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        env:
+          DATABASE_URL: postgresql://build:build@127.0.0.1:5432/nexora_build?schema=public
+        run: npm ci
+
+      - name: Generate Prisma Client
+        env:
+          DATABASE_URL: postgresql://build:build@127.0.0.1:5432/nexora_build?schema=public
+        run: npx prisma generate
+
+      - name: Verify the previously confirmed production Neon host
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          EXPECTED_DATABASE_HOST: ep-soft-night-axzqf4t8-pooler.c-4.us-east-2.aws.neon.tech
+        run: |
+          node <<'NODE'
+          const value = process.env.DATABASE_URL;
+          const expected = process.env.EXPECTED_DATABASE_HOST;
+          if (!value) throw new Error("GitHub Actions secret DATABASE_URL is missing. No database changes were made.");
+          let actual;
+          try { actual = new URL(value).hostname.toLowerCase(); }
+          catch { throw new Error("DATABASE_URL is not a valid URL. No database changes were made."); }
+          if (actual !== expected.toLowerCase()) {
+            throw new Error("DATABASE_URL host does not match the previously verified production Neon branch. No database changes were made.");
+          }
+          console.log("Production database host verified; connection details are not printed.");
+          NODE
+
+      - name: Create a full production content backup
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          EXPECTED_DATABASE_HOST: ep-soft-night-axzqf4t8-pooler.c-4.us-east-2.aws.neon.tech
+        run: npm run backup:content
+
+      - name: Upload the pre-refresh backup
+        uses: actions/upload-artifact@v4
+        with:
+          name: nexora-popular-search-before-refresh
+          path: backups/*.json
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Dry-run the 40 Popular Searches article refresh
+        if: inputs.action == 'dry-run'
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: npm run refresh:popular-search
+
+      - name: Apply the 40 Popular Searches article refresh
+        if: inputs.action == 'apply' && inputs.confirm_production_write == 'YES'
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          NEXORA_POPULAR_SEARCH_REFRESH_CONFIRM: "YES"
+        run: npm run refresh:popular-search -- --apply
+
+      - name: Upload editorial refresh audit backups
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nexora-popular-search-refresh-audit
+          path: backups/*.json
+          if-no-files-found: warn
+          retention-days: 90
