@@ -382,10 +382,27 @@ async function main() {
   const allTools = await prisma.tool.findMany({ include:{review:true}, orderBy:{slug:"asc"} })
   if (allTools.length < updates.length) throw new Error("Directory returned fewer records than the required verified profile set; found "+allTools.length+".")
   const bySlug = new Map(allTools.map((item)=>[item.slug,item]))
-  for (const item of updates) if (!bySlug.has(item.slug)) throw new Error("Missing tool "+item.slug+".")
-  const reviewsToApply = productReviews.map((r)=>({ ...r,toolId:bySlug.get(r.slug)!.id }))
+  const resolveTool = (slug: string) => {
+    const exact = bySlug.get(slug)
+    if (exact) return exact
+    // Historical production data used a different Zapier slug; resolve only by a unique exact product name.
+    if (slug === "zapier-ai") {
+      const matches = allTools.filter((item) => item.name.trim().toLowerCase() === "zapier")
+      if (matches.length === 1) return matches[0]
+      throw new Error("Expected one live Zapier record for legacy slug alias zapier-ai; found " + matches.length + ".")
+    }
+    throw new Error("Missing tool " + slug + ".")
+  }
+  const resolvedTools = new Map<string, (typeof allTools)[number]>()
+  for (const item of updates) resolvedTools.set(item.slug, resolveTool(item.slug))
+  for (const item of productReviews) resolvedTools.set(item.slug, resolveTool(item.slug))
+  for (const item of comparisonUpdates) {
+    resolvedTools.set(item.toolA, resolveTool(item.toolA))
+    resolvedTools.set(item.toolB, resolveTool(item.toolB))
+  }
+  const reviewsToApply = productReviews.map((r)=>({ ...r,toolId:resolvedTools.get(r.slug)!.id }))
   const pendingProfiles = updates.filter((p)=>{
-    const current=bySlug.get(p.slug)!
+    const current=resolvedTools.get(p.slug)!
     return current.description!==p.description || current.pricing!==p.pricing ||
       JSON.stringify(current.pros)!==JSON.stringify(p.pros) ||
       JSON.stringify(current.cons)!==JSON.stringify(p.cons) ||
@@ -393,7 +410,7 @@ async function main() {
       current.rating!==null || current.lastReviewedAt?.toISOString()!==reviewDate.toISOString()
   })
   const pendingReviews = productReviews.filter((r)=>{
-    const current=bySlug.get(r.slug)!.review
+    const current=resolvedTools.get(r.slug)!.review
     return !current || current.rating!==null || current.summary!==r.summary ||
       current.content!==r.content || JSON.stringify(current.pros)!==JSON.stringify(r.pros) ||
       JSON.stringify(current.cons)!==JSON.stringify(r.cons)
@@ -406,7 +423,7 @@ async function main() {
   console.log("Legacy unsupported tool ratings to remove:",toolRatingCount)
   console.log("Legacy unsupported review ratings to remove:",reviewRatingCount)
   console.log("Notion AI, Zapier and Midjourney reviews to update:",pendingReviews.length)
-  for(const p of updates) console.log("- "+p.slug+": "+(bySlug.get(p.slug)!.lastReviewedAt?.toISOString()??"no date")+" -> "+reviewDate.toISOString())
+  for(const p of updates) console.log("- "+p.slug+": "+(resolvedTools.get(p.slug)!.lastReviewedAt?.toISOString()??"no date")+" -> "+reviewDate.toISOString())
   if(!apply){console.log("No database changes made.");return}
   const backupDir=resolve(process.cwd(),"backups")
   const filename="nexora-full-tool-directory-before-december-audit-"+new Date().toISOString().replace(/[:.]/g,"-")+".json"
@@ -415,12 +432,12 @@ async function main() {
   await prisma.$transaction(async(tx)=>{
     await tx.tool.updateMany({where:{rating:{not:null}},data:{rating:null}})
     await tx.review.updateMany({where:{rating:{not:null}},data:{rating:null}})
-    for(const p of updates) await tx.tool.update({where:{slug:p.slug},data:{description:p.description,pricing:p.pricing,pros:p.pros,cons:p.cons,features:p.features,rating:null,lastReviewedAt:reviewDate}})
+    for(const p of updates) await tx.tool.update({where:{slug:resolvedTools.get(p.slug)!.slug},data:{description:p.description,pricing:p.pricing,pros:p.pros,cons:p.cons,features:p.features,rating:null,lastReviewedAt:reviewDate}})
     for(const r of reviewsToApply) await tx.review.upsert({where:{toolId:r.toolId},update:{rating:null,summary:r.summary,content:r.content,pros:r.pros,cons:r.cons},create:{toolId:r.toolId,rating:null,summary:r.summary,content:r.content,pros:r.pros,cons:r.cons}})
 
     for (const comparison of comparisonUpdates) {
-      const toolA = bySlug.get(comparison.toolA) 
-      const toolB = bySlug.get(comparison.toolB)
+      const toolA = resolvedTools.get(comparison.toolA) 
+      const toolB = resolvedTools.get(comparison.toolB)
       if (!toolA || !toolB) throw new Error("Comparison tool missing: " + comparison.slug)
       await tx.comparison.upsert({
         where: { slug: comparison.slug },
@@ -438,8 +455,8 @@ async function main() {
     }
   })
   const [verifiedTools,verifiedReviews,remainingToolRatings,remainingReviewRatings]=await Promise.all([
-    prisma.tool.findMany({where:{slug:{in:updates.map(p=>p.slug)}},select:{slug:true,rating:true,lastReviewedAt:true}}),
-    prisma.review.findMany({where:{tool:{slug:{in:productReviews.map(p=>p.slug)}}},select:{rating:true,content:true,tool:{select:{slug:true}}}}),
+    prisma.tool.findMany({where:{slug:{in:updates.map(p=>resolvedTools.get(p.slug)!.slug)}},select:{slug:true,rating:true,lastReviewedAt:true}}),
+    prisma.review.findMany({where:{tool:{slug:{in:productReviews.map(p=>resolvedTools.get(p.slug)!.slug)}}},select:{rating:true,content:true,tool:{select:{slug:true}}}}),
     prisma.tool.count({where:{rating:{not:null}}}),
     prisma.review.count({where:{rating:{not:null}}})
   ])
