@@ -2901,7 +2901,7 @@ const featureTable = [
 { feature: "Context window", chatgpt: "Varies by model and plan; check the selected model's current specifications", claude: "Varies by model and plan; check the selected model's current specifications" },
 { feature: "Usage limits", chatgpt: "Limits vary by plan, model, tool and current account allowance", claude: "Limits vary by plan, model, feature and rolling usage window" },
 { feature: "Individual plan price", chatgpt: "Check current regional pricing and plan details on the official pricing page", claude: "US Claude Pro: $20 monthly or $200 annually; local pricing and taxes may differ" },
-{ feature: "API access", chatgpt: "Developer API usage and billing are separate from consumer ChatGPT plan limits", claude: "Claude API usage is separate from the consumer Pro subscription" },
+{ feature: "API access", chatgpt: "Some plans may list monthly API credits; check eligibility and current limits on the official plan page", claude: "Claude Pro does not include API usage; Console API billing is separate" },
 { feature: "Business administration", chatgpt: "Compare Business and Enterprise separately for team controls and data terms", claude: "Compare Team and Enterprise separately for team controls and data terms" },
 ];
 const faq = [
@@ -2923,7 +2923,7 @@ const faq = [
 },
 {
       question: "Does a consumer subscription include API usage?",
-      answer: "Consumer chat subscriptions and developer API billing are separate products. Review each provider's API pricing and terms before building an application or estimating production costs.",
+      answer: "API access has plan-specific rules: Claude Pro does not include API usage, while the ChatGPT plan page may list credits for eligible plans. Check the current credit allowance and separate API terms before estimating production costs.",
 },
 {
       question: "How should I choose between them?",
@@ -2934,7 +2934,7 @@ await prisma.comparison.upsert({
     where: { slug: "chatgpt-vs-claude-2026" },
     update: {
       title: "ChatGPT vs Claude 2026: Features, Plans and Use Cases",
-      summary: "ChatGPT and Claude overlap across research, voice, files, projects and coding. Their plan tiers, usage limits and included tools differ. This comparison summarizes features listed on the providers' current official plan pages; it is not an independent model-performance benchmark. Plan facts checked December 11, 2026; confirm regional pricing and availability before subscribing.",
+      summary: "ChatGPT and Claude overlap across research, files, projects and coding. Their plan tiers, usage limits and included tools differ. This comparison summarizes features listed on the providers' current official plan pages; it is not an independent model-performance benchmark. Plan facts checked December 11, 2026; confirm regional pricing and availability before subscribing.",
       toolAId: chatgptId,
       toolBId: claudeId,
       winnerToolId: null,
