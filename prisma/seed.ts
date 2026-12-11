@@ -2452,6 +2452,7 @@ for (const refreshed of PRIORITY_ARTICLE_REFRESHES_BATCH_FIVE) {
     throw new Error("[SEED CONFIG ERROR] Audit refresh target is not defined: " + refreshed.slug);
   }
   Object.assign(article, {
+    ...(refreshed.title !== undefined ? { title: refreshed.title } : {}),
     excerpt: refreshed.excerpt,
     content: refreshed.content,
     seoTitle: refreshed.seoTitle,
