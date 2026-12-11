@@ -3166,12 +3166,7 @@ console.log("  ✓ Comparison: chatgpt-vs-claude-2026");
 // ─────────────────────────────────────────────
 // 12. SITE SETTINGS
 // ─────────────────────────────────────────────
-const socialLinks = {
-    twitter: "https://twitter.com/nexora_io",
-    linkedin: "https://linkedin.com/company/nexora-io",
-    github: "https://github.com/nexora-io",
-    rss: "https://nexora.io/rss.xml",
-};
+const socialLinks = {};
 await prisma.siteSettings.upsert({
     where: { id: "singleton" },
     update: {
