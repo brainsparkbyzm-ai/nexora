@@ -35,7 +35,9 @@ concurrency:
 
 jobs:
   publish:
-    if: github.event_name == 'push' || inputs.confirm_production_write == 'YES'
+    if: >-
+      (github.event_name == 'push' && contains(github.event.head_commit.message, '[NEXORA_AUTHOR_PROFILE_UPDATE]'))
+      || (github.event_name == 'workflow_dispatch' && inputs.confirm_production_write == 'YES')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -107,7 +109,10 @@ jobs:
           npx prisma db execute --file prisma/migrations/20261209000000_rate_limit_bucket/migration.sql
 
       - name: Insert only missing published articles
-        if: github.event_name == 'push' || inputs.publish_mode == 'both' || inputs.publish_mode == 'new-articles'
+        if: >-
+          (github.event_name == 'push' && contains(github.event.head_commit.message, '[NEXORA_AUTHOR_PROFILE_UPDATE]'))
+          || inputs.publish_mode == 'both'
+          || inputs.publish_mode == 'new-articles'
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           NEXT_PUBLIC_SITE_URL: https://www.nexorahub.space
@@ -115,7 +120,7 @@ jobs:
         run: npm run seed
 
       - name: Refresh up to ten approved priority articles
-        if: github.event_name == 'push' || inputs.publish_mode == 'both' || inputs.publish_mode == 'refresh-priority'
+        if: inputs.publish_mode == 'both' || inputs.publish_mode == 'refresh-priority'
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           NEXORA_PRIORITY_ARTICLE_REFRESH_CONFIRM: "YES"
