@@ -44,7 +44,7 @@ export function buildMetadata(input: SeoInput): Metadata {
 			card: "summary_large_image",
 			title: input.title,
 			description: input.description,
-			site: siteConfig.twitterHandle,
+			...(siteConfig.twitterHandle ? { site: siteConfig.twitterHandle } : {}),
 			images: image ? [image] : undefined,
 		},
 	}
@@ -62,7 +62,7 @@ export function organizationSchema() {
 		name: siteConfig.name,
 		url: siteConfig.url,
 		logo: new URL(siteConfig.logo.mark, siteConfig.url).toString(),
-		sameAs: Object.values(siteConfig.socialLinks),
+		sameAs: (Object.values(siteConfig.socialLinks) as Array<string | null>).filter((value): value is string => Boolean(value)),
 	}
 }
 

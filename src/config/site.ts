@@ -83,13 +83,13 @@ export const siteConfig = {
 		process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "ziyadmustafa2030@gmail.com",
 
 	locale: "en_US",
-	twitterHandle: "@nexoraAI",
+	twitterHandle: null,
 
 	socialLinks: {
-		twitter: "https://twitter.com/nexoraAI",
+		twitter: null,
 		// Add the official NEXORA company page only after the destination is verified.
 		linkedin: null,
-		youtube: "https://youtube.com/@nexoraAI",
+		youtube: null,
 	},
 
 	logo: {

@@ -15,7 +15,7 @@ export default function TermsPage() {
 			<h1>Terms of Service</h1>
 
 			<p>
-				<strong>Last updated: August 20, 2026</strong>
+				<strong>Last updated: December 11, 2026</strong>
 			</p>
 
 			<p>

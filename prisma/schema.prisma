@@ -188,7 +188,7 @@ model Review {
   toolId String @unique
   tool   Tool   @relation(fields: [toolId], references: [id], onDelete: Cascade)
 
-  rating  Float
+  rating  Float?
   summary String?
   content String?
   pros    Json?
