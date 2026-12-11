@@ -705,16 +705,16 @@ const TOOLS: ToolDef[] = [
     toolCategoryName: "AI Research",
 },
 {
-    slug: "github-copilot-pro",
-    name: "GitHub Copilot Pro",
-    description: "GitHub Copilot's paid tier removes usage limits and unlocks Copilot Workspace — a full agentic coding environment that can read issues, plan solutions and open pull requests autonomously.",
+    slug: "github-copilot",
+    name: "GitHub Copilot Business",
+    description: "GitHub Copilot Business is the organization-focused Copilot plan for supported editors and GitHub workflows. GitHub currently lists Business at US$19 per granted seat per month, with 1,900 AI Credits per user and centralized policy, access and budget controls. Model access and metered usage remain subject to administrator settings and plan rules.",
     websiteUrl: "https://github.com/features/copilot",
     pricing: "Paid",
     rating: 4.6,
-    pros: ["Unlimited completions", "Copilot Workspace agent mode", "Multi-model choice", "PR summaries", "CLI integration"],
-    cons: ["Workspace is still maturing", "Privacy requires code to leave device", "Pricier than Cursor for solo devs"],
+    pros: ["Organization-level access across supported editors and GitHub surfaces", "1,900 AI Credits per granted seat each month", "Broad model catalogue", "Centralized access and budget controls", "Copilot cloud agent and code review on supported plans"],
+    cons: ["Designed for organizations, not an individual Pro subscription", "AI-credit allowances and metered usage affect total cost", "Feature and model availability can be restricted by administrator policies"],
     bestFor: "Teams using GitHub who want deep AI integration across their entire development lifecycle",
-    features: ["Unlimited completions", "Copilot Workspace", "Multi-model", "Pull request AI", "Code review"],
+    features: ["Unlimited code completion", "Cloud agent", "Code review", "Broad model catalogue", "Organization access and policy controls", "Budget controls", "1,900 AI Credits per granted seat/month"],
     lastReviewedAt: new Date("2026-06-01"),
     featured: false,
     toolCategoryName: "AI Coding",
@@ -1054,7 +1054,7 @@ const AUDITED_TOOL_PROFILE_UPDATES: Record<string, {
       "Copilot CLI and app on supported plan surfaces"
     ]
   },
-  "github-copilot-pro": {
+  "github-copilot": {
     "description": "GitHub Copilot Pro is the individual paid tier for broader coding assistance across supported editors and GitHub workflows. GitHub currently lists Pro at US$10 per month, Pro+ at US$39 and Max at US$100; included AI credits and metered usage differ by tier.",
     "pros": [
       "Integrates code assistance with supported editors and GitHub workflows.",
@@ -1410,7 +1410,7 @@ const ARTICLE_DEFINITIONS: ArticleDef[] = [
     schemaType: "Article",
     publishedAt: new Date("2026-05-15"),
     tagNames: ["Comparisons", "AI Coding", "Developer Tools"],
-    toolSlugs: ["cursor", "github-copilot-free", "github-copilot-pro"],
+    toolSlugs: ["cursor", "github-copilot-free", "github-copilot"],
 },
 {
     slug: "how-to-write-better-ai-prompts-for-coding",
