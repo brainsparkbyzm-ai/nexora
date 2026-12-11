@@ -924,44 +924,169 @@ const AUDITED_TOOL_PROFILE_UPDATES: Record<string, {
   cons: string[];
   features: string[];
 }> = {
-  chatgpt: {
-    description: "OpenAI's general-purpose AI assistant supports writing, research, file analysis, coding and multimodal workflows. Available models, tools, usage limits and regional access vary by plan and account; check the provider's current documentation before relying on a specific feature.",
-    pros: [
-      "Supports a broad range of writing, research and productivity workflows.",
-      "Files, multimodal tools and coding capabilities are available on supported plans.",
-      "A free plan provides a way to evaluate common tasks before upgrading.",
+  "chatgpt": {
+    "description": "OpenAI's general-purpose AI assistant supports writing, research, file analysis, coding and multimodal workflows. Models, tools, usage limits and regional access vary by plan and account; check current provider documentation before relying on a specific feature.",
+    "pros": [
+      "Supports writing, research and productivity workflows in one assistant.",
+      "Files, multimodal tools and coding features are available on supported plans.",
+      "A free plan allows evaluation before upgrading."
     ],
-    cons: [
-      "Models, tools and usage limits vary by plan, account and region.",
+    "cons": [
+      "Models, tools and usage limits vary by plan and region.",
       "Generated facts, citations, calculations and code need independent review.",
-      "Sensitive information should only be shared after checking the applicable data controls.",
+      "Check data controls before sharing sensitive information."
     ],
-    features: ["Writing and editing", "Web search and research", "File uploads and analysis", "Image creation", "Voice features", "Projects and custom GPTs", "Coding tools"],
+    "features": [
+      "Writing and editing",
+      "Web search and research",
+      "File uploads and analysis",
+      "Image creation",
+      "Voice features",
+      "Projects and custom GPTs",
+      "Coding tools"
+    ]
   },
-  claude: {
-    description: "Anthropic's general-purpose AI assistant supports writing, document analysis, research and coding workflows. Models, context limits, connected tools and usage allowances vary by plan and product surface; confirm current capabilities in Anthropic's official documentation.",
-    pros: [
+  "claude": {
+    "description": "Anthropic's general-purpose AI assistant supports writing, document analysis, research and coding workflows. Models, context limits, connected tools and usage allowances vary by plan and product surface; confirm current capabilities in Anthropic's official documentation.",
+    "pros": [
       "Supports writing, analysis and document-centred workflows.",
       "Projects, Research and Claude Code are available in supported plans and surfaces.",
-      "A free plan provides a way to assess common tasks before upgrading.",
+      "A free plan enables assessment before upgrading."
     ],
-    cons: [
+    "cons": [
       "Model access, context limits and usage allowances vary by plan.",
-      "Generated analysis, citations and code still require independent verification.",
-      "Connected tools and advanced workflows may not be available on every account.",
+      "Generated analysis, citations and code need independent verification.",
+      "Connected tools and advanced workflows are not available on every account."
     ],
-    features: ["Writing and editing", "Document uploads and analysis", "Research and web search", "Projects", "Claude Code", "Connected tools", "Model-specific context options"],
+    "features": [
+      "Writing and editing",
+      "Document uploads and analysis",
+      "Research and web search",
+      "Projects",
+      "Claude Code",
+      "Connected tools",
+      "Model-specific context options"
+    ]
   },
+  "notion-ai": {
+    "description": "Notion AI adds AI-assisted writing, workspace search and agent-style tasks to Notion. Its current plan comparison lists Notion Agent, meeting notes, Enterprise Search and Research mode with plan-dependent or limited-trial availability; some Custom Agent usage requires separate credits.",
+    "pros": [
+      "AI-assisted writing and knowledge tools are integrated with the Notion workspace.",
+      "The plan comparison shows where access is trial, plan-dependent or credit-based.",
+      "Workspace pages and permissions can provide context for internal questions."
+    ],
+    "cons": [
+      "Some AI features are limited-trial or beta on lower tiers.",
+      "Custom Agents can require credits beyond the workspace subscription.",
+      "Answers need checking against source pages and workspace permissions."
+    ],
+    "features": [
+      "AI writing and editing",
+      "Notion Agent",
+      "AI meeting notes",
+      "Workspace and Enterprise Search",
+      "Research mode (plan and beta dependent)",
+      "Database autofill",
+      "Custom Agents with credit requirements"
+    ]
+  },
+  "zapier-ai": {
+    "description": "Zapier connects supported business apps through automated workflows and includes AI steps and agent-related features. The provider's listed US plans start with 100 tasks per month on Free, 750 on Professional and 2,000 on Team; price, task usage and AI model allowances depend on the selected plan and volume.",
+    "pros": [
+      "Managed integrations connect supported business applications without custom code.",
+      "Multi-step workflows, webhooks and AI steps support varied workflow patterns.",
+      "A free tier allows a small-volume workflow pilot."
+    ],
+    "cons": [
+      "Task counts, premium app access and AI model usage affect total cost.",
+      "Complex branching and retries need safeguards to avoid duplicate actions.",
+      "A listed connector does not guarantee every trigger or action is in every plan."
+    ],
+    "features": [
+      "App-to-app workflows",
+      "Multi-step Zaps",
+      "AI by Zapier steps",
+      "Webhooks",
+      "Tables and Interfaces",
+      "Agent-related workflow features",
+      "Execution history and error handling"
+    ]
+  },
+  "midjourney": {
+    "description": "Midjourney is an image and video generation service with prompt-based creation, editing, personalization and reference workflows. Basic, Standard, Pro and Mega plans differ in Fast hours, Relax-mode allowances and privacy controls; check the live plan comparison before subscribing.",
+    "pros": [
+      "Supports prompt-led image creation and iterative visual workflows.",
+      "Standard and higher tiers include unlimited image generation in Relax mode.",
+      "Higher tiers add private creation and additional video Relax allowances."
+    ],
+    "cons": [
+      "Generation capacity and privacy features vary by plan.",
+      "Creative outputs need review and often require manual editing.",
+      "Commercial use and uploaded-reference permissions need checking."
+    ],
+    "features": [
+      "Image generation",
+      "Video generation",
+      "Image editing",
+      "Personalization",
+      "Reference workflows",
+      "Relax mode on eligible tiers",
+      "Stealth Mode on eligible tiers"
+    ]
+  },
+  "github-copilot-free": {
+    "description": "GitHub Copilot Free provides limited AI coding assistance inside supported editors and GitHub surfaces. The provider's current plan page lists a monthly allowance for completions and limited AI chat or agent usage; model availability and feature limits can change.",
+    "pros": [
+      "Free entry point for trying AI assistance in supported development environments.",
+      "Works within editor and GitHub workflows used by many teams.",
+      "Can be evaluated before selecting a paid plan."
+    ],
+    "cons": [
+      "Monthly completion, chat and agent allowances are limited.",
+      "Model selection and advanced features vary by plan and account.",
+      "Generated changes require code review, tests and security checks."
+    ],
+    "features": [
+      "Code completions",
+      "Limited chat and agent use",
+      "Editor integrations",
+      "GitHub workflow assistance",
+      "Copilot CLI and app on supported plan surfaces"
+    ]
+  },
+  "github-copilot-pro": {
+    "description": "GitHub Copilot Pro is the individual paid tier for broader coding assistance across supported editors and GitHub workflows. GitHub currently lists Pro at US$10 per month, Pro+ at US$39 and Max at US$100; included AI credits and metered usage differ by tier.",
+    "pros": [
+      "Integrates code assistance with supported editors and GitHub workflows.",
+      "Offers broader usage and model options than the Free plan.",
+      "Can support chat, agent tasks and code-review workflows where enabled."
+    ],
+    "cons": [
+      "AI-credit allowances and metered usage affect total cost.",
+      "Some features depend on editor support or organisation policy.",
+      "Developers must inspect diffs, verify dependencies and run tests."
+    ],
+    "features": [
+      "Code completions",
+      "Chat and agent mode",
+      "Model selection on supported tiers",
+      "Pull-request and code review assistance",
+      "Copilot CLI and app",
+      "Plan-dependent AI credit allowance"
+    ]
+  }
 };
 for (const tool of TOOLS) {
   const update = AUDITED_TOOL_PROFILE_UPDATES[tool.slug];
-  if (!update) continue;
-  tool.description = update.description;
-  tool.pros = update.pros;
-  tool.cons = update.cons;
-  tool.features = update.features;
+  if (update) {
+    tool.description = update.description;
+    tool.pros = update.pros;
+    tool.cons = update.cons;
+    tool.features = update.features;
+    tool.lastReviewedAt = new Date("2026-12-11T00:00:00.000Z");
+  }
+  // NEXORA has no published scoring rubric, so seeded tool ratings remain blank.
   tool.rating = null;
-  tool.lastReviewedAt = new Date("2026-12-11T00:00:00.000Z");
 }
 
 // Runtime validation of TOOLS array
@@ -2877,7 +3002,7 @@ console.log("  ✓ Article↔Tool relations:", toolRelationsCreated);
 // ─────────────────────────────────────────────
 type ReviewDef = {
     toolSlug: string;
-    rating: number;
+    rating: number | null;
     summary: string;
     content: string;
     pros: string[];
@@ -2886,7 +3011,7 @@ type ReviewDef = {
 const REVIEW_DEFS: ReviewDef[] = [
 {
       toolSlug: "chatgpt-plus",
-      rating: 4.9,
+      rating: null,
       summary: "ChatGPT Plus expands access to advanced reasoning, file analysis, image creation, voice, research and productivity tools. Exact models, limits and availability depend on the current plan and region.",
       content: "<p>This is a source-led product overview, not a report of independent hands-on testing. ChatGPT combines a general-purpose assistant with tools for research, file analysis, image creation, voice, projects and coding. The features available to an account depend on its plan, model selection, region and current usage limits.</p><h2>What to compare</h2><ul><li>Reasoning and model access for the tasks you actually perform.</li><li>File uploads, data analysis and research limits.</li><li>Image and voice features, including their regional availability.</li><li>Projects, custom GPTs and coding workflows.</li><li>Privacy, data controls and the plan's current usage limits.</li></ul><h2>Pricing and availability</h2><p>OpenAI changes plan features and limits over time. Check the live plan comparison before subscribing; do not rely on old model names or historic feature lists. Prices may vary by region and applicable taxes.</p><p><strong>Editorial view:</strong> ChatGPT is worth comparing when you want one assistant for several different kinds of work. Test the free tier with your own tasks before paying, and upgrade only if the extra limits and tools are useful.</p><p><a href=\"https://chatgpt.com/pricing/\" rel=\"nofollow\">Official ChatGPT plans and pricing</a> · <a href=\"https://help.openai.com/\" rel=\"nofollow\">OpenAI Help Center</a></p><h2>How to evaluate ChatGPT Plus for your work</h2><p>Write down three recurring tasks before comparing plans. For example, you might need to summarize a long PDF, research a topic with source links, and revise a spreadsheet or code sample. Run the same tasks on the free plan first, then note where you reach a model, tool or usage limit. Upgrade only when the paid tier removes a real bottleneck.</p><p>For research-heavy work, check whether the answer links to primary sources and whether those sources actually support the claims. For file work, test the formats and file sizes you use regularly. For coding, review every suggested change and run the tests yourself. Image and voice features can be useful, but availability and limits are not identical across all accounts or regions.</p><h2>Privacy and team use</h2><p>Before uploading customer records, contracts, source code or internal documents, review the data controls and terms for the exact account type. Consumer, business and API offerings may have different administration and data-handling settings. Remove secrets and personal information when they are not needed. A subscription does not remove the need for human review of important outputs.</p><h2>Who should consider an alternative?</h2><p>If you mainly need one narrow task—such as a specialist coding environment, a dedicated transcription pipeline or a single automation connector—a focused product may be simpler to evaluate and price. Compare total usage, workflow fit and review effort rather than choosing from feature counts alone.</p>",
       pros: ["Combines writing, research, file analysis and other assistant workflows in one product.","Plan-dependent tools can include voice, image creation, projects and coding.","Free access lets readers test common tasks before subscribing."],
@@ -2894,7 +3019,7 @@ const REVIEW_DEFS: ReviewDef[] = [
 },
 {
       toolSlug: "claude-pro",
-      rating: 4.8,
+      rating: null,
       summary: "Claude Pro adds higher usage and access to additional models and workflows such as Claude Code, Projects and Research. Context windows and feature availability vary by model and plan.",
       content: "<p>This is a source-led product overview, not a report of independent hands-on testing. Claude is an assistant for writing, research, analysis and coding. Anthropic's current plan information lists additional usage, Claude Code, Projects, Research and access to more models for Pro subscribers.</p><h2>What to compare</h2><ul><li>Whether Claude's writing and analysis style suits your work.</li><li>Claude Code and other tools included with the plan.</li><li>Projects, Research and connected app workflows.</li><li>Five-hour and weekly usage limits, which depend on model and workload.</li><li>Context-window limits, which vary by model and plan and can reach up to one million tokens on eligible configurations.</li></ul><h2>Pricing and availability</h2><p>Anthropic lists Pro at US$20 per month when billed monthly, or US$200 for an annual subscription where available; local currency, tax and feature access can differ. Confirm the live pricing page before purchase.</p><p><strong>Editorial view:</strong> Claude Pro is most relevant to people who regularly use its additional models and longer work sessions, or need Claude Code, Projects and Research. Try representative tasks before committing.</p><p><a href=\"https://claude.com/pricing\" rel=\"nofollow\">Official Claude plans and pricing</a> · <a href=\"https://support.claude.com/\" rel=\"nofollow\">Claude Help Center</a></p><h2>How to evaluate Claude Pro</h2><p>Choose representative work rather than relying on a headline context-window number. Test a long document that contains tables, footnotes or several sections, then ask questions that require evidence from different parts of the file. Check whether the answer identifies the relevant passages, preserves important qualifications and admits when the source does not contain an answer. Repeat the test with a codebase or a writing task if those are part of your routine.</p><p>Usage is not determined by message count alone. Long prompts, large files, model selection and tool use can affect how quickly you reach limits. Track your own usage over several working sessions before deciding whether Pro is sufficient or whether another plan is justified. Check the current plan page for the exact features available in your country.</p><h2>Privacy and reliability</h2><p>Review data-use and retention controls before sharing confidential documents. Keep customer identifiers, credentials and sensitive business information out of prompts unless the workflow has been approved. Verify citations, calculations, code and legal or policy summaries against the original material. For high-impact work, keep a human reviewer responsible for the final decision.</p><h2>Who should compare alternatives?</h2><p>If you need image generation, a particular integration, predictable high-volume API use or a specialist development environment, compare the relevant dedicated tools as well. A strong writing experience alone does not make one assistant the best choice for every task.</p>",
       pros: ["Supports writing, document analysis, research and coding workflows.","Projects and Claude Code are available in eligible product plans.","Free access provides a way to test representative tasks before upgrading."],
@@ -2902,7 +3027,7 @@ const REVIEW_DEFS: ReviewDef[] = [
 },
 {
       toolSlug: "cursor",
-      rating: 4.9,
+      rating: null,
       summary: "Cursor is an AI code editor with agent workflows, codebase-aware assistance and plan-dependent cloud agents, automations and code reviews.",
       content: "<p>This is a source-led product overview, not a report of independent hands-on testing. Cursor is an AI-focused code editor designed to help developers work with repository context, generate and revise code, and delegate coding tasks to agents.</p><h2>What to compare</h2><ul><li>Agent and chat usage limits on the plan you choose.</li><li>How repository context, indexing and code edits fit your workflow.</li><li>Cloud agents, automations and AI code reviews, which are plan-dependent.</li><li>Whether third-party model usage is included or billed separately.</li><li>Privacy and code-data controls before connecting a private repository.</li></ul><h2>Pricing and availability</h2><p>Cursor's plans and included usage can change. The current pricing page lists multiple individual and team tiers; usage allowances and third-party model costs differ. Check the live plan table and usage terms before subscribing.</p><p><strong>Editorial view:</strong> Cursor is worth evaluating if you want AI assistance integrated into an editor rather than a separate chat window. Test it on a representative repository and review its privacy settings before using proprietary code.</p><p><a href=\"https://cursor.com/pricing\" rel=\"nofollow\">Official Cursor pricing</a> · <a href=\"https://cursor.com/security\" rel=\"nofollow\">Cursor security information</a></p><h2>How to evaluate Cursor in a real repository</h2><p>Use a small, representative project rather than an empty demo. Ask the editor to explain an unfamiliar module, locate a bug with a reproducible test, and implement a narrowly scoped change. Review the proposed diff before accepting it. Then run the project's formatter, type checker, unit tests and relevant security checks. A useful agent should make its reasoning and file changes easy to inspect; speed alone is not a quality measure.</p><p>Compare how well the tool follows repository instructions, respects existing architecture, handles multi-file changes and recovers when a command fails. Check whether it modifies unrelated files or introduces dependencies without explaining why. Keep work on a branch, commit a clean baseline and avoid granting broad permissions until you understand the agent's behavior.</p><h2>Cost and privacy checklist</h2><p>Check the current plan's included usage, model availability and any usage-based charges. Heavy agent sessions may consume more resources than short completions, so estimate costs from your own workload. Before indexing a private repository, review privacy mode, retention and provider routing. Exclude secrets, environment files and sensitive directories from indexing where supported, and follow your organization's code-handling policy.</p><h2>When another tool may fit better</h2><p>If you mostly want inline code completion, a lighter IDE extension may be enough. If your team needs a centrally managed review process, compare dedicated code-review and CI integrations. Choose based on the development workflow you need to improve, not on the number of AI features in a product page.</p>",
       pros: ["Integrates AI chat and agent workflows into a code editor.","Repository context can help explain and edit multi-file projects.","Plan options let developers evaluate usage before committing."],
@@ -2910,19 +3035,35 @@ const REVIEW_DEFS: ReviewDef[] = [
 },
 {
       toolSlug: "midjourney",
-      rating: 4.8,
+      rating: null,
       summary: "Midjourney is an image and video generation service. Its current V8.2 model and subscription tiers offer different generation allowances, Relax access and privacy controls.",
-      content: "<p>This is a source-led product overview, not a report of independent hands-on testing. Midjourney generates images and video from prompts and provides editing, personalization and reference-based creative workflows. Its documentation identifies V8.2 as the default version from July 24, 2026.</p><h2>What to compare</h2><ul><li>Image and video generation allowances for each subscription tier.</li><li>Fast GPU hours and Relax-mode availability.</li><li>Whether private creations are important: Stealth Mode is limited to eligible higher tiers.</li><li>Editing, personalization and reference workflows for your creative process.</li><li>Commercial-use and content policies for your intended projects.</li></ul><h2>Pricing and availability</h2><p>Midjourney lists Basic, Standard, Pro and Mega subscriptions. The displayed monthly-equivalent prices can reflect annual billing; monthly billing costs more. Generation estimates depend on model, settings and job type, so check the official plan comparison.</p><p><strong>Editorial view:</strong> Midjourney is worth comparing for prompt-led visual creation and iterative image/video work. Before paying, test whether its workflow, output controls and privacy options match your project needs.</p><p><a href=\"https://www.midjourney.com/pricing\" rel=\"nofollow\">Official Midjourney pricing</a> · <a href=\"https://docs.midjourney.com/\" rel=\"nofollow\">Midjourney documentation</a></p><h2>How to evaluate an image-generation workflow</h2><p>Start with a brief that describes the intended audience, subject, visual style, aspect ratio and where the image will be used. Generate several variations, then test how reference images, style controls and editing tools affect consistency. If you are creating a series, check whether the same subject, palette and composition can be maintained across multiple outputs. Keep a record of prompts and settings so you can reproduce a useful direction.</p><p>Do not judge a service from one attractive sample. Include difficult tasks such as readable text, hands, product details, brand colours and layouts with empty space for typography. Decide whether the result needs external retouching or a separate design tool before it is ready to publish. The best workflow may combine generation with conventional editing.</p><h2>Rights, privacy and publication</h2><p>Read the current subscription and content terms for commercial use, ownership, permitted subjects and any restrictions that apply to your project. Privacy options may depend on the plan; confirm whether prompts and generated work are public or private under the settings you choose. Avoid uploading images of people or proprietary assets unless you have the necessary rights and permissions. Review outputs for accidental logos, misleading depictions and possible resemblance to protected material before publication.</p><h2>Who should compare alternatives?</h2><p>If your priority is precise text in images, product mock-ups, licensed stock integration or predictable brand templates, compare tools designed around those workflows. If you need frame-by-frame video editing, evaluate a dedicated video platform separately from still-image generation.</p>",
+      content: "<p><strong>Editorial method:</strong> This is a source-led overview, not an independent hands-on test or comparative image-quality benchmark. It uses Midjourney's public pricing and plan documentation checked December 11, 2026.</p><h2>What Midjourney provides</h2><p>Midjourney is a subscription service for generating and editing images and video through prompt-led and reference-based workflows. Suitability depends on visual style, editing precision, output format, privacy requirements and volume. A polished example is not proof of consistency across a production brief.</p><h2>Current subscription pricing</h2><table><thead><tr><th>Plan</th><th>Monthly billing</th><th>Annual equivalent</th></tr></thead><tbody><tr><td>Basic</td><td>US$10/month</td><td>US$8/month, billed US$96/year</td></tr><tr><td>Standard</td><td>US$30/month</td><td>US$24/month, billed US$288/year</td></tr><tr><td>Pro</td><td>US$60/month</td><td>US$48/month, billed US$576/year</td></tr><tr><td>Mega</td><td>US$120/month</td><td>US$96/month, billed US$1,152/year</td></tr></tbody></table><p>Annual pricing is billed upfront and reflects the provider's advertised discount. Generation estimates vary by model and job type. See the <a href=\\\"https://www.midjourney.com/pricing\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">live pricing page</a> and <a href=\\\"https://docs.midjourney.com/\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">documentation</a>.</p><h2>Plan differences</h2><ul><li>Basic includes a limited Fast allowance and no unlimited image Relax mode.</li><li>Standard, Pro and Mega include unlimited image generation in Relax mode, subject to service conditions.</li><li>Unlimited video generation in Relax mode is limited to Pro and Mega.</li><li>Stealth Mode is limited to Pro and Mega.</li></ul><h2>Evaluate outputs fairly</h2><p>Use a documented creative brief specifying audience, subject, aspect ratio, style, required objects and intended use. Generate variations and record prompts, model version, settings and edits. Test consistency across a series, including difficult cases such as exact text, product details, brand colours and composition. Record manual editing needed before publication.</p><h2>Privacy, rights and limitations</h2><p>Confirm whether work is public or private under the plan and settings selected. Review current terms and policies for commercial rights, permitted subjects and uploaded reference material. Do not upload client-owned or personal imagery without permission. Generated outputs may need conventional editing and rights review; this is not a guarantee of editable vector artwork or precise text layout.</p><h2>Editorial view</h2><p>Midjourney is worth evaluating for prompt-led visual creation, image iteration and video generation. Choose a plan based on the volume and privacy controls required. NEXORA has not conducted a controlled hands-on image benchmark for this profile.</p><p>Sources: <a href=\\\"https://www.midjourney.com/pricing\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Midjourney pricing</a> · <a href=\\\"https://docs.midjourney.com/\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Midjourney documentation</a>.</p>",
       pros: ["Supports prompt-led image creation and iterative visual workflows.","Reference and personalization features can help guide visual consistency.","Multiple subscription tiers provide different generation allowances."],
       cons: ["Generation allowances and privacy features vary by plan.","Prompt results can require repeated iteration and manual editing.","Users should review commercial terms and content policies for each project."],
 },
 {
       toolSlug: "elevenlabs",
-      rating: 4.8,
+      rating: null,
       summary: "ElevenLabs provides speech generation, speech-to-text, voice design, sound effects and dubbing. Available tools, credits and commercial rights vary by plan.",
       content: "<p>This is a source-led product overview, not a report of independent hands-on testing. ElevenLabs offers audio and voice tools for creators and developers, including text-to-speech, speech-to-text, voice design, sound effects, dubbing and APIs.</p><h2>What to compare</h2><ul><li>Voice quality and language support for your target audience.</li><li>Monthly credits, concurrency and API usage limits.</li><li>Instant or professional voice cloning eligibility and consent requirements.</li><li>Dubbing workflows, supported languages and editing controls.</li><li>Commercial-use rights and the privacy implications of uploaded voice recordings.</li></ul><h2>Pricing and availability</h2><p>Plans differ in monthly credits, voice-cloning features, commercial licenses and dubbing access. ElevenLabs currently documents dubbing in more than 90 languages; supported workflows and limits vary. Verify the current plan page before buying.</p><p><strong>Editorial view:</strong> ElevenLabs is worth evaluating for speech and localization workflows. Obtain appropriate consent before cloning a voice, review generated audio carefully, and confirm commercial rights for your use case.</p><p><a href=\"https://elevenlabs.io/pricing\" rel=\"nofollow\">Official ElevenLabs pricing</a> · <a href=\"https://elevenlabs.io/docs/overview/capabilities/dubbing\" rel=\"nofollow\">Dubbing documentation</a></p><h2>How to evaluate speech and dubbing quality</h2><p>Prepare a short script that includes names, numbers, abbreviations, punctuation, different sentence lengths and the terminology used in your industry. Listen for pronunciation, pacing, emphasis and consistency across paragraphs. Test the languages and accents required by your audience rather than assuming broad language support means every voice sounds equally natural. For a production workflow, check whether you can revise individual lines without regenerating the entire project.</p><p>For dubbing, compare the translated meaning with the original speaker's intent. Review names, idioms, timing, captions and speaker attribution with a fluent human. Machine-generated speech can sound convincing while still mispronouncing a product name or changing a critical qualification. Keep a human approval step before publishing customer-facing or educational audio.</p><h2>Consent, rights and cost</h2><p>Obtain explicit permission before cloning or imitating an identifiable person's voice, and keep a record of the scope of that permission. Do not use voice tools to mislead listeners about who is speaking. Confirm the plan's commercial licence, credit allowances, concurrency, API terms and any overage charges before building a recurring workflow. A low entry price may not reflect the cost of a large volume of generated audio.</p><h2>Who should compare alternatives?</h2><p>If your main requirement is live meeting transcription, accessibility captions or a full podcast editing suite, compare specialist products for those jobs. Evaluate transcription accuracy, export formats, integrations and review time alongside voice quality.</p>",
       pros: ["Provides text-to-speech and several additional audio workflows.","Dubbing and voice tools can support localization and content production.","Developer APIs are available for supported workflows."],
       cons: ["Credits, concurrency and feature access depend on plan.","Voice cloning requires permission and careful consent management.","Generated speech and dubbing should be reviewed by a fluent human before publication."],
+},
+{
+      toolSlug: "notion-ai",
+      rating: null,
+      summary: "A source-led look at Notion AI's workspace assistant, meeting notes and research features. Current feature access varies across Notion plans, and lower tiers may offer limited-trial AI access.",
+      content: "<p><strong>Editorial method:</strong> Source-led product overview, not independent hands-on testing. Based on Notion's public pricing and product information checked December 11, 2026.</p><h2>What Notion AI is for</h2><p>Notion AI adds writing assistance, question answering and workflow features to the Notion workspace. Its value depends on whether a team maintains useful pages, databases and project information in Notion. AI cannot repair incomplete or poorly maintained source material.</p><h2>Plan access and price context</h2><table><thead><tr><th>Plan</th><th>US list price</th><th>AI availability context</th></tr></thead><tbody><tr><td>Free</td><td>US$0/seat/month</td><td>Limited-trial features</td></tr><tr><td>Plus</td><td>US$10/seat/month</td><td>Limited-trial features</td></tr><tr><td>Business</td><td>US$20/seat/month</td><td>Broader AI features</td></tr><tr><td>Enterprise</td><td>Contact sales</td><td>Enterprise controls listed</td></tr></tbody></table><p>Notion's plan comparison lists Notion Agent, AI meeting notes, Enterprise Search and Research mode, but several AI capabilities are trial or plan-dependent. Some Custom Agent use requires separate credits. Check the <a href=\\\"https://www.notion.com/pricing\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">official plan comparison</a> before subscribing.</p><h2>What to evaluate</h2><p>Test whether answers retrieve the right source page, respect workspace permissions, and preserve meaning in meeting notes. Confirm data-retention terms for the plan before adding confidential information and obtain appropriate participant consent before recording meetings.</p><h2>Limitations</h2><p>AI answers may be incomplete or based on stale workspace content. Verify important claims against source pages, maintain clear document ownership and review connected-app access. This profile does not claim a controlled feature benchmark by NEXORA.</p><p>Sources: <a href=\\\"https://www.notion.com/pricing\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Notion pricing</a> · <a href=\\\"https://www.notion.com/help\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Notion Help Centre</a>.</p>",
+      pros: ["AI-assisted writing and knowledge tools are integrated with the Notion workspace.","The plan page distinguishes trial, plan-dependent and credit-based features.","Workspace pages and permissions can provide context for internal questions."],
+      cons: ["Some AI features are limited-trial or beta on lower tiers.","Workspace quality and permissions affect answer usefulness and safety.","Teams should confirm data retention, meeting consent and credit requirements."],
+},
+{
+      toolSlug: "zapier-ai",
+      rating: null,
+      summary: "A source-led analysis of Zapier's app automation and AI workflow features, with current US task allowances, plan starting prices and reliability checks.",
+      content: "<p><strong>Editorial method:</strong> Source-led product overview, not a hands-on benchmark of a live Zapier account. Based on Zapier's public pricing and help documentation checked December 11, 2026.</p><h2>What Zapier does</h2><p>Zapier connects supported web applications through triggers, actions and multi-step workflows known as Zaps. AI steps can classify, extract or draft information as part of a larger process. It is relevant when a task moves structured information between services rather than simply generating text in a chat window.</p><h2>Current US plan context</h2><table><thead><tr><th>Plan</th><th>Starting price</th><th>Tasks shown</th></tr></thead><tbody><tr><td>Free</td><td>US$0/month</td><td>100/month</td></tr><tr><td>Professional</td><td>From US$19.99/month</td><td>750/month</td></tr><tr><td>Team</td><td>From US$69/month</td><td>2,000/month</td></tr><tr><td>Enterprise</td><td>Contact sales</td><td>Custom task limits</td></tr></tbody></table><p>These are starting figures on the live <a href=\\\"https://zapier.com/pricing\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Zapier pricing page</a>. AI model tiers can affect task consumption; check current multipliers in the <a href=\\\"https://help.zapier.com/\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Help Centre</a>.</p><h2>What to test</h2><p>Confirm exact triggers and actions, test missing fields and duplicates, force temporary downstream errors and inspect execution history. Check whether retries create duplicate records, messages or financial actions. Review connected-account permissions and estimate monthly task consumption including exceptional runs.</p><h2>Limitations</h2><p>Not every connector action is available on every plan. Premium apps, AI steps, retries and volume can change total cost. Validate AI output before writing to a system of record and keep human approval for external messages, financial actions, account changes and destructive operations.</p><h2>Editorial view</h2><p>Zapier is worth evaluating for managed app connections and visual workflow orchestration. Compare it with Make, n8n and custom code on the same workflow and failure cases. NEXORA has not independently benchmarked a live Zapier account for this profile.</p><p>Sources: <a href=\\\"https://zapier.com/pricing\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Zapier pricing</a> · <a href=\\\"https://help.zapier.com/\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Zapier Help Centre</a>.</p>",
+      pros: ["Connects supported business apps through managed trigger and action workflows.","Multi-step Zaps, webhooks and AI steps support varied workflow patterns.","Provider documentation describes plan tiers and task allowances."],
+      cons: ["Task multipliers, premium app access and plan eligibility affect total cost.","Retries and duplicate events need safeguards and testing.","Not every trigger or action is necessarily available on every plan."],
 },
 ];
 let reviewsCreated = 0;
