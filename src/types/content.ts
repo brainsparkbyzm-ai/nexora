@@ -44,6 +44,8 @@ export type ToolCardData = Pick<
 	| "name"
 	| "description"
 	| "pricing"
+	| "pricingSourceUrl"
+	| "pricingCheckedAt"
 	| "rating"
 	| "lastReviewedAt"
 	| "bestFor"
