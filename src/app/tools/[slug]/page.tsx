@@ -424,6 +424,17 @@ export default async function ToolReviewPage({ params }: Props) {
 									{tool.pricing ?? "Varies"}
 								</p>
 
+								{tool.pricingCheckedAt ? (
+									<p className="mt-2 text-caption text-nexora-muted">
+										Pricing checked {formatDate(tool.pricingCheckedAt, { month: "short", day: "numeric", year: "numeric" })}
+									</p>
+								) : null}
+								{tool.pricingSourceUrl ? (
+									<a href={tool.pricingSourceUrl} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex text-caption text-nexora-turquoise underline underline-offset-4">
+										View provider pricing
+									</a>
+								) : null}
+
 								<div className="my-6 h-px bg-nexora-border" />
 
 								<div className="mb-6 rounded-md border border-nexora-border bg-nexora-surface/40 p-4 text-small leading-6 text-nexora-muted">

@@ -152,6 +152,8 @@ model Tool {
   description String
   websiteUrl  String
   pricing     String?
+  pricingSourceUrl String?
+  pricingCheckedAt DateTime?
 
   rating   Float?
   pros     Json?

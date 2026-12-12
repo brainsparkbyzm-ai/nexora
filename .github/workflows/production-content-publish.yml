@@ -119,6 +119,7 @@ jobs:
           NODE
           npx prisma db execute --file prisma/migrations/20261209000000_rate_limit_bucket/migration.sql
           npx prisma db execute --file prisma/migrations/20261211000000_nullable_review_rating/migration.sql
+          npx prisma db execute --file prisma/migrations/20261212000000_tool_pricing_provenance/migration.sql
 
       - name: Insert only missing published articles
         if: >-
@@ -143,6 +144,13 @@ jobs:
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
         run: npm run refresh:audit-articles
+
+      - name: Dry-run tool pricing provenance refresh
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[NEXORA_AUDIT_REFRESH]')
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          EXPECTED_DATABASE_HOST: ep-soft-night-axzqf4t8-pooler.c-4.us-east-2.aws.neon.tech
+        run: npm run refresh:tool-directory-pricing
 
       - name: Dry-run the seven verified tool profiles
         if: inputs.publish_mode == 'refresh-audit-dry-run' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[NEXORA_AUDIT_REFRESH]'))
@@ -196,6 +204,14 @@ jobs:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           NEXORA_AUTHOR_PROFILE_CONFIRM: "YES"
         run: npm run refresh:author-profile -- --apply
+
+      - name: Apply tool pricing provenance refresh
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[NEXORA_AUDIT_REFRESH]')
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          EXPECTED_DATABASE_HOST: ep-soft-night-axzqf4t8-pooler.c-4.us-east-2.aws.neon.tech
+          NEXORA_TOOL_PRICING_REFRESH_CONFIRM: "YES"
+        run: npm run refresh:tool-directory-pricing -- --apply
 
       - name: Upload the pre-update and post-run refresh backups
         if: always()

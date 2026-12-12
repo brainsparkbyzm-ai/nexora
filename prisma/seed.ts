@@ -1,3 +1,4 @@
+import { TOOL_PRICING_AUDIT, TOOL_PRICING_AUDIT_DATE } from "../src/data/toolPricingAudit"
 // prisma/seed.ts
 // NEXORA — Production Seed | Prisma 6 + TypeScript + bcryptjs
 // Idempotent · 50 Tools · 46 Articles · 7 Categories · Full editorial structure
@@ -2833,6 +2834,7 @@ console.log("  ✓ Tool categories:", TOOL_CATEGORY_NAMES.length);
 const toolMap = new Map<string, string>(); // slug → id
 let toolsCreated = 0;
 for (const tool of TOOLS) {
+  const pricingAudit = TOOL_PRICING_AUDIT[tool.slug]
 const categoryId = toolCategoryMap.get(tool.toolCategoryName);
 if (!categoryId) {
 throw new Error("[SEED] Missing tool category: " + tool.toolCategoryName);
@@ -2840,10 +2842,12 @@ throw new Error("[SEED] Missing tool category: " + tool.toolCategoryName);
 const record = await prisma.tool.upsert({
       where: { slug: tool.slug },
       update: {
-        name: tool.name,
-        description: tool.description,
+        name: pricingAudit?.name ?? tool.name,
+        description: pricingAudit?.description ?? tool.description,
         websiteUrl: tool.websiteUrl,
-        pricing: tool.pricing,
+        pricing: pricingAudit?.pricing ?? tool.pricing,
+        pricingSourceUrl: pricingAudit?.sourceUrl,
+        pricingCheckedAt: pricingAudit ? TOOL_PRICING_AUDIT_DATE : undefined,
         rating: tool.rating,
         pros: tool.pros,
         cons: tool.cons,
@@ -2857,10 +2861,12 @@ const record = await prisma.tool.upsert({
 },
       create: {
         slug: tool.slug,
-        name: tool.name,
-        description: tool.description,
+        name: pricingAudit?.name ?? tool.name,
+        description: pricingAudit?.description ?? tool.description,
         websiteUrl: tool.websiteUrl,
-        pricing: tool.pricing,
+        pricing: pricingAudit?.pricing ?? tool.pricing,
+        pricingSourceUrl: pricingAudit?.sourceUrl ?? null,
+        pricingCheckedAt: pricingAudit ? TOOL_PRICING_AUDIT_DATE : null,
         rating: tool.rating,
         pros: tool.pros,
         cons: tool.cons,
