@@ -8,7 +8,7 @@ import { Pagination } from "@/components/ui/Pagination"
 import { listArticlesForIndex } from "@/services/articleService"
 import { buildMetadata, breadcrumbSchema, serializeJsonLd } from "@/lib/seo"
 
-export const revalidate = 300
+export const revalidate = 60
 
 type Props = {
 	searchParams: Promise<{
@@ -98,6 +98,35 @@ export default async function ArticlesPage({ searchParams }: Props) {
 								Compare AI tools
 							</Link>
 						</nav>
+					</div>
+				</section>
+
+				<section className="nexora-glass rounded-card border border-nexora-border px-5 py-7 sm:px-8" aria-labelledby="article-topics-heading">
+					<h2 id="article-topics-heading" className="text-h2 font-semibold text-nexora-text">
+						Explore NEXORA by topic
+					</h2>
+					<p className="mt-3 max-w-4xl leading-7 text-nexora-muted">
+						Browse focused coverage rather than relying on a single stream of articles. Each topic brings together practical guides, product context and editorial analysis. Product plans change, and our articles distinguish source-led research from work that has been independently tested.
+					</p>
+					<nav className="mt-5 flex flex-wrap gap-3" aria-label="Article topics">
+						{[
+							{ label: "AI Assistants", href: "/ai-assistants" },
+							{ label: "AI Coding", href: "/ai-coding" },
+							{ label: "AI Writing", href: "/ai-writing" },
+							{ label: "AI Image", href: "/ai-image" },
+							{ label: "Automation", href: "/automation" },
+							{ label: "Business AI", href: "/business-ai" },
+							{ label: "Future of Work", href: "/future-of-work" },
+						].map((topic) => (
+							<Link key={topic.href} href={topic.href} className="rounded-full border border-nexora-border px-4 py-2 text-small text-nexora-muted transition-colors hover:border-nexora-turquoise/40 hover:text-nexora-turquoise">
+								{topic.label}
+							</Link>
+						))}
+					</nav>
+					<div className="mt-5 flex flex-wrap gap-5 text-small">
+						<Link href="/editorial-policy" className="font-semibold text-nexora-turquoise underline underline-offset-4">How NEXORA evaluates products</Link>
+						<Link href="/tools" className="font-semibold text-nexora-turquoise underline underline-offset-4">Browse the AI tools directory</Link>
+						<Link href="/compare" className="font-semibold text-nexora-turquoise underline underline-offset-4">Compare AI products</Link>
 					</div>
 				</section>
 
