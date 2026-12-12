@@ -51,8 +51,14 @@ root = ET.parse(path).getroot()
 locs = [node.text or "" for node in root.findall(".//{*}loc")]
 if not locs:
     raise SystemExit("FAIL sitemap: no loc entries")
-if any(not url.startswith(site + "/") and url != site + "/" for url in locs):
-    raise SystemExit("FAIL sitemap: non-canonical host found")
+from urllib.parse import urlparse
+
+bad = [
+    url for url in locs
+    if urlparse(url).scheme != "https" or urlparse(url).hostname != "www.nexorahub.space"
+]
+if bad:
+    raise SystemExit("FAIL sitemap: non-canonical host found: " + ", ".join(bad[:10]))
 required = [site + "/articles", site + "/tools", site + "/compare"]
 missing = [url for url in required if url not in locs]
 if missing:
