@@ -45,15 +45,14 @@ export default function AdminLoginPage() {
             // HTTP-only session cookie.
             //
             // Force a complete browser navigation. Do not use
-            // router.push() here because the admin layout is a
-            // Server Component and must read the newly-created cookie.
+            // router.push() here because the protected admin layout is
+            // a Server Component and must read the newly-created cookie.
             window.location.assign("/admin")
-			return 
         } catch (error) {
             console.error("Admin login error:", error)
 
             setError(
-                "Unable to connect to the server. Please make sure the server is running.",
+                "Unable to connect to the server. Please try again.",
             )
 
             setLoading(false)
