@@ -50,9 +50,15 @@ export function ToolCard({ tool }: { tool: ToolCardData }) {
 			</div>
 
 			<span className="text-caption text-nexora-muted-2">
+				{tool.pricingCheckedAt
+					? `Pricing checked ${formatDate(tool.pricingCheckedAt, { month: "short", day: "numeric", year: "numeric" })}`
+					: "Pricing check date not recorded"}
+			</span>
+
+			<span className="text-caption text-nexora-muted-2">
 				{tool.lastReviewedAt
-					? `Last reviewed ${formatDate(tool.lastReviewedAt, { month: "short", year: "numeric" })}`
-					: "Review date not recorded"}
+					? `Editorial review ${formatDate(tool.lastReviewedAt, { month: "short", year: "numeric" })}`
+					: "Editorial review date not recorded"}
 				{reviewFreshness === "due" ? " · Recheck due" : ""}
 			</span>
 
