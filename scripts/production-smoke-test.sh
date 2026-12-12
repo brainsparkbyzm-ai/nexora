@@ -113,7 +113,7 @@ case "$legacy_code" in
   *) echo "FAIL legacy Zapier URL should redirect, got HTTP $legacy_code"; exit 1 ;;
 esac
 legacy_location="$(awk 'BEGIN{IGNORECASE=1} /^location:/ {gsub("\r",""); print $2}' "$TMP/legacy.headers" | tail -n 1)"
-[[ "$legacy_location" == "$SITE/tools/zapier" ]] || { echo "FAIL legacy Zapier redirect target: $legacy_location"; exit 1; }
+[[ "$legacy_location" == "$SITE/tools/zapier" || "$legacy_location" == "/tools/zapier" ]] || { echo "FAIL legacy Zapier redirect target: $legacy_location"; exit 1; }
 echo "PASS legacy Zapier URL redirects to canonical record"
 
 echo "NEXORA production smoke tests completed successfully."
