@@ -9,6 +9,7 @@ on:
       - scripts/refresh-audit-articles.ts
       - scripts/refresh-audit-tool-profiles.ts
       - scripts/refresh-remaining-tool-directory.ts
+      - scripts/refresh-author-profile.ts
       - prisma/priority-article-refresh-batch-five.ts
       - prisma/seed.ts
       - package.json
@@ -182,6 +183,19 @@ jobs:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           NEXORA_REMAINING_TOOL_REFRESH_CONFIRM: "YES"
         run: npm run refresh:remaining-tools -- --apply
+
+      - name: Dry-run the verified organization author profile migration
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[NEXORA_AUTHOR_PROFILE_UPDATE]')
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: npm run refresh:author-profile
+
+      - name: Reassign article bylines to the verified NEXORA Editorial Team
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[NEXORA_AUTHOR_PROFILE_UPDATE]')
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          NEXORA_AUTHOR_PROFILE_CONFIRM: "YES"
+        run: npm run refresh:author-profile -- --apply
 
       - name: Upload the pre-update and post-run refresh backups
         if: always()
