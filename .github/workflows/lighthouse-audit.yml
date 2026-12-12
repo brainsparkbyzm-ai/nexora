@@ -62,6 +62,47 @@ jobs:
             cp -a "${{ steps.lighthouse_desktop.outputs.resultsPath }}/." .lhci-desktop/
           fi
 
+      - name: Summarize Lighthouse scores and lab metrics
+        if: always()
+        run: |
+          python3 <<'PY'
+          import json
+          import os
+
+          for device in ("mobile", "desktop"):
+              count = 0
+              for root, _, files in os.walk(f".lhci-{device}"):
+                  for name in files:
+                      if not name.endswith(".json"):
+                          continue
+                      path = os.path.join(root, name)
+                      try:
+                          with open(path, encoding="utf-8") as stream:
+                              report = json.load(stream)
+                      except Exception:
+                          continue
+                      categories = report.get("categories")
+                      if not isinstance(categories, dict):
+                          continue
+                      audits = report.get("audits", {})
+                      def score(category):
+                          value = categories.get(category, {}).get("score")
+                          return "n/a" if value is None else str(round(value * 100))
+                      def metric(audit_id, divisor=1000):
+                          value = audits.get(audit_id, {}).get("numericValue")
+                          return "n/a" if value is None else f"{value / divisor:.2f}"
+                      print(
+                          f"[{device}] {report.get('finalUrl', 'unknown URL')} | "
+                          f"Performance {score('performance')} | Accessibility {score('accessibility')} | "
+                          f"Best Practices {score('best-practices')} | SEO {score('seo')} | "
+                          f"LCP {metric('largest-contentful-paint')}s | "
+                          f"CLS {metric('cumulative-layout-shift', 1)} | "
+                          f"TBT {metric('total-blocking-time')}s"
+                      )
+                      count += 1
+              print(f"[{device}] Parsed Lighthouse reports: {count}")
+          PY
+
       - name: Preserve Lighthouse reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -71,4 +112,5 @@ jobs:
             .lhci-mobile/
             .lhci-desktop/
           if-no-files-found: warn
+          include-hidden-files: true
           retention-days: 30
