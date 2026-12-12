@@ -1,6 +1,7 @@
 import "@/styles/globals.css"
 import "@/styles/responsive-polish.css"
 import type { Metadata } from "next"
+import { headers } from "next/headers"
 
 import { Header } from "@/components/layout/Header"
 import { Footer } from "@/components/layout/Footer"
@@ -13,8 +14,9 @@ import {
 	buildMetadata,
 	organizationSchema,
 	websiteSchema,
-	serializeJsonLd,
+	
 } from "@/lib/seo"
+import { JsonLd } from "@/components/seo/JsonLd"
 
 import { getSiteSettings } from "@/services/settingsService"
 
@@ -50,6 +52,7 @@ export default async function RootLayout({
 }: Readonly<{
 	children: React.ReactNode
 }>) {
+	const nonce = (await headers()).get("x-nonce") ?? undefined
 	const settings = await getSiteSettings()
 
 	const adsEnabled =
@@ -61,20 +64,10 @@ export default async function RootLayout({
 		<html lang="en">
 			<body className="min-h-screen bg-nexora-bg font-sans text-nexora-text antialiased">
 				{/* Structured Data */}
-				<script
-					type="application/ld+json"
-					dangerouslySetInnerHTML={{
-						__html: serializeJsonLd(organizationSchema()),
-					}}
-				/>
+				<JsonLd data={organizationSchema()} />
 
 
-				<script
-					type="application/ld+json"
-					dangerouslySetInnerHTML={{
-						__html: serializeJsonLd(websiteSchema()),
-					}}
-				/>
+				<JsonLd data={websiteSchema()} />
 
 				{/* Skip Link */}
 				<a
@@ -118,7 +111,7 @@ export default async function RootLayout({
 				<CookieConsent />
 
 				{/* Google AdSense: load only after explicit non-essential consent. */}
-				<ConsentAwareAdsense enabled={adsEnabled} clientId={adsenseClientId ?? ""} />
+				<ConsentAwareAdsense enabled={adsEnabled} clientId={adsenseClientId ?? ""} nonce={nonce} />
 			</body>
 		</html>
 	)
