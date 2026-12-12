@@ -30,7 +30,7 @@ export async function POST(request: NextRequest) {
 	}
 
 	const result = await subscribeToNewsletter(body)
-	if (!result.success) return apiError(result.message, 422, result.fieldErrors)
+	if (!result.success) return apiError(result.message, result.serviceUnavailable ? 503 : 422, result.fieldErrors)
 
 	return apiSuccess({
 		status: result.alreadySubscribed ? "already_subscribed" : "subscribed",
