@@ -1,0 +1,20 @@
+name: NEXORA production smoke tests
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "47 4 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+
+      - name: Test production routes and utility endpoints
+        run: bash scripts/production-smoke-test.sh
