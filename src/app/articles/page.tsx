@@ -68,7 +68,7 @@ export default async function ArticlesPage({ searchParams }: Props) {
 			<JsonLd data={breadcrumbSchema([
 							{ name: "Home", path: "/" },
 							{ name: "Articles", path: "/articles" },
-						]),} />
+						])} />
 
 			<div className="mx-auto flex w-full max-w-content flex-col gap-12 px-4 sm:gap-16">
 				<section className="nexora-card nexora-3d relative overflow-hidden rounded-card border border-white/5 px-5 py-12 text-center sm:px-10 sm:py-16">

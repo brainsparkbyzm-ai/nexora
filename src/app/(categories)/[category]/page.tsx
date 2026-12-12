@@ -163,7 +163,7 @@ export default async function CategoryPage({
 								name: category.name,
 								path: `/${category.slug}`,
 							},
-						]),} />
+						])} />
 
 			<div className="flex flex-col gap-16 sm:gap-20 lg:gap-24">
 				{/* ========================================================

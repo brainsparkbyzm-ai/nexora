@@ -21,7 +21,7 @@ export default async function ComparisonsDirectoryPage() {
 			<JsonLd data={breadcrumbSchema([
 							{ name: "Home", path: "/" },
 							{ name: "Comparisons", path: "/compare" },
-						]),} />
+						])} />
 			<header className="mx-auto mb-10 max-w-3xl text-center">
 				<p className="text-metadata font-semibold uppercase tracking-wide text-nexora-cyan">NEXORA Research</p>
 				<h1 className="mt-3 text-h1 text-nexora-text">AI Tool Comparisons</h1>

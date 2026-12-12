@@ -122,7 +122,7 @@ export default async function ComparisonPage({ params }: Props) {
 								name: comparison.title || `${comparison.toolA.name} vs ${comparison.toolB.name}`,
 								path: `/compare/${comparison.slug}`,
 							},
-						]),} />
+						])} />
 
 			{faq.length > 0 ? (
 				<JsonLd data={faqSchema(faq)} />
