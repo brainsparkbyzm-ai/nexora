@@ -15,6 +15,7 @@ export type SubscribeResult = {
 	message: string
 	fieldErrors?: Record<string, string[] | undefined>
 	alreadySubscribed?: boolean
+	serviceUnavailable?: boolean
 }
 
 function getUnsubscribeKey() {
