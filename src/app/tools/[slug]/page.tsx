@@ -1,4 +1,4 @@
-import { notFound } from "next/navigation"
+import { notFound, redirect } from "next/navigation"
 import Link from "next/link"
 import type { Metadata } from "next"
 
@@ -30,6 +30,7 @@ export async function generateMetadata({
 	params,
 }: Props): Promise<Metadata> {
 	const { slug } = await params
+	if (slug === "zapier-premium") redirect("/tools/zapier")
 	const tool = await getToolMetadata(slug)
 
 	if (!tool) {
@@ -45,6 +46,7 @@ export async function generateMetadata({
 
 export default async function ToolReviewPage({ params }: Props) {
 	const { slug } = await params
+	if (slug === "zapier-premium") redirect("/tools/zapier")
 	const tool = await getToolReview(slug)
 
 	if (!tool) {

@@ -27,6 +27,7 @@ export async function listTools(filter: {
 	)
 
 	const where: Prisma.ToolWhereInput = {
+		slug: { not: "zapier-premium" },
 		...(filter.categorySlug
 			? {
 					category: {

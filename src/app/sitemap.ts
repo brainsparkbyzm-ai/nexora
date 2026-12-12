@@ -24,6 +24,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 				select: { slug: true, updatedAt: true },
 		}),
 		prisma.tool.findMany({
+			where: { slug: { not: "zapier-premium" } },
 			select: { slug: true, updatedAt: true },
 		}),
 		prisma.comparison.findMany({
