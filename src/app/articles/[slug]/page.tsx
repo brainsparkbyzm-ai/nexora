@@ -23,8 +23,9 @@ import {
 	buildMetadata,
 	articleSchema,
 	breadcrumbSchema,
-	serializeJsonLd,
+	
 } from "@/lib/seo"
+import { JsonLd } from "@/components/seo/JsonLd"
 
 import { siteConfig } from "@/config/site"
 import { sanitizeHtml } from "@/lib/sanitize"
@@ -161,10 +162,7 @@ export default async function ArticlePage({ params }: Props) {
 				<div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_20%,rgba(7,16,20,0.48)_100%)]" />
 			</div>
 
-			<script
-				type="application/ld+json"
-				dangerouslySetInnerHTML={{
-					__html: serializeJsonLd([
+			<JsonLd data={[
 						articleSchema({
 							...article,
 							authorName: article.author.name,
@@ -184,9 +182,7 @@ export default async function ArticlePage({ params }: Props) {
 								path: `/articles/${article.slug}`,
 							},
 						]),
-					]),
-				}}
-			/>
+					]} />
 
 			{/* Article header */}
 			<header className="nexora-article-header mx-auto w-full max-w-article px-4">

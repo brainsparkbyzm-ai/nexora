@@ -11,9 +11,11 @@ type ConsentChoice = "accepted" | "rejected"
 export function ConsentAwareAdsense({
 	enabled,
 	clientId,
+	nonce,
 }: {
 	enabled: boolean
 	clientId: string
+	nonce?: string
 }) {
 	const [consented, setConsented] = useState(false)
 
@@ -48,6 +50,7 @@ export function ConsentAwareAdsense({
 
 	return (
 		<Script
+			nonce={nonce}
 			id="nexora-adsense"
 			async
 			strategy="afterInteractive"

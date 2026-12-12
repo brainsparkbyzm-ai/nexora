@@ -6,7 +6,8 @@ import { Breadcrumbs } from "@/components/article/Breadcrumbs"
 import { ComparisonTable } from "@/components/tools/ComparisonTable"
 import { AffiliateButton } from "@/components/tools/AffiliateButton"
 import { getComparison } from "@/services/toolService"
-import { buildMetadata, breadcrumbSchema, faqSchema, serializeJsonLd } from "@/lib/seo"
+import { buildMetadata, breadcrumbSchema, faqSchema } from "@/lib/seo"
+import { JsonLd } from "@/components/seo/JsonLd"
 
 const asFeatureRows = (
 	value: unknown,
@@ -108,11 +109,7 @@ export default async function ComparisonPage({ params }: Props) {
 
 	return (
 		<div className="mx-auto w-full max-w-article px-4 py-16">
-			<script
-				type="application/ld+json"
-				dangerouslySetInnerHTML={{
-					__html: serializeJsonLd(
-						breadcrumbSchema([
+			<JsonLd data={breadcrumbSchema([
 							{
 								name: "Home",
 								path: "/",
@@ -125,18 +122,10 @@ export default async function ComparisonPage({ params }: Props) {
 								name: comparison.title || `${comparison.toolA.name} vs ${comparison.toolB.name}`,
 								path: `/compare/${comparison.slug}`,
 							},
-						]),
-					),
-				}}
-			/>
+						])} />
 
 			{faq.length > 0 ? (
-				<script
-					type="application/ld+json"
-					dangerouslySetInnerHTML={{
-						__html: serializeJsonLd(faqSchema(faq)),
-					}}
-				/>
+				<JsonLd data={faqSchema(faq)} />
 			) : null}
 
 			<Breadcrumbs
