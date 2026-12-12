@@ -19,7 +19,7 @@
 		"refresh:priority-articles": "tsx scripts/refresh-priority-articles.ts",
 		"refresh:audit-articles": "tsx scripts/refresh-audit-articles.ts",
 		"refresh:audit-tool-profiles": "tsx scripts/refresh-audit-tool-profiles.ts",
-    "refresh:popular-search": "tsx scripts/refresh-popular-search-articles.ts",
+		"refresh:popular-search": "tsx scripts/refresh-popular-search-articles.ts",
 		"backup:content": "tsx scripts/backup-content-before-publish.ts",
 		"test": "vitest run",
 		"test:watch": "vitest",
@@ -27,7 +27,8 @@
 		"deploy": "prisma generate && opennextjs-cloudflare build && opennextjs-cloudflare deploy",
 		"upload": "prisma generate && opennextjs-cloudflare build && opennextjs-cloudflare upload",
 		"cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
-		"postinstall": "prisma generate"
+		"postinstall": "prisma generate",
+		"audit:tool-directory": "tsx scripts/audit-tool-directory.ts"
 	},
 	"dependencies": {
 		"@aws-sdk/client-s3": "3.1179.0",

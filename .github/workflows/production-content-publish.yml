@@ -147,6 +147,13 @@ jobs:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
         run: npm run refresh:audit-tool-profiles
 
+      - name: Print the current live tool directory for editorial audit
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[NEXORA_AUDIT_REFRESH]')
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          EXPECTED_DATABASE_HOST: ep-soft-night-axzqf4t8-pooler.c-4.us-east-2.aws.neon.tech
+        run: npm run audit:tool-directory
+
       - name: Apply the four audit-targeted article updates
         if: inputs.publish_mode == 'refresh-audit' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[NEXORA_AUDIT_REFRESH]'))
         env:
