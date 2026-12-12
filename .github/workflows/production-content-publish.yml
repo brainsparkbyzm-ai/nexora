@@ -168,6 +168,13 @@ jobs:
           NEXORA_AUDIT_TOOL_REFRESH_CONFIRM: "YES"
         run: npm run refresh:audit-tool-profiles -- --apply
 
+      - name: Reassign article bylines to the verified NEXORA Editorial Team
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[NEXORA_AUTHOR_PROFILE_UPDATE]')
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          NEXORA_AUTHOR_PROFILE_CONFIRM: "YES"
+        run: npm run refresh:author-profile -- --apply
+
       - name: Upload the pre-update and post-run refresh backups
         if: always()
         uses: actions/upload-artifact@v4

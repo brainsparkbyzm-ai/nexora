@@ -1,4 +1,4 @@
-import { notFound } from "next/navigation"
+import { notFound, redirect } from "next/navigation"
 import type { Metadata } from "next"
 import { SectionHeader } from "@/components/ui/SectionHeader"
 import { ArticleGrid } from "@/components/article/ArticleGrid"
@@ -7,7 +7,7 @@ import { listArticles } from "@/repositories/articleRepository"
 import { toArticleCardData } from "@/services/articleService"
 import { buildMetadata } from "@/lib/seo"
 
-export const revalidate = 600
+export const revalidate = 60
 
 type Props = {
 	params: Promise<{
@@ -47,6 +47,7 @@ export async function generateMetadata({
 	params,
 }: Props): Promise<Metadata> {
 	const { slug } = await params
+	if (slug === "elena-cho" || slug === "marcus-webb") redirect("/authors/nexora-editorial-team")
 	const author = await getAuthor(slug)
 
 	if (!author) {
@@ -64,6 +65,7 @@ export async function generateMetadata({
 
 export default async function AuthorPage({ params }: Props) {
 	const { slug } = await params
+	if (slug === "elena-cho" || slug === "marcus-webb") redirect("/authors/nexora-editorial-team")
 	const author = await getAuthor(slug)
 
 	if (!author) {

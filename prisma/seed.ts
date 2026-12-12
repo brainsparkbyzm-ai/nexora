@@ -2765,36 +2765,27 @@ console.log("  ✓ Admin user:", adminUser.email);
 // ─────────────────────────────────────────────
 type AuthorDef = { slug: string; name: string; role: string; bio: string; userId?: string };
 const authorDefs: AuthorDef[] = [
-{
-      slug: "elena-cho",
-      name: "Elena Cho",
-      role: "Senior AI Editor",
-      bio: "Elena Cho has spent seven years covering AI and technology for editorial publications. She leads NEXORA's AI tools coverage and specialises in AI assistant reviews, editorial workflow integration and AI literacy. She holds an MSc in Human-Computer Interaction from UCL.",
-      userId: adminUser.id,
-},
-{
-      slug: "marcus-webb",
-      name: "Marcus Webb",
-      role: "AI Tools Reviewer",
-      bio: "Marcus Webb is a developer-turned-journalist who has shipped production code in four languages and now writes about the tools that help developers work faster. At NEXORA he covers AI coding tools, automation platforms and developer-focused AI. He is based in Toronto.",
-},
+  {
+    slug: "nexora-editorial-team",
+    name: "NEXORA Editorial Team",
+    role: "Editorial Team",
+    bio: "The NEXORA Editorial Team researches, writes, edits, and updates the publication's AI and technology explainers, product profiles, comparisons, and practical guides. Content distinguishes source-led research from hands-on product testing. Individual contributor names and professional credentials are published only when supplied and verified.",
+  },
 ];
-const authorMap = new Map<string, string>(); // slug → id
+const authorMap = new Map<string, string>();
 for (const def of authorDefs) {
-const author = await prisma.author.upsert({
-      where: { slug: def.slug },
-      update: { name: def.name, role: def.role, bio: def.bio },
-      create: {
-        slug: def.slug,
-        name: def.name,
-        role: def.role,
-        bio: def.bio,
-...(def.userId ? { userId: def.userId } : {}),
-},
-});
-    authorMap.set(def.slug, author.id);
+  const author = await prisma.author.upsert({
+    where: { slug: def.slug },
+    update: { name: def.name, role: def.role, bio: def.bio },
+    create: { slug: def.slug, name: def.name, role: def.role, bio: def.bio },
+  });
+  authorMap.set(def.slug, author.id);
+  // Historical article seed entries resolve to the verified organization byline.
+  authorMap.set("elena-cho", author.id);
+  authorMap.set("marcus-webb", author.id);
 }
-console.log("  ✓ Authors:", authorDefs.length);
+console.log("  ✓ Verified organization byline:", authorDefs.length);
+
 // ─────────────────────────────────────────────
 // 3. CATEGORIES
 // ─────────────────────────────────────────────
