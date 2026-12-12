@@ -3096,8 +3096,8 @@ console.log("  ✓ Reviews:", reviewsCreated);
 // ─────────────────────────────────────────────
 // 11. COMPARISON: ChatGPT vs Claude
 // ─────────────────────────────────────────────
-const chatgptId = assertExists(toolMap.get("chatgpt-plus"), "chatgpt-plus tool");
-const claudeId = assertExists(toolMap.get("claude-pro"), "claude-pro tool");
+const chatgptId = assertExists(toolMap.get("chatgpt"), "chatgpt tool");
+const claudeId = assertExists(toolMap.get("claude"), "claude tool");
 const featureTable = [
   {
     "feature": "Main product workflow",
@@ -3170,8 +3170,8 @@ const faq = [
     "answer": "Codex and Claude Code use different agent workflows. Test both on the same repository issue, require a reviewable diff, run the same tests and include human review time."
   },
   {
-    "question": "Do ChatGPT Plus and Claude Pro include API usage?",
-    "answer": "A consumer chat subscription should not be assumed to include the provider API. Check current account terms and API-console billing separately before estimating production costs."
+    "question": "Do ChatGPT and Claude subscriptions include API usage?",
+    "answer": "Consumer chat subscriptions should not be assumed to include provider API usage. Check current account terms and API-console billing separately before estimating production costs."
   },
   {
     "question": "Do they have the same privacy settings?",
