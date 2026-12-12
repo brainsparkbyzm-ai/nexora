@@ -24,18 +24,33 @@ export function NewsletterForm({
 				headers: { "Content-Type": "application/json" },
 				body: JSON.stringify({ email, source: placement }),
 			})
-			const data = await res.json()
-			if (!res.ok) {
-				setFeedback(typeof data.message === "string" ? data.message : "Something went wrong. Please try again.")
+			const response = await res.json()
+			const data = response && typeof response === "object" && response.data && typeof response.data === "object"
+				? response.data
+				: null
+			const apiMessage =
+				typeof response?.error?.message === "string"
+					? response.error.message
+					: typeof data?.message === "string"
+						? data.message
+						: "Something went wrong. Please try again."
+
+			if (!res.ok || response?.ok !== true) {
+				setFeedback(apiMessage)
 				setStatus("error")
 				return
 			}
-			if (data.status === "already_subscribed") {
-				setFeedback(typeof data.message === "string" ? data.message : "You're already subscribed.")
+			if (data?.status === "already_subscribed") {
+				setFeedback(apiMessage)
 				setStatus("duplicate")
 				return
 			}
-			setFeedback(typeof data.message === "string" ? data.message : "You're subscribed.")
+			if (data?.status !== "subscribed") {
+				setFeedback("We could not confirm your subscription. Please try again later.")
+				setStatus("error")
+				return
+			}
+			setFeedback(apiMessage)
 			setStatus("success")
 		} catch {
 			setFeedback("We couldn't reach the newsletter service. Please try again.")
