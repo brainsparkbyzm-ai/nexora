@@ -9,7 +9,8 @@ const host=new URL(connectionString).hostname.toLowerCase()
 if(host!=="ep-soft-night-axzqf4t8-pooler.c-4.us-east-2.aws.neon.tech") throw new Error("Unexpected production DB host")
 const prisma=new PrismaClient({adapter:new PrismaNeon({connectionString})})
 const reviewDate=new Date("2026-12-12T00:00:00.000Z")
-const updates=[
+type RawProfile = [string,string,string,string,string,string]
+const rawProfiles: RawProfile[] = [
   [
     "activepieces",
     "Free 1,000 credits/mo; Plus US$20/mo; Team US$200/mo; Ultimate custom",
@@ -346,7 +347,8 @@ const updates=[
     "https://v0.app/pricing",
     "Prompt-to-UI|Code generation|Visual design|GitHub sync|Vercel deploy|Monthly credits"
   ]
-].map(([slug,pricing,description,bestFor,url,featureString])=>({slug,pricing,description,bestFor,url,features:featureString.split("|")}))
+ ]
+const updates = rawProfiles.map(([slug,pricing,description,bestFor,url,featureString])=>({slug,pricing,description,bestFor,url,features:featureString.split("|")}))
 const escape=(s:string)=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]??c))
 const pros=(u:(typeof updates)[number])=>u.slug==="zapier-premium"?["Preserves historical link compatibility and redirects to the canonical product."]:["Official provider source is linked so readers can check current terms.","Profile distinguishes source-led information from hands-on testing."]
 const cons=(u:(typeof updates)[number])=>u.slug==="zapier-premium"?["Not a separate product or subscription tier."]:["Regional price, tax, credits, seats and billing cadence can change.","This source-led profile is not a hands-on benchmark."]
@@ -370,7 +372,7 @@ async function main(){
  await writeFile(path,JSON.stringify({createdAt:new Date().toISOString(),purpose:"Full backup of all live Tool and Review rows before remaining 42 profile refresh.",tools:all},null,2)+"\n",{encoding:"utf8",flag:"wx"})
  console.log("Pre-write backup:",path)
  await prisma.$transaction(async tx=>{for(const u of updates){const old=map.get(u.slug)!;await tx.tool.update({where:{slug:u.slug},data:{description:u.description,pricing:u.pricing,bestFor:u.bestFor,features:u.features,pros:pros(u),cons:cons(u),rating:null,lastReviewedAt:reviewDate}});await tx.review.upsert({where:{toolId:old.id},update:{rating:null,summary:u.description,content:content(u),pros:pros(u),cons:cons(u)},create:{toolId:old.id,rating:null,summary:u.description,content:content(u),pros:pros(u),cons:cons(u)}})}})
- const verified=await prisma.tool.findMany({where:{slug:{in:updates.map(u=>u.slug)}},select:{slug:true,pricing:true,lastReviewedAt:true,rating:true,review:{select:{rating:true,content:true}}}})
+ const verified=await prisma.tool.findMany({where:{slug:{in:updates.map(u=>u.slug)}},include:{review:true}})
  if(verified.length!==42||verified.some(t=>!t.pricing||t.lastReviewedAt?.toISOString()!==reviewDate.toISOString()||t.rating!==null||t.review?.rating!==null||!t.review?.content?.includes("source-led profile")))throw new Error("Post-update verification failed.")
  console.log("Profiles updated and verified:",verified.length)
  console.log("Source-led reviews verified:",verified.filter(t=>!!t.review).length)
