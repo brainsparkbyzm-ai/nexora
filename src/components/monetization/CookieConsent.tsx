@@ -7,7 +7,7 @@ import Link from "next/link"
 type ConsentChoice = "accepted" | "rejected"
 
 const CONSENT_KEY = "nexora_cookie_consent"
-const CONSENT_VERSION = "1.0"
+const CONSENT_VERSION = "1.1"
 
 export default function CookieConsent() {
 	const [visible, setVisible] = useState(false)

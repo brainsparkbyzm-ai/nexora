@@ -16,25 +16,28 @@ const asFeatureRows = (
 	toolB: string
 }> =>
 	Array.isArray(value)
-		? value.filter(
-				(
-					item,
-				): item is {
-					feature: string
-					toolA: string
-					toolB: string
-				} => {
-					if (!item || typeof item !== "object") return false
+		? value.flatMap((item) => {
+				if (!item || typeof item !== "object") return []
 
-					const row = item as Record<string, unknown>
+				const row = item as Record<string, unknown>
+				const legacyKeys = Object.keys(row).filter(
+					(key) => key !== "feature" && typeof row[key] === "string",
+				)
+				const toolA =
+					typeof row.toolA === "string" ? row.toolA : row[legacyKeys[0] ?? ""]
+				const toolB =
+					typeof row.toolB === "string" ? row.toolB : row[legacyKeys[1] ?? ""]
 
-					return (
-						typeof row.feature === "string" &&
-						typeof row.toolA === "string" &&
-						typeof row.toolB === "string"
-					)
-				},
-			)
+				if (
+					typeof row.feature !== "string" ||
+					typeof toolA !== "string" ||
+					typeof toolB !== "string"
+				) {
+					return []
+				}
+
+				return [{ feature: row.feature, toolA, toolB }]
+		  })
 		: []
 
 const asFaq = (
@@ -63,7 +66,7 @@ const asFaq = (
 			)
 		: []
 
-export const revalidate = 600
+export const revalidate = 60
 
 type Props = {
 	params: Promise<{
@@ -175,7 +178,7 @@ export default async function ComparisonPage({ params }: Props) {
 					for how we distinguish source-led analysis from hands-on testing.
 				</p>
 				<p className="mt-3 text-small leading-7 text-nexora-muted">
-					Provider plan references (checked December 11, 2026):{" "}
+					Provider plan references (checked December 12, 2026):{" "}
 					<a href="https://chatgpt.com/pricing" target="_blank" rel="noopener noreferrer" className="text-nexora-turquoise underline underline-offset-4">
 						ChatGPT pricing
 					</a>{" "}and{" "}

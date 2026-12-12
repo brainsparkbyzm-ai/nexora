@@ -235,48 +235,48 @@ const comparisonUpdates = [
     "table": [
       {
         "feature": "Primary workflow",
-        "cursor": "AI-first editor with repository-aware chat and agent workflow.",
-        "copilot": "Coding assistance across supported editors and GitHub surfaces."
+        "toolA": "AI-first editor with repository-aware chat and agent workflow.",
+        "toolB": "Coding assistance across supported editors and GitHub surfaces."
       },
       {
         "feature": "Inline completion",
-        "cursor": "Available; model and usage access depend on plan and settings.",
-        "copilot": "Core code completion feature; monthly allowance differs between Free and paid tiers."
+        "toolA": "Available; model and usage access depend on plan and settings.",
+        "toolB": "Core code completion feature; monthly allowance differs between Free and paid tiers."
       },
       {
         "feature": "Repository context",
-        "cursor": "Chat and agent workflows can use indexed repository context; inspect indexing and privacy settings.",
-        "copilot": "Chat and agent features use workspace/repository context where supported by the editor and plan."
+        "toolA": "Chat and agent workflows can use indexed repository context; inspect indexing and privacy settings.",
+        "toolB": "Chat and agent features use workspace/repository context where supported by the editor and plan."
       },
       {
         "feature": "Multi-file changes",
-        "cursor": "Agent can propose changes across multiple files; review the complete diff.",
-        "copilot": "Agent workflows can edit multiple files in supported environments; availability depends on plan/editor."
+        "toolA": "Agent can propose changes across multiple files; review the complete diff.",
+        "toolB": "Agent workflows can edit multiple files in supported environments; availability depends on plan/editor."
       },
       {
         "feature": "Terminal and tests",
-        "cursor": "Agent workflows can use terminal commands under configured permissions; require approval for sensitive commands.",
-        "copilot": "Agent mode can use tools and terminal tasks where the supported editor and plan permit."
+        "toolA": "Agent workflows can use terminal commands under configured permissions; require approval for sensitive commands.",
+        "toolB": "Agent mode can use tools and terminal tasks where the supported editor and plan permit."
       },
       {
         "feature": "GitHub workflow",
-        "cursor": "Connects to repository workflows, but the main surface is the Cursor editor.",
-        "copilot": "Native GitHub integration includes supported PR, issue and code-review workflows."
+        "toolA": "Connects to repository workflows, but the main surface is the Cursor editor.",
+        "toolB": "Native GitHub integration includes supported PR, issue and code-review workflows."
       },
       {
         "feature": "Pricing and usage",
-        "cursor": "Check live plan pricing and included model usage; usage limits and third-party model costs can change.",
-        "copilot": "GitHub lists Free, Pro, Pro+ and Max tiers with different AI-credit allowances; metered usage may apply."
+        "toolA": "Check live plan pricing and included model usage; usage limits and third-party model costs can change.",
+        "toolB": "GitHub lists Free, Pro, Pro+ and Max tiers with different AI-credit allowances; metered usage may apply."
       },
       {
         "feature": "Privacy and controls",
-        "cursor": "Review code indexing, privacy mode, retention and provider/model routing.",
-        "copilot": "Review policy settings, model availability, content exclusions and organisation controls."
+        "toolA": "Review code indexing, privacy mode, retention and provider/model routing.",
+        "toolB": "Review policy settings, model availability, content exclusions and organisation controls."
       },
       {
         "feature": "Best evaluation",
-        "cursor": "Run the same bug fix and multi-file feature task in a representative repository.",
-        "copilot": "Run the identical completion, bug fix, PR review and bounded agent task."
+        "toolA": "Run the same bug fix and multi-file feature task in a representative repository.",
+        "toolB": "Run the identical completion, bug fix, PR review and bounded agent task."
       }
     ],
     "faq": [
@@ -310,48 +310,48 @@ const comparisonUpdates = [
     "table": [
       {
         "feature": "Workflow model",
-        "zapier": "Zaps use triggers and actions, including multi-step workflows.",
-        "make": "Scenarios connect modules with routers, filters and data transformations."
+        "toolA": "Zaps use triggers and actions, including multi-step workflows.",
+        "toolB": "Scenarios connect modules with routers, filters and data transformations."
       },
       {
         "feature": "Usage measurement",
-        "zapier": "Billing uses tasks; task count depends on successful actions and plan rules.",
-        "make": "Billing uses operations/credits; module execution and scenario design affect consumption. These units are not directly interchangeable."
+        "toolA": "Billing uses tasks; task count depends on successful actions and plan rules.",
+        "toolB": "Billing uses operations/credits; module execution and scenario design affect consumption. These units are not directly interchangeable."
       },
       {
         "feature": "App integrations",
-        "zapier": "Broad app directory; confirm that the exact trigger and action exist for your app and plan.",
-        "make": "App modules and HTTP/API options; confirm the required module and fields are supported."
+        "toolA": "Broad app directory; confirm that the exact trigger and action exist for your app and plan.",
+        "toolB": "App modules and HTTP/API options; confirm the required module and fields are supported."
       },
       {
         "feature": "AI steps",
-        "zapier": "AI by Zapier and related automation capabilities are plan/model dependent; check task multipliers.",
-        "make": "AI modules and agent-related features are available in supported workflows; connection, model and credit requirements vary."
+        "toolA": "AI by Zapier and related automation capabilities are plan/model dependent; check task multipliers.",
+        "toolB": "AI modules and agent-related features are available in supported workflows; connection, model and credit requirements vary."
       },
       {
         "feature": "Branching and data handling",
-        "zapier": "Filters, paths and app steps support common conditional routing.",
-        "make": "Visual routers, filters and mapping provide explicit branching and data transformation."
+        "toolA": "Filters, paths and app steps support common conditional routing.",
+        "toolB": "Visual routers, filters and mapping provide explicit branching and data transformation."
       },
       {
         "feature": "Error recovery",
-        "zapier": "Execution history and supported replay/error-handling options should be tested for the selected plan.",
-        "make": "Error-handler routes and incomplete executions can provide recovery options; configure them for each scenario."
+        "toolA": "Execution history and supported replay/error-handling options should be tested for the selected plan.",
+        "toolB": "Error-handler routes and incomplete executions can provide recovery options; configure them for each scenario."
       },
       {
         "feature": "Hosting",
-        "zapier": "Managed cloud service; review account access, retention and security settings.",
-        "make": "Managed cloud service; review account access, retention and security settings."
+        "toolA": "Managed cloud service; review account access, retention and security settings.",
+        "toolB": "Managed cloud service; review account access, retention and security settings."
       },
       {
         "feature": "Cost estimate",
-        "zapier": "Estimate tasks from successful action volume, AI steps, retries and premium app use.",
-        "make": "Estimate operations/credits from module execution count, loops, retries and scheduled frequency."
+        "toolA": "Estimate tasks from successful action volume, AI steps, retries and premium app use.",
+        "toolB": "Estimate operations/credits from module execution count, loops, retries and scheduled frequency."
       },
       {
         "feature": "Best evaluation",
-        "zapier": "Build the same form-to-CRM workflow and test duplicate triggers, failed actions and task volume.",
-        "make": "Build the same workflow and test routers, error handlers, incomplete executions and operation usage."
+        "toolA": "Build the same form-to-CRM workflow and test duplicate triggers, failed actions and task volume.",
+        "toolB": "Build the same workflow and test routers, error handlers, incomplete executions and operation usage."
       }
     ],
     "faq": [
@@ -373,6 +373,106 @@ const comparisonUpdates = [
       "https://help.zapier.com/",
       "https://www.make.com/en/pricing",
       "https://help.make.com/Overview-of-error-handling"
+    ]
+  },
+  {
+    "slug": "chatgpt-vs-claude-2026",
+    "title": "ChatGPT vs Claude 2026: Research, Coding, Writing and Plan Differences",
+    "summary": "A source-led comparison of ChatGPT and Claude across research workflows, coding agents, files, integrations, usage limits and business controls. It explains where their products differ without claiming an independent model-quality winner or a hands-on NEXORA benchmark. Provider details checked December 12, 2026; confirm your own region and plan.",
+    "toolA": "chatgpt-plus",
+    "toolB": "claude-pro",
+    "verdict": "There is no universal winner. ChatGPT and Claude both cover writing, research, file analysis and coding, but their agent workflows, connected tools, product surfaces and plan limits differ. Choose by testing the same representative tasks against the features and data controls on the exact plans you intend to use. NEXORA has not run a controlled head-to-head model benchmark.",
+    "table": [
+      {
+        "feature": "Main product workflow",
+        "toolA": "A broad assistant spanning text, files, image creation, voice, custom GPTs and connected apps on eligible plans.",
+        "toolB": "An assistant centred on conversation, document work, Projects, Research and connected tools on eligible plans."
+      },
+      {
+        "feature": "Research workflow",
+        "toolA": "Deep Research is a multi-step research mode on supported plans; web search is also available with plan-dependent limits.",
+        "toolB": "Research can search and synthesise web sources when enabled; access and usage are plan-dependent."
+      },
+      {
+        "feature": "Coding agent",
+        "toolA": "Codex supports delegated coding tasks in supported product surfaces and plans; repository access and execution environment depend on setup.",
+        "toolB": "Claude Code is a terminal-oriented coding agent for inspecting and editing repositories and running commands with configured permissions."
+      },
+      {
+        "feature": "Writing and editing",
+        "toolA": "Supports drafting, editing, file-based writing and custom GPT workflows; output still needs source and factual review.",
+        "toolB": "Supports drafting, editing and document-centred analysis; output still needs source and factual review."
+      },
+      {
+        "feature": "Files and long documents",
+        "toolA": "File upload, data analysis and context capacity vary by model, plan and file type.",
+        "toolB": "Document upload, Projects and context capacity vary by model, plan and file type."
+      },
+      {
+        "feature": "Integrations and extensions",
+        "toolA": "Custom GPTs, apps and connected tools are available on eligible plans; workspace and region restrictions may apply.",
+        "toolB": "Connectors and Model Context Protocol integrations are available on supported plans and configurations; admin settings may restrict them."
+      },
+      {
+        "feature": "Multimodal workflows",
+        "toolA": "Image generation and voice features are available in supported ChatGPT surfaces; video and other tools have separate plan limits.",
+        "toolB": "Claude supports image and document understanding plus supported visual and computer-use workflows; feature availability depends on product surface and plan."
+      },
+      {
+        "feature": "Projects and persistent context",
+        "toolA": "Projects, memory and custom GPTs provide different ways to organise ongoing work; limits depend on plan and settings.",
+        "toolB": "Projects and profile preferences support ongoing work; capacity and access vary by plan."
+      },
+      {
+        "feature": "Usage and context limits",
+        "toolA": "Limits vary by model, tool, plan, account and current capacity; check the live plan and model details.",
+        "toolB": "Limits vary by model, feature, plan and rolling usage window; check the live plan and model details."
+      },
+      {
+        "feature": "Privacy and business controls",
+        "toolA": "Consumer data settings differ from Business and Enterprise terms; compare the exact workspace plan and admin controls.",
+        "toolB": "Consumer data settings differ from Team and Enterprise terms; compare the exact workspace plan and admin controls."
+      },
+      {
+        "feature": "Price and API costs",
+        "toolA": "Check current regional subscription price, included usage and API billing separately on OpenAI's official pages.",
+        "toolB": "Check current regional subscription price, included usage and separate Console/API billing on Anthropic's official pages."
+      },
+      {
+        "feature": "Fair way to compare",
+        "toolA": "Use the same prompts, source files, research brief and coding task; log accuracy, citations, corrections, time and usage.",
+        "toolB": "Use the same prompts, source files, research brief and coding task; log accuracy, citations, corrections, time and usage."
+      }
+    ],
+    "faq": [
+      {
+        "question": "Which is better for research?",
+        "answer": "Both offer research-oriented workflows, but this comparison does not claim a source-quality winner. Run the same research brief, open the cited sources and record coverage, freshness, citation accuracy and correction time."
+      },
+      {
+        "question": "Which is better for coding?",
+        "answer": "Codex and Claude Code use different agent workflows. Test both on the same repository issue, require a reviewable diff, run the same tests and include human review time."
+      },
+      {
+        "question": "Do ChatGPT Plus and Claude Pro include API usage?",
+        "answer": "A consumer chat subscription should not be assumed to include the provider API. Check current account terms and API-console billing separately before estimating production costs."
+      },
+      {
+        "question": "Do they have the same privacy settings?",
+        "answer": "No. Consumer settings and organisation plans have different data-use and admin terms. Compare the specific plan, settings, region and workspace policy before sharing confidential information."
+      },
+      {
+        "question": "How should I choose?",
+        "answer": "List your recurring tasks, use the same representative prompts and files in both products, and record output quality, corrections, usage limits, integrations and cost. Choose by your own evidence instead of a universal score."
+      }
+    ],
+    "sources": [
+      "https://chatgpt.com/pricing/",
+      "https://claude.com/pricing",
+      "https://developers.openai.com/codex/",
+      "https://docs.anthropic.com/en/docs/claude-code/overview",
+      "https://openai.com/index/introducing-deep-research/",
+      "https://anthropic.com"
     ]
   }
 ]
