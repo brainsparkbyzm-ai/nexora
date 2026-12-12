@@ -1,0 +1,68 @@
+name: NEXORA Lighthouse monitoring
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 4 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+
+      - name: Run mobile Lighthouse checks on production
+        id: lighthouse_mobile
+        uses: treosh/lighthouse-ci-action@v12
+        with:
+          urls: |
+            https://www.nexorahub.space/
+            https://www.nexorahub.space/articles
+            https://www.nexorahub.space/tools
+            https://www.nexorahub.space/compare
+          runs: 2
+          configPath: ./.lighthouserc-mobile.json
+
+      - name: Preserve mobile Lighthouse reports
+        if: always()
+        run: |
+          mkdir -p .lhci-mobile
+          if [ -d "${{ steps.lighthouse_mobile.outputs.resultsPath }}" ]; then
+            cp -a "${{ steps.lighthouse_mobile.outputs.resultsPath }}/." .lhci-mobile/
+          fi
+
+      - name: Run desktop Lighthouse checks on production
+        id: lighthouse_desktop
+        uses: treosh/lighthouse-ci-action@v12
+        with:
+          urls: |
+            https://www.nexorahub.space/
+            https://www.nexorahub.space/articles
+            https://www.nexorahub.space/tools
+            https://www.nexorahub.space/compare
+          runs: 2
+          configPath: ./.lighthouserc.json
+
+      - name: Preserve desktop Lighthouse reports
+        if: always()
+        run: |
+          mkdir -p .lhci-desktop
+          if [ -d "${{ steps.lighthouse_desktop.outputs.resultsPath }}" ]; then
+            cp -a "${{ steps.lighthouse_desktop.outputs.resultsPath }}/." .lhci-desktop/
+          fi
+
+      - name: Preserve Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nexora-lighthouse-reports
+          path: |
+            .lhci-mobile/
+            .lhci-desktop/
+          if-no-files-found: warn
+          retention-days: 30
