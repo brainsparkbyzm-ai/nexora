@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server"
 import { jwtVerify } from "jose"
-import { buildReportOnlyCsp } from "@/lib/csp"
+import { buildEnforcedCsp, buildReportOnlyCsp } from "@/lib/csp"
 import {
   getAuthSecretKey,
   SESSION_COOKIE_NAME,
@@ -43,18 +43,23 @@ async function verifySession(
 }
 
 function nextWithCspNonce(request: NextRequest) {
-  // A new nonce is generated for every document request. Passing the policy
-  // on the forwarded request lets Next.js attach it to its own inline scripts.
+  // Generate one nonce per request. The enforced CSP must also carry it:
+  // Next.js prefers Content-Security-Policy over Report-Only when parsing
+  // the nonce for its streamed App Router scripts.
   const nonce = Buffer.from(crypto.randomUUID()).toString("base64")
+  const enforcedCsp = buildEnforcedCsp(nonce)
   const reportOnlyCsp = buildReportOnlyCsp(nonce)
   const requestHeaders = new Headers(request.headers)
 
   requestHeaders.set("x-nonce", nonce)
-  requestHeaders.set("Content-Security-Policy", reportOnlyCsp)
+  requestHeaders.set("Content-Security-Policy", enforcedCsp)
 
   const response = NextResponse.next({
     request: { headers: requestHeaders },
   })
+  // Override the static baseline from next.config so both the response and
+  // the policy Next sees during rendering contain the same nonce.
+  response.headers.set("Content-Security-Policy", enforcedCsp)
   response.headers.set("Content-Security-Policy-Report-Only", reportOnlyCsp)
 
   return response
