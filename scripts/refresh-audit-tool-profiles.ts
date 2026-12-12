@@ -379,8 +379,8 @@ const comparisonUpdates = [
     "slug": "chatgpt-vs-claude-2026",
     "title": "ChatGPT vs Claude 2026: Research, Coding, Writing and Plan Differences",
     "summary": "A source-led comparison of ChatGPT and Claude across research workflows, coding agents, files, integrations, usage limits and business controls. It explains where their products differ without claiming an independent model-quality winner or a hands-on NEXORA benchmark. Provider details checked December 12, 2026; confirm your own region and plan.",
-    "toolA": "chatgpt-plus",
-    "toolB": "claude-pro",
+    "toolA": "chatgpt",
+    "toolB": "claude",
     "verdict": "There is no universal winner. ChatGPT and Claude both cover writing, research, file analysis and coding, but their agent workflows, connected tools, product surfaces and plan limits differ. Choose by testing the same representative tasks against the features and data controls on the exact plans you intend to use. NEXORA has not run a controlled head-to-head model benchmark.",
     "table": [
       {
@@ -454,8 +454,8 @@ const comparisonUpdates = [
         "answer": "Codex and Claude Code use different agent workflows. Test both on the same repository issue, require a reviewable diff, run the same tests and include human review time."
       },
       {
-        "question": "Do ChatGPT Plus and Claude Pro include API usage?",
-        "answer": "A consumer chat subscription should not be assumed to include the provider API. Check current account terms and API-console billing separately before estimating production costs."
+        "question": "Do ChatGPT and Claude subscriptions include API usage?",
+        "answer": "Consumer chat subscriptions should not be assumed to include provider API usage. Check current account terms and API-console billing separately before estimating production costs."
       },
       {
         "question": "Do they have the same privacy settings?",
