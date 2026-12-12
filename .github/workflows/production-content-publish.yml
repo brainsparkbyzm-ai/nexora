@@ -46,6 +46,7 @@ jobs:
     if: >-
       (github.event_name == 'push' && contains(github.event.head_commit.message, '[NEXORA_AUTHOR_PROFILE_UPDATE]'))
       || (github.event_name == 'push' && contains(github.event.head_commit.message, '[NEXORA_AUDIT_REFRESH]'))
+      || (github.event_name == 'push' && contains(github.event.head_commit.message, '[NEXORA_REMAINING_TOOLS]'))
       || (github.event_name == 'workflow_dispatch' && inputs.confirm_production_write == 'YES')
     runs-on: ubuntu-latest
     timeout-minutes: 30
