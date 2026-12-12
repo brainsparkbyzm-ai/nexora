@@ -16,7 +16,8 @@ jobs:
       - name: Check out main
         uses: actions/checkout@v4
 
-      - name: Run mobile and desktop Lighthouse checks on production
+      - name: Run mobile Lighthouse checks on production
+        id: lighthouse_mobile
         uses: treosh/lighthouse-ci-action@v12
         with:
           urls: |
@@ -25,15 +26,43 @@ jobs:
             https://www.nexorahub.space/tools
             https://www.nexorahub.space/compare
           runs: 2
-          uploadArtifacts: true
-          temporaryPublicStorage: true
+          configPath: ./.lighthouserc-mobile.json
+
+      - name: Preserve mobile Lighthouse reports
+        if: always()
+        run: |
+          mkdir -p .lhci-mobile
+          if [ -d "${{ steps.lighthouse_mobile.outputs.resultsPath }}" ]; then
+            cp -a "${{ steps.lighthouse_mobile.outputs.resultsPath }}/." .lhci-mobile/
+          fi
+
+      - name: Run desktop Lighthouse checks on production
+        id: lighthouse_desktop
+        uses: treosh/lighthouse-ci-action@v12
+        with:
+          urls: |
+            https://www.nexorahub.space/
+            https://www.nexorahub.space/articles
+            https://www.nexorahub.space/tools
+            https://www.nexorahub.space/compare
+          runs: 2
           configPath: ./.lighthouserc.json
+
+      - name: Preserve desktop Lighthouse reports
+        if: always()
+        run: |
+          mkdir -p .lhci-desktop
+          if [ -d "${{ steps.lighthouse_desktop.outputs.resultsPath }}" ]; then
+            cp -a "${{ steps.lighthouse_desktop.outputs.resultsPath }}/." .lhci-desktop/
+          fi
 
       - name: Preserve Lighthouse reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: nexora-lighthouse-reports
-          path: .lighthouseci/
+          path: |
+            .lhci-mobile/
+            .lhci-desktop/
           if-no-files-found: warn
           retention-days: 30
