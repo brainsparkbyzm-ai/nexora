@@ -1,7 +1,8 @@
 import Link from "next/link"
 import type { Metadata } from "next"
 
-import { buildMetadata, breadcrumbSchema, faqSchema, serializeJsonLd } from "@/lib/seo"
+import { buildMetadata, breadcrumbSchema, faqSchema } from "@/lib/seo"
+import { JsonLd } from "@/components/seo/JsonLd"
 
 export const revalidate = 3600
 
@@ -91,10 +92,7 @@ export default function AiAgentBuildersPage() {
 
   return (
     <article className="relative min-h-screen overflow-hidden pb-24 pt-8 sm:pt-12">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }}
-      />
+      <JsonLd data={structuredData} />
 
       <div className="mx-auto flex w-full max-w-content flex-col gap-10 px-4 sm:gap-14">
         <header className="nexora-card relative overflow-hidden rounded-card border border-white/5 px-5 py-10 sm:px-10 sm:py-14">

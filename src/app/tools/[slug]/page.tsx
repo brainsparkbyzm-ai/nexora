@@ -13,8 +13,9 @@ import {
 	breadcrumbSchema,
 	softwareApplicationSchema,
 	faqSchema,
-	serializeJsonLd,
+	
 } from "@/lib/seo"
+import { JsonLd } from "@/components/seo/JsonLd"
 import { sanitizeHtml } from "@/lib/sanitize"
 import { getReviewFreshness } from "@/lib/editorialFreshness"
 
@@ -71,10 +72,7 @@ export default async function ToolReviewPage({ params }: Props) {
 				<div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_20%,rgba(7,16,20,0.5)_100%)]" />
 			</div>
 
-			<script
-				type="application/ld+json"
-				dangerouslySetInnerHTML={{
-					__html: serializeJsonLd([
+			<JsonLd data={[
 						breadcrumbSchema([
 							{
 								name: "Home",
@@ -93,9 +91,7 @@ export default async function ToolReviewPage({ params }: Props) {
 						...(tool.faq.length > 0
 							? [faqSchema(tool.faq)]
 							: []),
-					]),
-				}}
-			/>
+					]} />
 
 			<div className="mx-auto w-full max-w-hero px-4">
 				{/* Breadcrumb-style context */}

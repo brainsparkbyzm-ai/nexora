@@ -2,7 +2,8 @@ import type { Metadata } from "next"
 import Link from "next/link"
 
 import { listAllComparisons } from "@/services/toolService"
-import { buildMetadata, breadcrumbSchema, serializeJsonLd } from "@/lib/seo"
+import { buildMetadata, breadcrumbSchema } from "@/lib/seo"
+import { JsonLd } from "@/components/seo/JsonLd"
 
 export const revalidate = 600
 
@@ -17,17 +18,10 @@ export default async function ComparisonsDirectoryPage() {
 
 	return (
 		<section className="mx-auto w-full max-w-content px-4 py-12 sm:py-16">
-			<script
-				type="application/ld+json"
-				dangerouslySetInnerHTML={{
-					__html: serializeJsonLd(
-						breadcrumbSchema([
+			<JsonLd data={breadcrumbSchema([
 							{ name: "Home", path: "/" },
 							{ name: "Comparisons", path: "/compare" },
-						]),
-					),
-				}}
-			/>
+						]),} />
 			<header className="mx-auto mb-10 max-w-3xl text-center">
 				<p className="text-metadata font-semibold uppercase tracking-wide text-nexora-cyan">NEXORA Research</p>
 				<h1 className="mt-3 text-h1 text-nexora-text">AI Tool Comparisons</h1>
