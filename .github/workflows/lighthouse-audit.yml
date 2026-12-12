@@ -1,0 +1,39 @@
+name: NEXORA Lighthouse monitoring
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 4 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+
+      - name: Run mobile and desktop Lighthouse checks on production
+        uses: treosh/lighthouse-ci-action@v12
+        with:
+          urls: |
+            https://www.nexorahub.space/
+            https://www.nexorahub.space/articles
+            https://www.nexorahub.space/tools
+            https://www.nexorahub.space/compare
+          runs: 2
+          uploadArtifacts: true
+          temporaryPublicStorage: true
+          configPath: ./.lighthouserc.json
+
+      - name: Preserve Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nexora-lighthouse-reports
+          path: .lighthouseci/
+          if-no-files-found: warn
+          retention-days: 30
