@@ -146,6 +146,8 @@ export async function getToolReview(
 				name: alt.name,
 				description: alt.description,
 				pricing: alt.pricing,
+				pricingSourceUrl: alt.pricingSourceUrl,
+				pricingCheckedAt: alt.pricingCheckedAt,
 				rating: alt.rating,
 				lastReviewedAt: alt.lastReviewedAt,
 				bestFor: alt.bestFor,
