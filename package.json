@@ -29,6 +29,7 @@
 		"cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
 		"postinstall": "prisma generate",
 		"audit:tool-directory": "tsx scripts/audit-tool-directory.ts",
+		"refresh:remaining-tools": "tsx scripts/refresh-remaining-tool-directory.ts",
 		"refresh:author-profile": "tsx scripts/refresh-author-profile.ts"
 	},
 	"dependencies": {
