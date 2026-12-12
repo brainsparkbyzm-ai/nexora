@@ -37,6 +37,8 @@ export type ToolReviewViewModel = {
 	description: string
 	websiteUrl: string
 	pricing: string | null
+	pricingSourceUrl: string | null
+	pricingCheckedAt: Date | null
 	rating: number | null
 	pros: string[]
 	cons: string[]
@@ -113,6 +115,8 @@ export async function getToolReview(
 		description: tool.description,
 		websiteUrl: tool.websiteUrl,
 		pricing: tool.pricing,
+		pricingSourceUrl: tool.pricingSourceUrl,
+		pricingCheckedAt: tool.pricingCheckedAt,
 		rating: null,
 
 		pros: parseStringArray(tool.review?.pros ?? tool.pros),
