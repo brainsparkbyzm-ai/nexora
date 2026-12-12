@@ -21,7 +21,8 @@ import {
 } from "@/services/articleService"
 
 import { listTools } from "@/repositories/toolRepository"
-import { buildMetadata, breadcrumbSchema, serializeJsonLd } from "@/lib/seo"
+import { buildMetadata, breadcrumbSchema } from "@/lib/seo"
+import { JsonLd } from "@/components/seo/JsonLd"
 import { coreCategorySlugs } from "@/config/site"
 
 export const revalidate = 300
@@ -153,11 +154,7 @@ export default async function CategoryPage({
 			    BREADCRUMB SEO
 			============================================================ */}
 
-			<script
-				type="application/ld+json"
-				dangerouslySetInnerHTML={{
-					__html: serializeJsonLd(
-						breadcrumbSchema([
+			<JsonLd data={breadcrumbSchema([
 							{
 								name: "Home",
 								path: "/",
@@ -166,10 +163,7 @@ export default async function CategoryPage({
 								name: category.name,
 								path: `/${category.slug}`,
 							},
-						]),
-					),
-				}}
-			/>
+						]),} />
 
 			<div className="flex flex-col gap-16 sm:gap-20 lg:gap-24">
 				{/* ========================================================

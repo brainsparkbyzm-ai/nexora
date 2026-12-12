@@ -6,7 +6,8 @@ import { ArticleGrid } from "@/components/article/ArticleGrid"
 import { SectionHeader } from "@/components/ui/SectionHeader"
 import { Pagination } from "@/components/ui/Pagination"
 import { listArticlesForIndex } from "@/services/articleService"
-import { buildMetadata, breadcrumbSchema, serializeJsonLd } from "@/lib/seo"
+import { buildMetadata, breadcrumbSchema } from "@/lib/seo"
+import { JsonLd } from "@/components/seo/JsonLd"
 
 export const revalidate = 300
 
@@ -64,17 +65,10 @@ export default async function ArticlesPage({ searchParams }: Props) {
 				<div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_15%,rgba(7,16,20,0.58)_100%)]" />
 			</div>
 
-			<script
-				type="application/ld+json"
-				dangerouslySetInnerHTML={{
-					__html: serializeJsonLd(
-						breadcrumbSchema([
+			<JsonLd data={breadcrumbSchema([
 							{ name: "Home", path: "/" },
 							{ name: "Articles", path: "/articles" },
-						]),
-					),
-				}}
-			/>
+						]),} />
 
 			<div className="mx-auto flex w-full max-w-content flex-col gap-12 px-4 sm:gap-16">
 				<section className="nexora-card nexora-3d relative overflow-hidden rounded-card border border-white/5 px-5 py-12 text-center sm:px-10 sm:py-16">
