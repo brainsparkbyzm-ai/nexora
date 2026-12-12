@@ -81,28 +81,54 @@ export async function subscribeToNewsletter(
 		return {
 			success: true,
 			alreadySubscribed: true,
-			message: "You're already subscribed.",
+			message: "This email address is already on the NEXORA newsletter list.",
 		}
 	}
 
-	// Validate signing configuration before persisting a new subscription.
-	// The application session system uses the same 16-character minimum.
+	// Build the confirmation link before delivery, but do not persist a new
+	// subscriber until the email provider confirms that it accepted the send.
+	// This prevents a missing API key or unverified sender from producing a
+	// false "subscribed" success state.
 	const token = createUnsubscribeToken(email)
 	const unsubscribeUrl = new URL("/api/newsletter/unsubscribe", siteConfig.url)
 	unsubscribeUrl.searchParams.set("token", token)
 
-	await newsletterRepo.createSubscriber(email)
-
-	let welcomeEmailSent = false
+	let delivery: Awaited<ReturnType<typeof sendEmail>>
 	try {
-		const delivery = await sendEmail({
+		delivery = await sendEmail({
 			to: email,
 			subject: "Welcome to NEXORA",
 			html: newsletterWelcomeEmail(firstName, unsubscribeUrl.toString()),
 		})
-		welcomeEmailSent = delivery.ok
-	} catch {
-		// Email delivery failure must not fail signup.
+	} catch (error) {
+		console.error("[newsletter] Welcome email delivery failed", error)
+		return {
+			success: false,
+			serviceUnavailable: true,
+			message: "Newsletter sign-up is temporarily unavailable because email delivery is not configured or the sender could not accept the message. Your address was not saved. Please try again later.",
+		}
+	}
+
+	if (!delivery.ok) {
+		console.warn("[newsletter] Welcome email not accepted:", delivery.error)
+		return {
+			success: false,
+			serviceUnavailable: true,
+			message: "Newsletter sign-up is temporarily unavailable because email delivery is not configured or the sender could not accept the message. Your address was not saved. Please try again later.",
+		}
+	}
+
+	try {
+		await newsletterRepo.createSubscriber(email)
+	} catch (error) {
+		// The email was accepted but the database write failed. Do not claim the
+		// subscription is active; log the operational mismatch for investigation.
+		console.error("[newsletter] Email accepted but subscriber record could not be saved", error)
+		return {
+			success: false,
+			serviceUnavailable: true,
+			message: "Your welcome email was accepted, but we could not finish saving the subscription. Please contact NEXORA support before signing up again.",
+		}
 	}
 
 	await track({
@@ -112,9 +138,7 @@ export async function subscribeToNewsletter(
 
 	return {
 		success: true,
-		message: welcomeEmailSent
-			? "You're subscribed! Check your inbox for a welcome email."
-			: "You're subscribed, but the welcome email could not be sent. Please try again later.",
+		message: "You're subscribed! Check your inbox for a welcome email.",
 	}
 }
 
