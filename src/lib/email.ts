@@ -14,11 +14,14 @@ export type SendEmailInput = {
 export async function sendEmail(input: SendEmailInput): Promise<{ ok: boolean; error?: string }> {
 	const provider = process.env.EMAIL_PROVIDER || "resend"
 	const apiKey = process.env.EMAIL_API_KEY
-	const from = process.env.EMAIL_FROM || "NEXORA <newsletter@nexora.ai>"
+	const from = process.env.EMAIL_FROM?.trim()
 
-	if (!apiKey) {
-		console.warn(`[email:${provider}] not sent: provider API key is not configured.`)
-		return { ok: false, error: "Email provider is not configured." }
+	if (!apiKey || !from) {
+		const missing = [!apiKey ? "EMAIL_API_KEY" : null, !from ? "EMAIL_FROM" : null]
+			.filter(Boolean)
+			.join(" and ")
+		console.warn(`[email:${provider}] not sent: ${missing} is not configured.`)
+		return { ok: false, error: `Email delivery is not configured: ${missing}.` }
 	}
 
 	try {
