@@ -1078,7 +1078,6 @@ const AUDITED_TOOL_PROFILE_UPDATES: Record<string, {
   }
 };
 for (const tool of TOOLS) {
-  const pricingAudit = TOOL_PRICING_AUDIT[tool.slug]
   const update = AUDITED_TOOL_PROFILE_UPDATES[tool.slug];
   if (update) {
     tool.description = update.description;
@@ -2835,6 +2834,7 @@ console.log("  ✓ Tool categories:", TOOL_CATEGORY_NAMES.length);
 const toolMap = new Map<string, string>(); // slug → id
 let toolsCreated = 0;
 for (const tool of TOOLS) {
+  const pricingAudit = TOOL_PRICING_AUDIT[tool.slug]
 const categoryId = toolCategoryMap.get(tool.toolCategoryName);
 if (!categoryId) {
 throw new Error("[SEED] Missing tool category: " + tool.toolCategoryName);
