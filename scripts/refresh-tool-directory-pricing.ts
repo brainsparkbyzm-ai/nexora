@@ -16,7 +16,7 @@ const prisma = new PrismaClient({ adapter: new PrismaNeon({ connectionString }) 
 async function main() {
   const live = await prisma.tool.findMany({
     select: {
-      id: true, slug: true, name: true, pricing: true, pricingSourceUrl: true, pricingCheckedAt: true,
+      id: true, slug: true, name: true, description: true, pricing: true, pricingSourceUrl: true, pricingCheckedAt: true,
       review: { select: { id: true } },
       _count: { select: { relatedArticles: true, comparisonsA: true, comparisonsB: true, winners: true, affiliateClicks: true } },
     },
@@ -34,7 +34,7 @@ async function main() {
     const entry = TOOL_PRICING_AUDIT[item.slug]!
     const changed = item.pricing !== entry.pricing || item.pricingSourceUrl !== entry.sourceUrl ||
       !item.pricingCheckedAt || item.pricingCheckedAt.getTime() !== TOOL_PRICING_AUDIT_DATE.getTime() ||
-      (entry.name && entry.name !== item.name)
+      (entry.name && entry.name !== item.name) || (entry.description && entry.description !== item.description)
     console.log(JSON.stringify({
       slug: item.slug, name: entry.name ?? item.name, pricing: entry.pricing,
       sourceUrl: entry.sourceUrl, changed, action: changed ? (apply ? "updated" : "would-update") : "unchanged",
@@ -44,6 +44,7 @@ async function main() {
         where: { id: item.id },
         data: {
           ...(entry.name ? { name: entry.name } : {}),
+          ...(entry.description ? { description: entry.description } : {}),
           pricing: entry.pricing,
           pricingSourceUrl: entry.sourceUrl,
           pricingCheckedAt: TOOL_PRICING_AUDIT_DATE,
