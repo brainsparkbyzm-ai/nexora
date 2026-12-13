@@ -7,6 +7,7 @@ on:
     paths:
       - .github/workflows/production-content-publish.yml
       - scripts/refresh-audit-articles.ts
+      - scripts/refresh-ai-workflows-article.ts
       - scripts/refresh-audit-tool-profiles.ts
       - scripts/refresh-remaining-tool-directory.ts
       - scripts/refresh-author-profile.ts
@@ -34,6 +35,7 @@ on:
           - "refresh-priority"
           - "refresh-audit"
           - "refresh-audit-dry-run"
+          - "refresh-workflows-article"
 
 permissions:
   contents: read
@@ -47,6 +49,7 @@ jobs:
     if: >-
       (github.event_name == 'push' && contains(github.event.head_commit.message, '[NEXORA_AUTHOR_PROFILE_UPDATE]'))
       || (github.event_name == 'push' && contains(github.event.head_commit.message, '[NEXORA_AUDIT_REFRESH]'))
+      || (github.event_name == 'push' && contains(github.event.head_commit.message, '[NEXORA_WORKFLOWS_ARTICLE_REFRESH]'))
       || (github.event_name == 'push' && contains(github.event.head_commit.message, '[NEXORA_REMAINING_TOOLS]'))
       || (github.event_name == 'workflow_dispatch' && inputs.confirm_production_write == 'YES')
     runs-on: ubuntu-latest
@@ -212,6 +215,15 @@ jobs:
           EXPECTED_DATABASE_HOST: ep-soft-night-axzqf4t8-pooler.c-4.us-east-2.aws.neon.tech
           NEXORA_TOOL_PRICING_REFRESH_CONFIRM: "YES"
         run: npm run refresh:tool-directory-pricing -- --apply
+
+
+      - name: Apply the single approved AI workflows article refresh
+        if: inputs.publish_mode == 'refresh-workflows-article' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[NEXORA_WORKFLOWS_ARTICLE_REFRESH]'))
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          EXPECTED_DATABASE_HOST: ep-soft-night-axzqf4t8-pooler.c-4.us-east-2.aws.neon.tech
+          NEXORA_WORKFLOWS_ARTICLE_REFRESH_CONFIRM: "YES"
+        run: npm run refresh:ai-workflows-article -- --apply
 
       - name: Upload the pre-update and post-run refresh backups
         if: always()
