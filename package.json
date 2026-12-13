@@ -31,7 +31,8 @@
 		"audit:tool-directory": "tsx scripts/audit-tool-directory.ts",
 		"refresh:remaining-tools": "tsx scripts/refresh-remaining-tool-directory.ts",
 		"refresh:author-profile": "tsx scripts/refresh-author-profile.ts",
-		"refresh:tool-directory-pricing": "tsx scripts/refresh-tool-directory-pricing.ts"
+		"refresh:tool-directory-pricing": "tsx scripts/refresh-tool-directory-pricing.ts",
+		"refresh:ai-workflows-article": "tsx scripts/refresh-ai-workflows-article.ts"
 	},
 	"dependencies": {
 		"@aws-sdk/client-s3": "3.1179.0",
