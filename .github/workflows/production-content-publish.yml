@@ -52,6 +52,7 @@ jobs:
       (github.event_name == 'push' && contains(github.event.head_commit.message, '[NEXORA_AUTHOR_PROFILE_UPDATE]'))
       || (github.event_name == 'push' && contains(github.event.head_commit.message, '[NEXORA_AUDIT_REFRESH]'))
       || (github.event_name == 'push' && contains(github.event.head_commit.message, '[NEXORA_WORKFLOWS_ARTICLE_REFRESH]'))
+      || (github.event_name == 'push' && contains(github.event.head_commit.message, '[NEXORA_AI_AGENT_ARTICLE_REFRESH]'))
       || (github.event_name == 'push' && contains(github.event.head_commit.message, '[NEXORA_REMAINING_TOOLS]'))
       || (github.event_name == 'workflow_dispatch' && inputs.confirm_production_write == 'YES')
     runs-on: ubuntu-latest
@@ -228,7 +229,7 @@ jobs:
         run: npm run refresh:ai-workflows-article -- --apply
 
       - name: Apply the single approved AI agent beginner article refresh
-        if: inputs.publish_mode == 'refresh-ai-agent-article'
+        if: inputs.publish_mode == 'refresh-ai-agent-article' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[NEXORA_AI_AGENT_ARTICLE_REFRESH]'))
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           EXPECTED_DATABASE_HOST: ep-soft-night-axzqf4t8-pooler.c-4.us-east-2.aws.neon.tech
