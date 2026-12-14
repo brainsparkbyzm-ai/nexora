@@ -48,7 +48,7 @@ const articleSeoTitles: Record<string, string> = {
 	"ai-productivity-in-2026-how-to-get-more-done-with-less-work": "AI Productivity: Get More Done in 2026",
 	"ai-productivity-mistakes-that-are-actually-making-you-slower": "AI Productivity Mistakes to Avoid",
 	"ai-roi-how-to-measure-whether-your-ai-investment-is-paying-off": "AI ROI: Measure the Value of AI",
-	"ai-tools-for-small-businesses-the-15-tools-worth-paying-for": "AI Tools for Business: 15 Small-Business Picks",
+	"ai-tools-for-small-businesses-the-15-tools-worth-paying-for": "15 AI Tools for Small Businesses: Practical Buying Guide",
 	"ai-workflow-automation-a-practical-framework-that-actually-works": "AI Workflow Automation: A Practical Guide",
 	"best-ai-agents-in-2026-10-systems-worth-trying-right-now": "10 Best AI Agents to Try in 2026",
 	"chatgpt-review-2026-is-chatgpt-still-worth-paying-for": "ChatGPT Review 2026: Is It Worth It?",
