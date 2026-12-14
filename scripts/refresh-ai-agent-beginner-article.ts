@@ -49,7 +49,7 @@ async function main() {
   if (apply && !confirmed) throw new Error("Refusing to write without explicit workflow confirmation.")
 
   const words = countWords(contentHtml)
-  const headingCount = (contentHtml.match(/<h2\\b/g) ?? []).length
+  const headingCount = (contentHtml.match(/<h2\b/g) ?? []).length
   const requiredSections = [
     "what-an-agent-is", "step-1-choose-one-workflow", "step-2-map-the-process",
     "step-3-select-model-and-platform", "step-4-write-instructions",
@@ -58,7 +58,7 @@ async function main() {
     "example-first-agent", "common-mistakes", "frequently-asked-questions",
   ]
   const missing = requiredSections.filter((id) => !contentHtml.includes('id="' + id + '"'))
-  if (words < 1_200 || headingCount < 10 || missing.length || /<script\\b|javascript:/i.test(contentHtml)) {
+  if (words < 1_200 || headingCount < 10 || missing.length || /<script\b|javascript:/i.test(contentHtml)) {
     throw new Error("Editorial validation failed: expected 1,200+ words, 10+ sections and safe markup.")
   }
 
@@ -102,7 +102,7 @@ async function main() {
       createdAt: new Date().toISOString(),
       purpose: "Pre-update snapshot of the single AI agent beginner article and editorial relationships.",
       record: current,
-    }, null, 2) + "\\n",
+    }, null, 2) + "\n",
     { encoding: "utf8", flag: "wx" },
   )
   console.log("Single-article backup saved:", backupPath)
