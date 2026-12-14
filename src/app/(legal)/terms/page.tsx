@@ -3,11 +3,12 @@ import Link from "next/link"
 import { buildMetadata } from "@/lib/seo"
 
 export const metadata: Metadata = {
-	title: "Terms of Service",
-	description:
-		"Terms governing access to and use of the NEXORA website, content, tools, and services.",
-	path: "/terms",
-}),
+	...buildMetadata({
+		title: "Terms of Service",
+		description:
+			"Terms governing access to and use of the NEXORA website, content, tools, and services.",
+		path: "/terms",
+	}),
 	robots: { index: false, follow: true },
 }
 
