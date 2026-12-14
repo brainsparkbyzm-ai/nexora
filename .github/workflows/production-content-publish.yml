@@ -109,3 +109,137 @@ jobs:
           path: backups/*.json
           if-no-files-found: error
           retention-days: 90
+
+      - name: Create the additive shared rate-limit table
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          EXPECTED_DATABASE_HOST: ep-soft-night-axzqf4t8-pooler.c-4.us-east-2.aws.neon.tech
+        run: |
+          node <<'NODE'
+          const value = process.env.DATABASE_URL;
+          const expected = process.env.EXPECTED_DATABASE_HOST;
+          if (!value) throw new Error("DATABASE_URL is missing; no schema changes were made.");
+          const actual = new URL(value).hostname.toLowerCase();
+          if (actual !== expected.toLowerCase()) throw new Error("Unexpected production database host; no schema changes were made.");
+          NODE
+          npx prisma db execute --file prisma/migrations/20261209000000_rate_limit_bucket/migration.sql
+          npx prisma db execute --file prisma/migrations/20261211000000_nullable_review_rating/migration.sql
+          npx prisma db execute --file prisma/migrations/20261212000000_tool_pricing_provenance/migration.sql
+
+      - name: Insert only missing published articles
+        if: >-
+          (github.event_name == 'push' && contains(github.event.head_commit.message, '[NEXORA_AUTHOR_PROFILE_UPDATE]'))
+          || inputs.publish_mode == 'both'
+          || inputs.publish_mode == 'new-articles'
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          NEXT_PUBLIC_SITE_URL: https://www.nexorahub.space
+          NEXORA_SAFE_CONTENT_ONLY: "1"
+        run: npm run seed
+
+      - name: Refresh up to ten approved priority articles
+        if: inputs.publish_mode == 'both' || inputs.publish_mode == 'refresh-priority'
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          NEXORA_PRIORITY_ARTICLE_REFRESH_CONFIRM: "YES"
+        run: npm run refresh:priority-articles -- --apply
+
+      - name: Dry-run the four audit-targeted articles
+        if: inputs.publish_mode == 'refresh-audit-dry-run' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[NEXORA_AUDIT_REFRESH]'))
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: npm run refresh:audit-articles
+
+      - name: Dry-run tool pricing provenance refresh
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[NEXORA_AUDIT_REFRESH]')
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          EXPECTED_DATABASE_HOST: ep-soft-night-axzqf4t8-pooler.c-4.us-east-2.aws.neon.tech
+        run: npm run refresh:tool-directory-pricing
+
+      - name: Dry-run the seven verified tool profiles
+        if: inputs.publish_mode == 'refresh-audit-dry-run' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[NEXORA_AUDIT_REFRESH]'))
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: npm run refresh:audit-tool-profiles
+
+      - name: Print the current live tool directory for editorial audit
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[NEXORA_AUDIT_REFRESH]')
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          EXPECTED_DATABASE_HOST: ep-soft-night-axzqf4t8-pooler.c-4.us-east-2.aws.neon.tech
+        run: npm run audit:tool-directory
+
+      - name: Apply the four audit-targeted article updates
+        if: inputs.publish_mode == 'refresh-audit' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[NEXORA_AUDIT_REFRESH]'))
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          NEXORA_AUDIT_ARTICLE_REFRESH_CONFIRM: "YES"
+        run: npm run refresh:audit-articles -- --apply
+
+      - name: Apply the verified tool profile and review updates
+        if: inputs.publish_mode == 'refresh-audit' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[NEXORA_AUDIT_REFRESH]'))
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          NEXORA_AUDIT_TOOL_REFRESH_CONFIRM: "YES"
+        run: npm run refresh:audit-tool-profiles -- --apply
+
+      - name: Dry-run the remaining 42 live tool profiles
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[NEXORA_REMAINING_TOOLS]')
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: npm run refresh:remaining-tools
+
+      - name: Apply the remaining 42 source-led tool profile updates
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[NEXORA_REMAINING_TOOLS]')
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          NEXORA_REMAINING_TOOL_REFRESH_CONFIRM: "YES"
+        run: npm run refresh:remaining-tools -- --apply
+
+      - name: Dry-run the verified organization author profile migration
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[NEXORA_AUTHOR_PROFILE_UPDATE]')
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: npm run refresh:author-profile
+
+      - name: Reassign article bylines to the verified NEXORA Editorial Team
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[NEXORA_AUTHOR_PROFILE_UPDATE]')
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          NEXORA_AUTHOR_PROFILE_CONFIRM: "YES"
+        run: npm run refresh:author-profile -- --apply
+
+      - name: Apply tool pricing provenance refresh
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[NEXORA_AUDIT_REFRESH]')
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          EXPECTED_DATABASE_HOST: ep-soft-night-axzqf4t8-pooler.c-4.us-east-2.aws.neon.tech
+          NEXORA_TOOL_PRICING_REFRESH_CONFIRM: "YES"
+        run: npm run refresh:tool-directory-pricing -- --apply
+
+
+      - name: Apply the single approved AI workflows article refresh
+        if: inputs.publish_mode == 'refresh-workflows-article' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[NEXORA_WORKFLOWS_ARTICLE_REFRESH]'))
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          EXPECTED_DATABASE_HOST: ep-soft-night-axzqf4t8-pooler.c-4.us-east-2.aws.neon.tech
+          NEXORA_WORKFLOWS_ARTICLE_REFRESH_CONFIRM: "YES"
+        run: npm run refresh:ai-workflows-article -- --apply
+
+      - name: Apply the single approved AI agent beginner article refresh
+        if: inputs.publish_mode == 'refresh-ai-agent-article'
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          EXPECTED_DATABASE_HOST: ep-soft-night-axzqf4t8-pooler.c-4.us-east-2.aws.neon.tech
+          NEXORA_AI_AGENT_ARTICLE_REFRESH_CONFIRM: "YES"
+        run: npm run refresh:ai-agent-article -- --apply
+
+      - name: Upload the pre-update and post-run refresh backups
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nexora-content-publish-audit-backups
+          path: backups/*.json
+          if-no-files-found: warn
+          retention-days: 90
