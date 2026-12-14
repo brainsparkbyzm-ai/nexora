@@ -146,6 +146,11 @@ const nextConfig = {
 			{ source: "/articles/zapier-vs-make-vs-n8n-which-automation-platform-is-best", destination: "/articles/zapier-vs-make-vs-n8n", permanent: true },
 			{ source: "/articles/claude-review-2026-is-it-better-than-chatgpt", destination: "/articles/claude-review-2026-better-than-chatgpt", permanent: true },
 			{ source: "/articles/measure-ai-productivity-roi", destination: "/articles/ai-roi-how-to-measure-whether-your-ai-investment-is-paying-off", permanent: true },
+			// Legacy byline URLs now resolve to the single verified editorial-team profile.
+			{ source: "/authors/elena-cho", destination: "/authors/nexora-editorial-team", permanent: true },
+			{ source: "/authors/marcus-webb", destination: "/authors/nexora-editorial-team", permanent: true },
+			// The premium alias is the same Zapier tool profile and should not be a separate URL.
+			{ source: "/tools/zapier-premium", destination: "/tools/zapier", permanent: true },
 			{ source: "/post", destination: "/articles", permanent: true },
 			{ source: "/ai-agents", destination: "/ai-assistants", permanent: true },
 			{ source: "/ai-tools", destination: "/tools", permanent: true },
