@@ -2,12 +2,15 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { buildMetadata } from "@/lib/seo"
 
-export const metadata: Metadata = buildMetadata({
-	title: "Terms of Service",
-	description:
-		"Terms governing access to and use of the NEXORA website, content, tools, and services.",
-	path: "/terms",
-})
+export const metadata: Metadata = {
+	...buildMetadata({
+		title: "Terms of Service",
+		description:
+			"Terms governing access to and use of the NEXORA website, content, tools, and services.",
+		path: "/terms",
+	}),
+	robots: { index: false, follow: true },
+}
 
 export default function TermsPage() {
 	return (

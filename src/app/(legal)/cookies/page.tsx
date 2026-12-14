@@ -2,11 +2,14 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { buildMetadata } from "@/lib/seo"
 
-export const metadata: Metadata = buildMetadata({
-	title: "Cookie Policy",
-	description: "How NEXORA uses cookies and similar technologies for functionality, analytics, and advertising.",
-	path: "/cookies",
-})
+export const metadata: Metadata = {
+	...buildMetadata({
+		title: "Cookie Policy",
+		description: "How NEXORA uses cookies and similar technologies for functionality, analytics, and advertising.",
+		path: "/cookies",
+	}),
+	robots: { index: false, follow: true },
+}
 
 export default function CookiePolicyPage() {
 	return (
