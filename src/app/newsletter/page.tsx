@@ -3,10 +3,11 @@ import { NewsletterForm } from "@/components/forms/NewsletterForm"
 import { buildMetadata } from "@/lib/seo"
 
 export const metadata: Metadata = {
-	title: "AI Newsletter: The NEXORA Weekly Briefing",
-	description: "Subscribe to a practical weekly AI newsletter covering AI agents, automation tools, software updates and workflows worth your attention.",
-	path: "/newsletter",
-}),
+	...buildMetadata({
+		title: "AI Newsletter: The NEXORA Weekly Briefing",
+		description: "Subscribe to a practical weekly AI newsletter covering AI agents, automation tools, software updates and workflows worth your attention.",
+		path: "/newsletter",
+	}),
 	robots: { index: false, follow: true },
 }
 
