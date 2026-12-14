@@ -9,6 +9,7 @@ on:
       - scripts/refresh-audit-articles.ts
       - scripts/refresh-ai-workflows-article.ts
       - scripts/refresh-ai-agent-beginner-article.ts
+      - scripts/refresh-small-business-automation-articles.ts
       - scripts/refresh-audit-tool-profiles.ts
       - scripts/refresh-remaining-tool-directory.ts
       - scripts/refresh-author-profile.ts
@@ -38,6 +39,7 @@ on:
           - "refresh-audit-dry-run"
           - "refresh-workflows-article"
           - "refresh-ai-agent-article"
+          - "refresh-small-business-automation-articles"
 
 permissions:
   contents: read
@@ -53,6 +55,7 @@ jobs:
       || (github.event_name == 'push' && contains(github.event.head_commit.message, '[NEXORA_AUDIT_REFRESH]'))
       || (github.event_name == 'push' && contains(github.event.head_commit.message, '[NEXORA_WORKFLOWS_ARTICLE_REFRESH]'))
       || (github.event_name == 'push' && contains(github.event.head_commit.message, '[NEXORA_AI_AGENT_ARTICLE_REFRESH]'))
+      || (github.event_name == 'push' && contains(github.event.head_commit.message, '[NEXORA_SMALL_BUSINESS_AUTOMATION_REFRESH]'))
       || (github.event_name == 'push' && contains(github.event.head_commit.message, '[NEXORA_REMAINING_TOOLS]'))
       || (github.event_name == 'workflow_dispatch' && inputs.confirm_production_write == 'YES')
     runs-on: ubuntu-latest
@@ -235,6 +238,14 @@ jobs:
           EXPECTED_DATABASE_HOST: ep-soft-night-axzqf4t8-pooler.c-4.us-east-2.aws.neon.tech
           NEXORA_AI_AGENT_ARTICLE_REFRESH_CONFIRM: "YES"
         run: npm run refresh:ai-agent-article -- --apply
+
+      - name: Apply the two approved small-business automation articles refresh
+        if: inputs.publish_mode == 'refresh-small-business-automation-articles' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[NEXORA_SMALL_BUSINESS_AUTOMATION_REFRESH]'))
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          EXPECTED_DATABASE_HOST: ep-soft-night-axzqf4t8-pooler.c-4.us-east-2.aws.neon.tech
+          NEXORA_SMALL_BUSINESS_AUTOMATION_CONFIRM: "YES"
+        run: npm run refresh:small-business-automation-articles -- --apply
 
       - name: Upload the pre-update and post-run refresh backups
         if: always()
