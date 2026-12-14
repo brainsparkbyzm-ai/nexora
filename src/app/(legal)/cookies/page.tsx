@@ -3,10 +3,11 @@ import Link from "next/link"
 import { buildMetadata } from "@/lib/seo"
 
 export const metadata: Metadata = {
-	title: "Cookie Policy",
-	description: "How NEXORA uses cookies and similar technologies for functionality, analytics, and advertising.",
-	path: "/cookies",
-}),
+	...buildMetadata({
+		title: "Cookie Policy",
+		description: "How NEXORA uses cookies and similar technologies for functionality, analytics, and advertising.",
+		path: "/cookies",
+	}),
 	robots: { index: false, follow: true },
 }
 
