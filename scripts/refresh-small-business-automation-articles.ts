@@ -30,8 +30,8 @@ async function main() {
   if (new Set(slugs).size !== updates.length) throw new Error("Duplicate article slug in approved batch.")
   for (const item of updates) {
     const words = countWords(item.content)
-    const h2 = (item.content.match(/<h2\\b/g) ?? []).length
-    if (words < 1_200 || h2 < 10 || /<script\\b|javascript:/i.test(item.content)) {
+    const h2 = (item.content.match(/<h2\b/g) ?? []).length
+    if (words < 1_200 || h2 < 10 || /<script\b|javascript:/i.test(item.content)) {
       throw new Error("Editorial validation failed for " + item.slug + ". No writes performed.")
     }
   }
@@ -76,7 +76,7 @@ async function main() {
     createdAt: new Date().toISOString(),
     purpose: "Pre-update snapshot for the two small-business automation articles.",
     records: changed.map((item) => bySlug.get(item.slug)),
-  }, null, 2) + "\\n", { encoding: "utf8", flag: "wx" })
+  }, null, 2) + "\n", { encoding: "utf8", flag: "wx" })
   console.log("Two-article backup saved:", backupPath)
 
   await prisma.$transaction(async (tx) => {
