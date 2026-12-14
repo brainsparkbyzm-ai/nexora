@@ -227,6 +227,14 @@ jobs:
           NEXORA_WORKFLOWS_ARTICLE_REFRESH_CONFIRM: "YES"
         run: npm run refresh:ai-workflows-article -- --apply
 
+      - name: Apply the single approved AI agent beginner article refresh
+        if: inputs.publish_mode == 'refresh-ai-agent-article'
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          EXPECTED_DATABASE_HOST: ep-soft-night-axzqf4t8-pooler.c-4.us-east-2.aws.neon.tech
+          NEXORA_AI_AGENT_ARTICLE_REFRESH_CONFIRM: "YES"
+        run: npm run refresh:ai-agent-article -- --apply
+
       - name: Upload the pre-update and post-run refresh backups
         if: always()
         uses: actions/upload-artifact@v4
@@ -236,10 +244,8 @@ jobs:
           if-no-files-found: warn
           retention-days: 90
 
-      - name: Apply the single approved AI agent beginner article refresh
-        if: inputs.publish_mode == 'refresh-ai-agent-article'
         env:
-          DATABASE_URL: \${{ secrets.DATABASE_URL }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
           EXPECTED_DATABASE_HOST: ep-soft-night-axzqf4t8-pooler.c-4.us-east-2.aws.neon.tech
           NEXORA_AI_AGENT_ARTICLE_REFRESH_CONFIRM: "YES"
         run: npm run refresh:ai-agent-article -- --apply
