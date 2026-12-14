@@ -33,7 +33,8 @@
 		"refresh:author-profile": "tsx scripts/refresh-author-profile.ts",
 		"refresh:tool-directory-pricing": "tsx scripts/refresh-tool-directory-pricing.ts",
 		"refresh:ai-workflows-article": "tsx scripts/refresh-ai-workflows-article.ts",
-		"refresh:ai-agent-article": "tsx scripts/refresh-ai-agent-beginner-article.ts"
+		"refresh:ai-agent-article": "tsx scripts/refresh-ai-agent-beginner-article.ts",
+		"refresh:small-business-automation-articles": "tsx scripts/refresh-small-business-automation-articles.ts"
 	},
 	"dependencies": {
 		"@aws-sdk/client-s3": "3.1179.0",
