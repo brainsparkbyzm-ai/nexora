@@ -7,4 +7,6 @@ export const canonicalArticleRedirectSlugs: string[] = [
 	"ai-agents-explained-what-they-are-how-they-work-and-what-they-can-do",
 	"how-to-write-better-ai-prompts-the-complete-beginner-s-guide",
 	"midjourney-review-2026-is-it-still-the-best-ai-image-generator",
+	"how-to-start-an-ai-side-hustle-in-2026-a-practical-roadmap",
+	"how-to-build-an-ai-workflow-from-scratch",
 ]
