@@ -3,12 +3,15 @@ import Link from "next/link"
 import { buildMetadata } from "@/lib/seo"
 import { siteConfig } from "@/config/site"
 
-export const metadata: Metadata = buildMetadata({
-	title: "Contact NEXORA",
-	description:
-		"Contact the NEXORA team for editorial feedback, corrections, partnerships, and general inquiries.",
-	path: "/contact",
-})
+export const metadata: Metadata = {
+	...buildMetadata({
+		title: "Contact NEXORA",
+		description:
+			"Contact the NEXORA team for editorial feedback, corrections, partnerships, and general inquiries.",
+		path: "/contact",
+	}),
+	robots: { index: false, follow: true },
+}
 
 export default function ContactPage() {
 	return (
