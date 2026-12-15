@@ -149,6 +149,8 @@ const nextConfig = {
 			{ source: "/articles/ai-agents-explained-what-they-are-how-they-work-and-what-they-can-do", destination: "/articles/ai-agents-explained-2026", permanent: true },
 			{ source: "/articles/how-to-write-better-ai-prompts-the-complete-beginner-s-guide", destination: "/articles/how-to-write-better-ai-prompts", permanent: true },
 			{ source: "/articles/midjourney-review-2026-is-it-still-the-best-ai-image-generator", destination: "/articles/midjourney-review-2026", permanent: true },
+			{ source: "/articles/how-to-start-an-ai-side-hustle-in-2026-a-practical-roadmap", destination: "/articles/ai-side-hustle-guide-2026", permanent: true },
+			{ source: "/articles/how-to-build-an-ai-workflow-from-scratch", destination: "/articles/build-ai-workflow-from-scratch", permanent: true },
 			// Legacy byline URLs now resolve to the single verified editorial-team profile.
 			{ source: "/authors/elena-cho", destination: "/authors/nexora-editorial-team", permanent: true },
 			{ source: "/authors/marcus-webb", destination: "/authors/nexora-editorial-team", permanent: true },
