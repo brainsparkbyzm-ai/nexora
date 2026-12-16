@@ -12,7 +12,7 @@ export type SeoInput = {
 }
 
 function removeRepeatedSiteNameSuffix(title: string): string {
-	return title.replace(/(?:\\s*\\|\\s*NEXORA)+$/i, "").trim()
+	return title.replace(/(\s*\|\s*NEXORA)+$/i, "").trim()
 }
 
 /** Builds a Next.js Metadata object with consistent canonical/OG/Twitter tags. */
