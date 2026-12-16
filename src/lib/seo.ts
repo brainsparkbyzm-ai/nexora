@@ -11,8 +11,13 @@ export type SeoInput = {
 	noindex?: boolean
 }
 
+function removeRepeatedSiteNameSuffix(title: string): string {
+	return title.replace(/(?:\\s*\\|\\s*NEXORA)+$/i, "").trim()
+}
+
 /** Builds a Next.js Metadata object with consistent canonical/OG/Twitter tags. */
 export function buildMetadata(input: SeoInput): Metadata {
+	const pageTitle = removeRepeatedSiteNameSuffix(input.title)
 	const url = new URL(input.canonicalUrl ?? input.path, siteConfig.url)
 
 	// NEXORA uses one production canonical host: HTTPS www.
@@ -27,12 +32,12 @@ export function buildMetadata(input: SeoInput): Metadata {
 	const image = input.image ?? siteConfig.seoDefaults.defaultOgImage
 
 	return {
-		title: input.title,
+		title: pageTitle,
 		description: input.description,
 		alternates: { canonical: canonicalUrl },
 		robots: input.noindex ? { index: false, follow: false } : { index: true, follow: true },
 		openGraph: {
-			title: input.title,
+			title: pageTitle,
 			description: input.description,
 			url: canonicalUrl,
 			siteName: siteConfig.name,
@@ -42,7 +47,7 @@ export function buildMetadata(input: SeoInput): Metadata {
 		},
 		twitter: {
 			card: "summary_large_image",
-			title: input.title,
+			title: pageTitle,
 			description: input.description,
 			...(siteConfig.twitterHandle ? { site: siteConfig.twitterHandle } : {}),
 			images: image ? [image] : undefined,
