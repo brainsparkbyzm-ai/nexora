@@ -93,6 +93,7 @@ export function articleSchema(article: {
 	publishedAt?: Date | null
 	updatedAt: Date
 	authorName: string
+	authorType?: "Person" | "Organization"
 	categoryName: string
 }) {
 	return {
@@ -105,7 +106,7 @@ export function articleSchema(article: {
 		image: article.heroImage ? [article.heroImage] : undefined,
 		datePublished: article.publishedAt?.toISOString(),
 		dateModified: article.updatedAt.toISOString(),
-		author: { "@type": "Person", name: article.authorName },
+		author: { "@type": article.authorType ?? "Person", name: article.authorName },
 		publisher: {
 			"@type": "Organization",
 			name: siteConfig.name,
