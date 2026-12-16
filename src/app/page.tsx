@@ -37,6 +37,23 @@ type QuickLink = {
 	href: string
 }
 
+function takeUniqueArticles<T extends { slug: string }>(
+	articles: T[],
+	seenSlugs: Set<string>,
+	limit?: number,
+): T[] {
+	const unique: T[] = []
+
+	for (const article of articles) {
+		if (seenSlugs.has(article.slug)) continue
+		seenSlugs.add(article.slug)
+		unique.push(article)
+		if (limit !== undefined && unique.length >= limit) break
+	}
+
+	return unique
+}
+
 const quickLinks: QuickLink[] = [
 	{ label: "AI Agent Builders", href: "/ai-agent-builders" },
 	{ label: "AI Assistants", href: "/ai-assistants" },
@@ -48,7 +65,7 @@ export default async function HomePage() {
 	const sections = await getHomepageSections()
 
 	const [
-		trending,
+		trendingResult,
 		featured,
 		latestResult,
 		aiAgentsResult,
@@ -60,24 +77,31 @@ export default async function HomePage() {
 	] = await Promise.all([
 		listTrendingArticles(8),
 		getFeaturedArticle(),
-		listLatestArticles(6),
-		listArticlesForCategory("ai-assistants", 1, 3),
-		listArticlesForCategory("automation", 1, 3),
-		listArticlesForCategory("future-of-work", 1, 3),
-		listArticlesForCategory("business-ai", 1, 3),
-		listArticlesForCategory("ai-writing", 1, 3),
+		listLatestArticles(18),
+		listArticlesForCategory("ai-assistants", 1, 9),
+		listArticlesForCategory("automation", 1, 9),
+		listArticlesForCategory("future-of-work", 1, 9),
+		listArticlesForCategory("business-ai", 1, 9),
+		listArticlesForCategory("ai-writing", 1, 9),
 		listToolsDirectory({
 			featuredOnly: true,
 			pageSize: 6,
 		}),
 	])
 
-	const latest = latestResult
-	const aiAgents = aiAgentsResult.items
-	const automation = automationResult.items
-	const productivity = productivityResult.items
-	const businessAI = businessAIResult.items
-	const guides = guidesResult.items
+	// A guide should appear only once across the homepage's article sections.
+	// Keep the featured story first, then curated highlights, then newest and
+	// category-specific articles so each section still has enough candidates.
+	const seenArticleSlugs = new Set<string>(
+		featured ? [featured.slug] : [],
+	)
+	const trending = takeUniqueArticles(trendingResult, seenArticleSlugs, 8)
+	const latest = takeUniqueArticles(latestResult, seenArticleSlugs, 6)
+	const aiAgents = takeUniqueArticles(aiAgentsResult.items, seenArticleSlugs, 3)
+	const automation = takeUniqueArticles(automationResult.items, seenArticleSlugs, 3)
+	const productivity = takeUniqueArticles(productivityResult.items, seenArticleSlugs, 3)
+	const businessAI = takeUniqueArticles(businessAIResult.items, seenArticleSlugs, 3)
+	const guides = takeUniqueArticles(guidesResult.items, seenArticleSlugs, 3)
 
 	const enabled = new Set(
 		sections
@@ -170,10 +194,10 @@ export default async function HomePage() {
 									</Link>
 
 									<Link
-										href="/ai-writing"
+										href="/articles"
 										className="nexora-button nexora-glass group rounded-pill border border-nexora-blue/20 px-6 py-3 text-small font-semibold text-nexora-text transition-all duration-smooth hover:-translate-y-0.5 hover:border-nexora-turquoise/50 hover:text-nexora-vanilla"
 									>
-										Latest Research
+										Explore Latest Guides
 									</Link>
 								</div>
 
@@ -255,8 +279,8 @@ export default async function HomePage() {
 				{enabled.has("trending") && trending.length > 0 ? (
 					<section className="nexora-section mx-auto w-full max-w-content px-4 animate-fade-up">
 						<SectionHeader
-							title="Trending Now"
-							href="/search?sort=trending"
+							title="Editor's Picks"
+							href="/articles"
 						/>
 
 						<div className="nexora-card nexora-3d overflow-hidden rounded-card border border-white/5 p-2">
@@ -287,7 +311,7 @@ export default async function HomePage() {
 					<section className="nexora-section mx-auto w-full max-w-content px-4 animate-fade-up">
 						<SectionHeader
 							title="Latest Articles"
-							href="/search?sort=newest"
+							href="/articles"
 						/>
 
 						<div className="nexora-article-card">
