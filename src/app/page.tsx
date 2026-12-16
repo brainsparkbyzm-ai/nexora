@@ -37,6 +37,10 @@ type QuickLink = {
 	href: string
 }
 
+type PriorityGuideLink = QuickLink & {
+	articleSlug?: string
+}
+
 function takeUniqueArticles<T extends { slug: string }>(
 	articles: T[],
 	seenSlugs: Set<string>,
@@ -59,6 +63,18 @@ const quickLinks: QuickLink[] = [
 	{ label: "AI Assistants", href: "/ai-assistants" },
 	{ label: "Automation", href: "/automation" },
 	{ label: "AI Tools", href: "/tools" },
+]
+
+const priorityGuideLinks: PriorityGuideLink[] = [
+	{ articleSlug: "ai-automation-small-business", label: "AI automation ideas for small businesses", href: "/articles/ai-automation-small-business" },
+	{ articleSlug: "small-business-ai-customer-support-workflow", label: "Build a practical AI customer support workflow", href: "/articles/small-business-ai-customer-support-workflow" },
+	{ articleSlug: "zapier-vs-make-vs-n8n", label: "Choose between Zapier, Make and n8n", href: "/articles/zapier-vs-make-vs-n8n" },
+	{ articleSlug: "evaluate-ai-tools-before-paying", label: "Use a checklist before paying for AI tools", href: "/articles/evaluate-ai-tools-before-paying" },
+	{ articleSlug: "ai-roi-how-to-measure-whether-your-ai-investment-is-paying-off", label: "Measure the productivity ROI of AI", href: "/articles/ai-roi-how-to-measure-whether-your-ai-investment-is-paying-off" },
+	{ articleSlug: "build-ai-workflow-from-scratch", label: "Build an AI workflow step by step", href: "/articles/build-ai-workflow-from-scratch" },
+	{ label: "Compare AI tools side by side", href: "/compare" },
+	{ articleSlug: "n8n-first-workflow-beginners", label: "Build your first n8n workflow", href: "/articles/n8n-first-workflow-beginners" },
+	{ label: "Compare AI agent builder approaches", href: "/ai-agent-builders" },
 ]
 
 export default async function HomePage() {
@@ -416,51 +432,15 @@ export default async function HomePage() {
 							Explore useful AI workflows, compare software and choose tools for real business tasks with these in-depth NEXORA guides.
 						</p>
 						<ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-							<li>
-								<Link href="/articles/ai-automation-small-business" className="text-small font-semibold text-nexora-turquoise underline-offset-4 hover:underline">
-									AI automation ideas for small businesses
-								</Link>
-							</li>
-							<li>
-								<Link href="/articles/small-business-ai-customer-support-workflow" className="text-small font-semibold text-nexora-turquoise underline-offset-4 hover:underline">
-									Build a practical AI customer support workflow
-								</Link>
-							</li>
-							<li>
-								<Link href="/articles/zapier-vs-make-vs-n8n" className="text-small font-semibold text-nexora-turquoise underline-offset-4 hover:underline">
-									Choose between Zapier, Make and n8n
-								</Link>
-							</li>
-							<li>
-								<Link href="/articles/evaluate-ai-tools-before-paying" className="text-small font-semibold text-nexora-turquoise underline-offset-4 hover:underline">
-									Use a checklist before paying for AI tools
-								</Link>
-							</li>
-							<li>
-								<Link href="/articles/ai-roi-how-to-measure-whether-your-ai-investment-is-paying-off" className="text-small font-semibold text-nexora-turquoise underline-offset-4 hover:underline">
-									Measure the productivity ROI of AI
-								</Link>
-							</li>
-							<li>
-								<Link href="/articles/build-ai-workflow-from-scratch" className="text-small font-semibold text-nexora-turquoise underline-offset-4 hover:underline">
-									Build an AI workflow step by step
-								</Link>
-							</li>
-							<li>
-								<Link href="/compare" className="text-small font-semibold text-nexora-turquoise underline-offset-4 hover:underline">
-									Compare AI tools side by side
-								</Link>
-							</li>
-							<li>
-								<Link href="/articles/n8n-first-workflow-beginners" className="text-small font-semibold text-nexora-turquoise underline-offset-4 hover:underline">
-									Build your first n8n workflow
-								</Link>
-							</li>
-							<li>
-								<Link href="/ai-agent-builders" className="text-small font-semibold text-nexora-turquoise underline-offset-4 hover:underline">
-									Compare AI agent builder approaches
-								</Link>
-							</li>
+							{priorityGuideLinks
+								.filter((link) => !link.articleSlug || !seenArticleSlugs.has(link.articleSlug))
+								.map((link) => (
+									<li key={link.href}>
+										<Link href={link.href} className="text-small font-semibold text-nexora-turquoise underline-offset-4 hover:underline">
+											{link.label}
+										</Link>
+									</li>
+								))}
 						</ul>
 					</div>
 				</section>
