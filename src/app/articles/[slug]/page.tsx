@@ -166,6 +166,7 @@ export default async function ArticlePage({ params }: Props) {
 						articleSchema({
 							...article,
 							authorName: article.author.name,
+							authorType: article.author.slug === "nexora-editorial-team" ? "Organization" : "Person",
 							categoryName: article.category.name,
 						}),
 						breadcrumbSchema([

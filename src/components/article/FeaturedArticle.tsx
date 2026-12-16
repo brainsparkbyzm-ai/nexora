@@ -27,8 +27,12 @@ export function FeaturedArticle({ article }: { article: ArticleCardData }) {
 				<p className="text-body leading-relaxed text-nexora-muted">{article.excerpt}</p>
 				<div className="flex flex-wrap items-center gap-2 text-caption text-nexora-muted-2">
 					<span>{article.author.name}</span>
-					<span aria-hidden="true">&middot;</span>
-					{article.publishedAt ? <span>{formatDate(article.publishedAt)}</span> : null}
+					{article.publishedAt ? (
+						<>
+							<span aria-hidden="true">&middot;</span>
+							<span>{formatDate(article.publishedAt)}</span>
+						</>
+					) : null}
 					{article.readingTime ? (
 						<>
 							<span aria-hidden="true">&middot;</span>

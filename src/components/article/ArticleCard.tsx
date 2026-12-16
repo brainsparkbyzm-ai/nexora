@@ -31,8 +31,12 @@ export function ArticleCard({ article, priority = false }: { article: ArticleCar
 					<p className="line-clamp-2 text-small text-nexora-muted">{article.excerpt}</p>
 					<div className="mt-auto flex items-center gap-2 pt-2 text-caption text-nexora-muted-2">
 						<span>{article.author.name}</span>
-						<span aria-hidden="true">&middot;</span>
-						{article.publishedAt ? <span>{formatDate(article.publishedAt)}</span> : null}
+						{article.publishedAt ? (
+							<>
+								<span aria-hidden="true">&middot;</span>
+								<span>{formatDate(article.publishedAt)}</span>
+							</>
+						) : null}
 						{article.readingTime ? (
 							<>
 								<span aria-hidden="true">&middot;</span>

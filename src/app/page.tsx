@@ -37,6 +37,27 @@ type QuickLink = {
 	href: string
 }
 
+type PriorityGuideLink = QuickLink & {
+	articleSlug?: string
+}
+
+function takeUniqueArticles<T extends { slug: string }>(
+	articles: T[],
+	seenSlugs: Set<string>,
+	limit?: number,
+): T[] {
+	const unique: T[] = []
+
+	for (const article of articles) {
+		if (seenSlugs.has(article.slug)) continue
+		seenSlugs.add(article.slug)
+		unique.push(article)
+		if (limit !== undefined && unique.length >= limit) break
+	}
+
+	return unique
+}
+
 const quickLinks: QuickLink[] = [
 	{ label: "AI Agent Builders", href: "/ai-agent-builders" },
 	{ label: "AI Assistants", href: "/ai-assistants" },
@@ -44,11 +65,23 @@ const quickLinks: QuickLink[] = [
 	{ label: "AI Tools", href: "/tools" },
 ]
 
+const priorityGuideLinks: PriorityGuideLink[] = [
+	{ articleSlug: "ai-automation-small-business", label: "AI automation ideas for small businesses", href: "/articles/ai-automation-small-business" },
+	{ articleSlug: "small-business-ai-customer-support-workflow", label: "Build a practical AI customer support workflow", href: "/articles/small-business-ai-customer-support-workflow" },
+	{ articleSlug: "zapier-vs-make-vs-n8n", label: "Choose between Zapier, Make and n8n", href: "/articles/zapier-vs-make-vs-n8n" },
+	{ articleSlug: "evaluate-ai-tools-before-paying", label: "Use a checklist before paying for AI tools", href: "/articles/evaluate-ai-tools-before-paying" },
+	{ articleSlug: "ai-roi-how-to-measure-whether-your-ai-investment-is-paying-off", label: "Measure the productivity ROI of AI", href: "/articles/ai-roi-how-to-measure-whether-your-ai-investment-is-paying-off" },
+	{ articleSlug: "build-ai-workflow-from-scratch", label: "Build an AI workflow step by step", href: "/articles/build-ai-workflow-from-scratch" },
+	{ label: "Compare AI tools side by side", href: "/compare" },
+	{ articleSlug: "n8n-first-workflow-beginners", label: "Build your first n8n workflow", href: "/articles/n8n-first-workflow-beginners" },
+	{ label: "Compare AI agent builder approaches", href: "/ai-agent-builders" },
+]
+
 export default async function HomePage() {
 	const sections = await getHomepageSections()
 
 	const [
-		trending,
+		trendingResult,
 		featured,
 		latestResult,
 		aiAgentsResult,
@@ -60,24 +93,31 @@ export default async function HomePage() {
 	] = await Promise.all([
 		listTrendingArticles(8),
 		getFeaturedArticle(),
-		listLatestArticles(6),
-		listArticlesForCategory("ai-assistants", 1, 3),
-		listArticlesForCategory("automation", 1, 3),
-		listArticlesForCategory("future-of-work", 1, 3),
-		listArticlesForCategory("business-ai", 1, 3),
-		listArticlesForCategory("ai-writing", 1, 3),
+		listLatestArticles(18),
+		listArticlesForCategory("ai-assistants", 1, 9),
+		listArticlesForCategory("automation", 1, 9),
+		listArticlesForCategory("future-of-work", 1, 9),
+		listArticlesForCategory("business-ai", 1, 9),
+		listArticlesForCategory("ai-writing", 1, 9),
 		listToolsDirectory({
 			featuredOnly: true,
 			pageSize: 6,
 		}),
 	])
 
-	const latest = latestResult
-	const aiAgents = aiAgentsResult.items
-	const automation = automationResult.items
-	const productivity = productivityResult.items
-	const businessAI = businessAIResult.items
-	const guides = guidesResult.items
+	// A guide should appear only once across the homepage's article sections.
+	// Keep the featured story first, then curated highlights, then newest and
+	// category-specific articles so each section still has enough candidates.
+	const seenArticleSlugs = new Set<string>(
+		featured ? [featured.slug] : [],
+	)
+	const trending = takeUniqueArticles(trendingResult, seenArticleSlugs, 8)
+	const latest = takeUniqueArticles(latestResult, seenArticleSlugs, 6)
+	const aiAgents = takeUniqueArticles(aiAgentsResult.items, seenArticleSlugs, 3)
+	const automation = takeUniqueArticles(automationResult.items, seenArticleSlugs, 3)
+	const productivity = takeUniqueArticles(productivityResult.items, seenArticleSlugs, 3)
+	const businessAI = takeUniqueArticles(businessAIResult.items, seenArticleSlugs, 3)
+	const guides = takeUniqueArticles(guidesResult.items, seenArticleSlugs, 3)
 
 	const enabled = new Set(
 		sections
@@ -170,10 +210,10 @@ export default async function HomePage() {
 									</Link>
 
 									<Link
-										href="/ai-writing"
+										href="/articles"
 										className="nexora-button nexora-glass group rounded-pill border border-nexora-blue/20 px-6 py-3 text-small font-semibold text-nexora-text transition-all duration-smooth hover:-translate-y-0.5 hover:border-nexora-turquoise/50 hover:text-nexora-vanilla"
 									>
-										Latest Research
+										Explore Latest Guides
 									</Link>
 								</div>
 
@@ -255,8 +295,8 @@ export default async function HomePage() {
 				{enabled.has("trending") && trending.length > 0 ? (
 					<section className="nexora-section mx-auto w-full max-w-content px-4 animate-fade-up">
 						<SectionHeader
-							title="Trending Now"
-							href="/search?sort=trending"
+							title="Editor's Picks"
+							href="/articles"
 						/>
 
 						<div className="nexora-card nexora-3d overflow-hidden rounded-card border border-white/5 p-2">
@@ -287,7 +327,7 @@ export default async function HomePage() {
 					<section className="nexora-section mx-auto w-full max-w-content px-4 animate-fade-up">
 						<SectionHeader
 							title="Latest Articles"
-							href="/search?sort=newest"
+							href="/articles"
 						/>
 
 						<div className="nexora-article-card">
@@ -392,51 +432,15 @@ export default async function HomePage() {
 							Explore useful AI workflows, compare software and choose tools for real business tasks with these in-depth NEXORA guides.
 						</p>
 						<ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-							<li>
-								<Link href="/articles/ai-automation-small-business" className="text-small font-semibold text-nexora-turquoise underline-offset-4 hover:underline">
-									AI automation ideas for small businesses
-								</Link>
-							</li>
-							<li>
-								<Link href="/articles/small-business-ai-customer-support-workflow" className="text-small font-semibold text-nexora-turquoise underline-offset-4 hover:underline">
-									Build a practical AI customer support workflow
-								</Link>
-							</li>
-							<li>
-								<Link href="/articles/zapier-vs-make-vs-n8n" className="text-small font-semibold text-nexora-turquoise underline-offset-4 hover:underline">
-									Choose between Zapier, Make and n8n
-								</Link>
-							</li>
-							<li>
-								<Link href="/articles/evaluate-ai-tools-before-paying" className="text-small font-semibold text-nexora-turquoise underline-offset-4 hover:underline">
-									Use a checklist before paying for AI tools
-								</Link>
-							</li>
-							<li>
-								<Link href="/articles/ai-roi-how-to-measure-whether-your-ai-investment-is-paying-off" className="text-small font-semibold text-nexora-turquoise underline-offset-4 hover:underline">
-									Measure the productivity ROI of AI
-								</Link>
-							</li>
-							<li>
-								<Link href="/articles/build-ai-workflow-from-scratch" className="text-small font-semibold text-nexora-turquoise underline-offset-4 hover:underline">
-									Build an AI workflow step by step
-								</Link>
-							</li>
-							<li>
-								<Link href="/compare" className="text-small font-semibold text-nexora-turquoise underline-offset-4 hover:underline">
-									Compare AI tools side by side
-								</Link>
-							</li>
-							<li>
-								<Link href="/articles/n8n-first-workflow-beginners" className="text-small font-semibold text-nexora-turquoise underline-offset-4 hover:underline">
-									Build your first n8n workflow
-								</Link>
-							</li>
-							<li>
-								<Link href="/ai-agent-builders" className="text-small font-semibold text-nexora-turquoise underline-offset-4 hover:underline">
-									Compare AI agent builder approaches
-								</Link>
-							</li>
+							{priorityGuideLinks
+								.filter((link) => !link.articleSlug || !seenArticleSlugs.has(link.articleSlug))
+								.map((link) => (
+									<li key={link.href}>
+										<Link href={link.href} className="text-small font-semibold text-nexora-turquoise underline-offset-4 hover:underline">
+											{link.label}
+										</Link>
+									</li>
+								))}
 						</ul>
 					</div>
 				</section>
