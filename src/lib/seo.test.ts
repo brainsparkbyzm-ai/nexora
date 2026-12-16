@@ -15,6 +15,18 @@ describe("buildMetadata canonical URLs", () => {
 		)
 	})
 
+	it("removes repeated brand suffixes before the root title template", () => {
+		const metadata = buildMetadata({
+			title: "10 AI Workflows to Save Time Every Week | NEXORA | NEXORA",
+			description: "A practical workflow guide.",
+			path: "/articles/10-ai-workflows-that-can-save-you-hours-every-week",
+		})
+
+		expect(metadata.title).toBe("10 AI Workflows to Save Time Every Week")
+		expect(metadata.openGraph?.title).toBe("10 AI Workflows to Save Time Every Week")
+		expect(metadata.twitter?.title).toBe("10 AI Workflows to Save Time Every Week")
+	})
+
 	it("normalizes custom canonical hosts and strips URL credentials", () => {
 		const metadata = buildMetadata({
 			title: "Tool profile",
