@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { buildMetadata, serializeJsonLd, softwareApplicationSchema } from "./seo"
+import { articleSchema, buildMetadata, serializeJsonLd, softwareApplicationSchema } from "./seo"
 
 describe("buildMetadata canonical URLs", () => {
 	it("uses the public HTTPS www origin for generated paths", () => {
@@ -59,6 +59,25 @@ describe("serializeJsonLd", () => {
 
 		expect(serialized).toContain("\\u0026")
 		expect(serialized).toContain("\\u2028")
+	})
+})
+
+describe("articleSchema", () => {
+	it("marks the shared editorial team as an organization author", () => {
+		const schema = articleSchema({
+			title: "Example article",
+			excerpt: "A clear summary.",
+			slug: "example-article",
+			updatedAt: new Date("2026-12-16T00:00:00.000Z"),
+			authorName: "NEXORA Editorial Team",
+			authorType: "Organization",
+			categoryName: "AI",
+		})
+
+		expect(schema.author).toEqual({
+			"@type": "Organization",
+			name: "NEXORA Editorial Team",
+		})
 	})
 })
 
