@@ -2,6 +2,7 @@ import { Prisma } from "@prisma/client"
 import * as articleRepo from "@/repositories/articleRepository"
 import { computeReadingTimeMinutes, slugify } from "@/lib/utils"
 import { track } from "@/lib/analytics"
+import { notifyWebSubHub } from "@/lib/websub"
 import type { ArticleCardData } from "@/types/content"
 
 type ArticleStatus = NonNullable<
@@ -140,7 +141,7 @@ export async function createArticle(
 ) {
 	const status = input.status ?? "DRAFT"
 
-	return articleRepo.createArticle({
+	const article = await articleRepo.createArticle({
 		title: input.title,
 		slug: input.slug
 			? slugify(input.slug)
@@ -182,6 +183,12 @@ export async function createArticle(
 				}
 			: undefined,
 	})
+
+	if (article.status === "PUBLISHED") {
+		await notifyWebSubHub()
+	}
+
+	return article
 }
 
 export type UpdateArticleInput =
@@ -260,7 +267,25 @@ export async function updateArticle(
 		}
 	}
 
-	return articleRepo.updateArticle(id, data)
+	const article = await articleRepo.updateArticle(id, data)
+	const contentChanged =
+		input.title !== undefined ||
+		input.slug !== undefined ||
+		input.excerpt !== undefined ||
+		input.content !== undefined
+	const publicationStateChanged = input.status !== undefined
+
+	if (
+		article.status === "PUBLISHED" &&
+		(contentChanged || publicationStateChanged)
+	) {
+		await notifyWebSubHub()
+	} else if (publicationStateChanged && input.status !== "PUBLISHED") {
+		// Unpublishing or archiving an article also changes the public feed.
+		await notifyWebSubHub()
+	}
+
+	return article
 }
 
 export function toArticleCardData(
@@ -287,5 +312,9 @@ export function toArticleCardData(
 }
 
 export async function deleteArticle(id: string) {
-	return articleRepo.deleteArticle(id)
+	const article = await articleRepo.deleteArticle(id)
+	if (article.status === "PUBLISHED") {
+		await notifyWebSubHub()
+	}
+	return article
 }
