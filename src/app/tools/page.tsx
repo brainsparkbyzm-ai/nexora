@@ -255,6 +255,13 @@ export default async function ToolsDirectoryPage({
 										: "All Tools"
 							}
 						/>
+						<p className="text-small leading-6 text-nexora-muted" aria-live="polite">
+							{search
+								? `${result.total} matching tool profiles`
+								: categoryRecord
+									? `${result.total} profiles in the ${categoryRecord.name} category`
+									: `Browse ${result.total} AI tool profiles across ${categories.length} categories. Use the filters or search by a product name, task or workflow.`}
+						</p>
 
 						{/* TOOL GRID / EMPTY STATE */}
 
@@ -334,6 +341,37 @@ export default async function ToolsDirectoryPage({
 						<p className="mt-6 leading-7 text-nexora-muted">
 							Narrow your shortlist with our <Link href="/articles/evaluate-ai-tools-before-paying" className="font-semibold text-nexora-turquoise underline underline-offset-4">AI tool evaluation checklist</Link>, compare options in the <Link href="/compare" className="font-semibold text-nexora-turquoise underline underline-offset-4">side-by-side comparison directory</Link>, or follow the <Link href="/articles/build-ai-workflow-from-scratch" className="font-semibold text-nexora-turquoise underline underline-offset-4">step-by-step AI workflow guide</Link> before connecting software to important business data.
 						</p>
+					</section>
+				) : null}
+
+
+				{!category && !search && page === 1 ? (
+					<section className="nexora-glass rounded-card border border-nexora-border px-6 py-8 sm:px-8" aria-labelledby="tool-research-paths-heading">
+						<h2 id="tool-research-paths-heading" className="text-h2 font-semibold text-nexora-text">
+							Explore AI tools by task
+						</h2>
+						<p className="mt-4 max-w-4xl leading-7 text-nexora-muted">
+							The best option depends on the work you need to do. Start with a topic guide to understand the main approaches, then compare individual profiles for their published capabilities, limitations and pricing context before choosing a provider.
+						</p>
+						<nav className="mt-5 flex flex-wrap gap-3" aria-label="Explore AI software topics">
+							{[
+								{ label: "AI agent builders", href: "/ai-agent-builders" },
+								{ label: "AI assistants", href: "/ai-assistants" },
+								{ label: "Automation", href: "/automation" },
+								{ label: "Business AI", href: "/business-ai" },
+								{ label: "AI coding", href: "/ai-coding" },
+								{ label: "Future of work", href: "/future-of-work" },
+							].map((topic) => (
+								<Link key={topic.href} href={topic.href} className="rounded-full border border-nexora-border px-4 py-2 text-small text-nexora-muted transition-colors hover:border-nexora-turquoise/40 hover:text-nexora-turquoise">
+									{topic.label}
+								</Link>
+							))}
+						</nav>
+						<div className="mt-5 flex flex-wrap gap-5 text-small">
+							<Link href="/articles/evaluate-ai-tools-before-paying" className="font-semibold text-nexora-turquoise underline underline-offset-4">AI tool evaluation checklist</Link>
+							<Link href="/articles/build-ai-workflow-from-scratch" className="font-semibold text-nexora-turquoise underline underline-offset-4">Build an AI workflow</Link>
+							<Link href="/editorial-policy" className="font-semibold text-nexora-turquoise underline underline-offset-4">Editorial review methodology</Link>
+						</div>
 					</section>
 				) : null}
 
