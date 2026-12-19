@@ -31,18 +31,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 	const [articles, tools, comparisons, categories, authors] = await Promise.all([
 		prisma.article.findMany({
 			where: publishedArticleFilter,
-				select: { slug: true, updatedAt: true, categoryId: true, authorId: true, publishedAt: true },
+				select: { slug: true, updatedAt: true, categoryId: true, authorId: true },
 		}),
 		prisma.tool.findMany({
 			where: { slug: { not: "zapier-premium" } },
 			select: { slug: true, updatedAt: true },
+			orderBy: [{ name: "asc" }, { id: "asc" }],
 		}),
 		prisma.comparison.findMany({
 			select: { slug: true, updatedAt: true },
 		}),
 		prisma.category.findMany({
 			where: { articles: { some: publishedArticleFilter } },
-			select: { slug: true, updatedAt: true },
+			select: { id: true, slug: true, updatedAt: true },
 		}),
 		prisma.author.findMany({
 			where: { articles: { some: publishedArticleFilter } },
