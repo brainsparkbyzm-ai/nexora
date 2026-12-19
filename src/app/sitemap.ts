@@ -7,6 +7,16 @@ import { canonicalArticleRedirectSlugs } from "@/lib/articleRedirects"
 // Refresh database-backed URLs after content is seeded or published.
 export const revalidate = 300
 
+function latestDate(dates: Array<Date | null | undefined>): Date | undefined {
+	const timestamps = dates
+		.filter((date): date is Date => date instanceof Date)
+		.map((date) => date.getTime())
+
+	return timestamps.length > 0
+		? new Date(Math.max(...timestamps))
+		: undefined
+}
+
 /**
  * Include only URLs backed by real public records. Category and author
  * archives with no published articles are excluded to avoid thin/empty URLs.
@@ -21,31 +31,39 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 	const [articles, tools, comparisons, categories, authors] = await Promise.all([
 		prisma.article.findMany({
 			where: publishedArticleFilter,
-				select: { slug: true, updatedAt: true },
+				select: { slug: true, updatedAt: true, categoryId: true, authorId: true },
+			orderBy: [{ publishedAt: "desc" }, { id: "desc" }],
 		}),
 		prisma.tool.findMany({
 			where: { slug: { not: "zapier-premium" } },
 			select: { slug: true, updatedAt: true },
+			orderBy: [{ name: "asc" }, { id: "asc" }],
 		}),
 		prisma.comparison.findMany({
 			select: { slug: true, updatedAt: true },
 		}),
 		prisma.category.findMany({
 			where: { articles: { some: publishedArticleFilter } },
-			select: { slug: true, updatedAt: true },
+			select: { id: true, slug: true, updatedAt: true },
 		}),
 		prisma.author.findMany({
 			where: { articles: { some: publishedArticleFilter } },
-			select: { slug: true, updatedAt: true },
+			select: { id: true, slug: true, updatedAt: true },
 		}),
 	])
 
+	const latestArticleUpdate = latestDate(articles.map((article) => article.updatedAt))
+	const latestToolUpdate = latestDate(tools.map((tool) => tool.updatedAt))
+	const latestComparisonUpdate = latestDate(comparisons.map((comparison) => comparison.updatedAt))
+	const latestDirectoryArticleUpdate = latestDate(articles.slice(0, 24).map((article) => article.updatedAt))
+	const latestDirectoryToolUpdate = latestDate(tools.slice(0, 24).map((tool) => tool.updatedAt))
+
 	const staticRoutes: MetadataRoute.Sitemap = [
-		{ url: siteConfig.url, changeFrequency: "daily", priority: 1 },
-		{ url: new URL("/tools", siteConfig.url).toString(), changeFrequency: "daily", priority: 0.8 },
-		{ url: new URL("/compare", siteConfig.url).toString(), changeFrequency: "weekly", priority: 0.7 },
+		{ url: siteConfig.url, lastModified: latestDate([latestArticleUpdate, latestToolUpdate, latestComparisonUpdate]), changeFrequency: "daily", priority: 1 },
+		{ url: new URL("/tools", siteConfig.url).toString(), lastModified: latestDirectoryToolUpdate, changeFrequency: "daily", priority: 0.8 },
+		{ url: new URL("/compare", siteConfig.url).toString(), lastModified: latestComparisonUpdate, changeFrequency: "weekly", priority: 0.7 },
 		{ url: new URL("/ai-agent-builders", siteConfig.url).toString(), changeFrequency: "weekly", priority: 0.85 },
-		{ url: new URL("/articles", siteConfig.url).toString(), changeFrequency: "daily", priority: 0.8 },
+		{ url: new URL("/articles", siteConfig.url).toString(), lastModified: latestDirectoryArticleUpdate, changeFrequency: "daily", priority: 0.8 },
 		{ url: new URL("/about", siteConfig.url).toString(), changeFrequency: "yearly", priority: 0.3 },
 		{ url: new URL("/affiliate-disclosure", siteConfig.url).toString(), changeFrequency: "yearly", priority: 0.2 },
 		{ url: new URL("/editorial-policy", siteConfig.url).toString(), changeFrequency: "yearly", priority: 0.2 },
@@ -66,7 +84,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 		.filter((category) => !legacyRedirectCategorySlugs.has(category.slug))
 		.map((category) => ({
 		url: new URL(`/${category.slug}`, siteConfig.url).toString(),
-		lastModified: category.updatedAt,
+		lastModified: latestDate([
+			category.updatedAt,
+			...articles
+				.filter((article) => article.categoryId === category.id)
+				.slice(0, 12)
+				.map((article) => article.updatedAt),
+		]),
 		changeFrequency: "weekly",
 		priority: 0.7,
 	}))
@@ -97,7 +121,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
 	const authorRoutes: MetadataRoute.Sitemap = authors.map((author) => ({
 		url: new URL(`/authors/${author.slug}`, siteConfig.url).toString(),
-		lastModified: author.updatedAt,
+		lastModified: latestDate([
+			author.updatedAt,
+			...articles
+				.filter((article) => article.authorId === author.id)
+				.slice(0, 12)
+				.map((article) => article.updatedAt),
+		]),
 		changeFrequency: "monthly",
 		priority: 0.4,
 	}))
