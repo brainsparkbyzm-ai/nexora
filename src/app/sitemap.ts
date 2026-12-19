@@ -32,6 +32,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 		prisma.article.findMany({
 			where: publishedArticleFilter,
 				select: { slug: true, updatedAt: true, categoryId: true, authorId: true },
+			orderBy: [{ publishedAt: "desc" }, { id: "desc" }],
 		}),
 		prisma.tool.findMany({
 			where: { slug: { not: "zapier-premium" } },
@@ -54,14 +55,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 	const latestArticleUpdate = latestDate(articles.map((article) => article.updatedAt))
 	const latestToolUpdate = latestDate(tools.map((tool) => tool.updatedAt))
 	const latestComparisonUpdate = latestDate(comparisons.map((comparison) => comparison.updatedAt))
-	const latestDirectoryArticleUpdate = latestArticleUpdate
+	const latestDirectoryArticleUpdate = latestDate(articles.slice(0, 24).map((article) => article.updatedAt))
 	const latestDirectoryToolUpdate = latestDate(tools.slice(0, 24).map((tool) => tool.updatedAt))
 
 	const staticRoutes: MetadataRoute.Sitemap = [
 		{ url: siteConfig.url, lastModified: latestDate([latestArticleUpdate, latestToolUpdate, latestComparisonUpdate]), changeFrequency: "daily", priority: 1 },
 		{ url: new URL("/tools", siteConfig.url).toString(), lastModified: latestDirectoryToolUpdate, changeFrequency: "daily", priority: 0.8 },
 		{ url: new URL("/compare", siteConfig.url).toString(), lastModified: latestComparisonUpdate, changeFrequency: "weekly", priority: 0.7 },
-		{ url: new URL("/ai-agent-builders", siteConfig.url).toString(), lastModified: latestToolUpdate, changeFrequency: "weekly", priority: 0.85 },
+		{ url: new URL("/ai-agent-builders", siteConfig.url).toString(), changeFrequency: "weekly", priority: 0.85 },
 		{ url: new URL("/articles", siteConfig.url).toString(), lastModified: latestDirectoryArticleUpdate, changeFrequency: "daily", priority: 0.8 },
 		{ url: new URL("/about", siteConfig.url).toString(), changeFrequency: "yearly", priority: 0.3 },
 		{ url: new URL("/affiliate-disclosure", siteConfig.url).toString(), changeFrequency: "yearly", priority: 0.2 },
@@ -87,6 +88,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 			category.updatedAt,
 			...articles
 				.filter((article) => article.categoryId === category.id)
+				.slice(0, 12)
 				.map((article) => article.updatedAt),
 		]),
 		changeFrequency: "weekly",
@@ -123,6 +125,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 			author.updatedAt,
 			...articles
 				.filter((article) => article.authorId === author.id)
+				.slice(0, 12)
 				.map((article) => article.updatedAt),
 		]),
 		changeFrequency: "monthly",
