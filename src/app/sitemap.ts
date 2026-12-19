@@ -57,13 +57,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 	const latestComparisonUpdate = latestDate(comparisons.map((comparison) => comparison.updatedAt))
 	const latestDirectoryArticleUpdate = latestDate(articles.slice(0, 24).map((article) => article.updatedAt))
 	const latestDirectoryToolUpdate = latestDate(tools.slice(0, 24).map((tool) => tool.updatedAt))
+	// These archive pages received substantive navigation/content improvements in this production revision.
+	// Keep their sitemap dates aligned with that real page-source update as well as newer database content.
+	const archiveMarkupLastModified = new Date("2026-12-19T16:46:49.000Z")
 
 	const staticRoutes: MetadataRoute.Sitemap = [
 		{ url: siteConfig.url, lastModified: latestDate([latestArticleUpdate, latestToolUpdate, latestComparisonUpdate]), changeFrequency: "daily", priority: 1 },
-		{ url: new URL("/tools", siteConfig.url).toString(), lastModified: latestDirectoryToolUpdate, changeFrequency: "daily", priority: 0.8 },
+		{ url: new URL("/tools", siteConfig.url).toString(), lastModified: latestDate([latestDirectoryToolUpdate, archiveMarkupLastModified]), changeFrequency: "daily", priority: 0.8 },
 		{ url: new URL("/compare", siteConfig.url).toString(), lastModified: latestComparisonUpdate, changeFrequency: "weekly", priority: 0.7 },
 		{ url: new URL("/ai-agent-builders", siteConfig.url).toString(), changeFrequency: "weekly", priority: 0.85 },
-		{ url: new URL("/articles", siteConfig.url).toString(), lastModified: latestDirectoryArticleUpdate, changeFrequency: "daily", priority: 0.8 },
+		{ url: new URL("/articles", siteConfig.url).toString(), lastModified: latestDate([latestDirectoryArticleUpdate, archiveMarkupLastModified]), changeFrequency: "daily", priority: 0.8 },
 		{ url: new URL("/about", siteConfig.url).toString(), changeFrequency: "yearly", priority: 0.3 },
 		{ url: new URL("/affiliate-disclosure", siteConfig.url).toString(), changeFrequency: "yearly", priority: 0.2 },
 		{ url: new URL("/editorial-policy", siteConfig.url).toString(), changeFrequency: "yearly", priority: 0.2 },
