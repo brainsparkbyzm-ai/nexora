@@ -1,0 +1,63 @@
+name: Notify WebSub subscribers when the NEXORA feed changes
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "src/app/feed.xml/route.ts"
+      - "src/lib/websub.ts"
+      - "src/services/articleService.ts"
+      - "prisma/priority-article-refresh*.ts"
+      - "prisma/popular-search-articles.ts"
+      - "scripts/refresh-*-article*.ts"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nexora-websub-feed-publish
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Wait for the production RSS feed to advertise WebSub
+        shell: bash
+        env:
+          FEED_URL: https://www.nexorahub.space/feed.xml
+          HUB_URL: https://pubsubhubbub.appspot.com/
+        run: |
+          set -euo pipefail
+          ready=false
+
+          for attempt in $(seq 1 60); do
+            feed="$(curl --fail --silent --show-error --max-time 20 "$FEED_URL" 2>/dev/null || true)"
+            if printf '%s' "$feed" | grep -Fq 'rel="hub"'; then
+              echo "Production RSS feed now advertises a WebSub hub."
+              ready=true
+              break
+            fi
+            echo "Production deployment not visible yet (attempt $attempt/60)."
+            sleep 10
+          done
+
+          if [ "$ready" != "true" ]; then
+            echo "Production RSS feed did not advertise WebSub within the retry window."
+            exit 1
+          fi
+
+          # Let the feed cache refresh after the deployment before notifying the hub.
+          sleep 65
+          curl --fail --silent --show-error --max-time 30 "$FEED_URL" -o /tmp/nexora-feed.xml
+          grep -Fq 'rel="hub"' /tmp/nexora-feed.xml
+
+          curl --fail-with-body --silent --show-error --max-time 30 \
+            --request POST "$HUB_URL" \
+            --header "Content-Type: application/x-www-form-urlencoded" \
+            --data-urlencode "hub.mode=publish" \
+            --data-urlencode "hub.url=$FEED_URL"
+
+          echo "Published the updated NEXORA RSS feed to the WebSub hub."
