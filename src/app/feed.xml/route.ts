@@ -10,6 +10,8 @@ const redirectedArticleSlugs = [
   "measure-ai-productivity-roi",
 ]
 
+const webSubHubUrl = "https://pubsubhubbub.appspot.com/"
+
 function xml(value: string) {
   return value.replace(/[<>&'"]/g, (char) => ({
     "<": "&lt;", ">": "&gt;", "&": "&amp;", "'": "&apos;", '"': "&quot;",
@@ -27,15 +29,22 @@ export async function GET() {
   const items = articles.map((article) => {
     const url = new URL(`/articles/${article.slug}`, siteConfig.url).toString()
     const date = (article.publishedAt ?? article.updatedAt).toUTCString()
-    return `<item><title>${xml(article.title)}</title><link>${xml(url)}</link><guid isPermaLink="true">${xml(url)}</guid><description>${xml(article.excerpt)}</description><pubDate>${date}</pubDate></item>`
+    return `<item><title>${xml(article.title)}</title><link>${xml(url)}</link><guid isPermaLink="true">${xml(url)}</guid><description>${xml(article.excerpt)}</description><pubDate>${date}</pubDate><atom:updated>${article.updatedAt.toISOString()}</atom:updated></item>`
   }).join("")
 
-  const feed = `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>NEXORA — AI, Agents &amp; Automation</title><link>${xml(siteConfig.url)}</link><description>Practical AI agent, automation, software and productivity guides from NEXORA.</description><language>en</language><lastBuildDate>${new Date().toUTCString()}</lastBuildDate>${items}</channel></rss>`
+  const feedUrl = new URL("/feed.xml", siteConfig.url).toString()
+  const latestUpdatedAt = articles.reduce(
+    (latest, article) =>
+      article.updatedAt > latest ? article.updatedAt : latest,
+    articles[0]?.updatedAt ?? new Date(),
+  )
+
+  const feed = `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>NEXORA — AI, Agents &amp; Automation</title><link>${xml(siteConfig.url)}</link><description>Practical AI agent, automation, software and productivity guides from NEXORA.</description><language>en</language><atom:link href="${xml(feedUrl)}" rel="self" type="application/rss+xml"/><atom:link href="${xml(webSubHubUrl)}" rel="hub"/><lastBuildDate>${latestUpdatedAt.toUTCString()}</lastBuildDate>${items}</channel></rss>`
 
   return new Response(feed, {
     headers: {
       "Content-Type": "application/rss+xml; charset=utf-8",
-      "Cache-Control": "public, s-maxage=300, stale-while-revalidate=600",
+      "Cache-Control": "public, s-maxage=60, stale-while-revalidate=120",
     },
   })
 }
