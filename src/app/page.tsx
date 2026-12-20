@@ -63,7 +63,7 @@ const quickLinks: QuickLink[] = [
 	{ label: "AI Assistants", href: "/ai-assistants" },
 	{ label: "Automation", href: "/automation" },
 	{ label: "AI Tools", href: "/tools" },
-	{ label: "Latest AI News", href: "/news/anthropic-next-opus-pretraining-safeguards" },
+	{ label: "Latest AI News", href: "/news" },
 ]
 
 const priorityGuideLinks: PriorityGuideLink[] = [
