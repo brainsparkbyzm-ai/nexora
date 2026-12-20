@@ -3,6 +3,7 @@ import type { MetadataRoute } from "next"
 import { siteConfig } from "@/config/site"
 import { prisma } from "@/lib/prisma"
 import { canonicalArticleRedirectSlugs } from "@/lib/articleRedirects"
+import { quarantinedArticleSlugs } from "@/lib/editorialIndexPolicy"
 
 // Refresh database-backed URLs after content is seeded or published.
 export const revalidate = 300
@@ -25,7 +26,7 @@ function latestDate(dates: Array<Date | null | undefined>): Date | undefined {
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 	const publishedArticleFilter = {
 		status: "PUBLISHED" as const,
-		slug: { notIn: [...canonicalArticleRedirectSlugs] },
+		slug: { notIn: [...canonicalArticleRedirectSlugs, ...quarantinedArticleSlugs] },
 	}
 
 	const [articles, tools, comparisons, categories, authors] = await Promise.all([
@@ -98,7 +99,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 		priority: 0.7,
 	}))
 
-	// Redirect-only article URLs remain reachable for old links, but are not advertised.
+	// Redirect-only and temporarily quarantined template URLs are not advertised.
 	const articleRoutes: MetadataRoute.Sitemap = articles
 		.filter((article) => !canonicalArticleRedirectSlugs.includes(article.slug as (typeof canonicalArticleRedirectSlugs)[number]))
 		.map((article) => ({
