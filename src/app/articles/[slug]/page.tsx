@@ -29,7 +29,6 @@ import { JsonLd } from "@/components/seo/JsonLd"
 
 import { siteConfig } from "@/config/site"
 import { sanitizeHtml } from "@/lib/sanitize"
-import { isArticleIndexEligible } from "@/lib/editorialIndexPolicy"
 
 export const revalidate = 60
 
@@ -124,8 +123,6 @@ export async function generateMetadata({
 		image: article.heroImage || undefined,
 		canonicalUrl: article.canonicalUrl || undefined,
 		type: "article",
-		// Keep the 40 repeated-template guides accessible while excluding them from Search.
-		noindex: !isArticleIndexEligible(article.slug),
 	})
 }
 
