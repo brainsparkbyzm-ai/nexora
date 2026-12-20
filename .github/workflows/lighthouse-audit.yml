@@ -81,21 +81,42 @@ jobs:
                               report = json.load(stream)
                       except Exception:
                           continue
+                      if not isinstance(report, dict):
+                          continue
+
                       categories = report.get("categories")
                       if not isinstance(categories, dict):
                           continue
-                      audits = report.get("audits", {})
+
+                      # LHCI can include JSON sidecars whose audits field is not
+                      # an object. Keep the report summary resilient and still
+                      # publish the category scores for those files.
+                      audits = report.get("audits")
+                      if not isinstance(audits, dict):
+                          audits = {}
+
                       def score(category):
-                          value = categories.get(category, {}).get("score")
-                          return "n/a" if value is None else str(round(value * 100))
+                          result = categories.get(category)
+                          if not isinstance(result, dict):
+                              return "n/a"
+                          value = result.get("score")
+                          return "n/a" if not isinstance(value, (int, float)) else str(round(value * 100))
+
                       def metric(audit_id, divisor=1000):
-                          value = audits.get(audit_id, {}).get("numericValue")
-                          return "n/a" if value is None else f"{value / divisor:.2f}"
+                          result = audits.get(audit_id)
+                          if not isinstance(result, dict):
+                              return "n/a"
+                          value = result.get("numericValue")
+                          if not isinstance(value, (int, float)):
+                              return "n/a"
+                          return f"{value / divisor:.2f}"
+
                       print(
                           f"[{device}] {report.get('finalUrl', 'unknown URL')} | "
                           f"Performance {score('performance')} | Accessibility {score('accessibility')} | "
                           f"Best Practices {score('best-practices')} | SEO {score('seo')} | "
                           f"LCP {metric('largest-contentful-paint')}s | "
+                          f"INP {metric('interaction-to-next-paint', 1)}ms | "
                           f"CLS {metric('cumulative-layout-shift', 1)} | "
                           f"TBT {metric('total-blocking-time')}s"
                       )
