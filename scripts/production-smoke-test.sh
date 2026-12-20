@@ -116,4 +116,103 @@ legacy_location="$(awk 'BEGIN{IGNORECASE=1} /^location:/ {gsub("\r",""); print $
 [[ "$legacy_location" == "$SITE/tools/zapier" || "$legacy_location" == "/tools/zapier" ]] || { echo "FAIL legacy Zapier redirect target: $legacy_location"; exit 1; }
 echo "PASS legacy Zapier URL redirects to canonical record"
 
+# Verify the production homepage stays indexable, has unique metadata, and
+# does not expose server-only environment-variable names in rendered HTML.
+curl --silent --show-error --output "$TMP/home.html" --dump-header "$TMP/home.headers" "$SITE/"
+if grep -Eiq '^x-robots-tag:.*noindex' "$TMP/home.headers"; then
+  echo "FAIL production homepage is unexpectedly blocked by X-Robots-Tag"
+  exit 1
+fi
+python3 - "$TMP/home.html" <<'PY'
+import sys
+from html.parser import HTMLParser
+
+class PageMetadata(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.title_parts = []
+        self.in_title = False
+        self.description = ""
+        self.robots = ""
+        self.canonical = ""
+        self.og_image = ""
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "title":
+            self.in_title = True
+        elif tag == "meta":
+            name = (attrs.get("name") or "").lower()
+            prop = (attrs.get("property") or "").lower()
+            if name == "description":
+                self.description = attrs.get("content") or ""
+            elif name == "robots":
+                self.robots = attrs.get("content") or ""
+            elif prop == "og:image":
+                self.og_image = attrs.get("content") or ""
+        elif tag == "link" and "canonical" in (attrs.get("rel") or "").lower().split():
+            self.canonical = attrs.get("href") or ""
+
+    def handle_endtag(self, tag):
+        if tag == "title":
+            self.in_title = False
+
+    def handle_data(self, data):
+        if self.in_title:
+            self.title_parts.append(data)
+
+html = open(sys.argv[1], encoding="utf-8").read()
+page = PageMetadata()
+page.feed(html)
+title = "".join(page.title_parts).strip()
+if not title or not page.description:
+    raise SystemExit("FAIL homepage title or meta description is missing")
+if "noindex" in page.robots.lower():
+    raise SystemExit("FAIL production homepage meta robots contains noindex")
+if page.canonical.rstrip("/") != "https://www.nexorahub.space":
+    raise SystemExit("FAIL homepage canonical is not the public www URL")
+if not page.og_image:
+    raise SystemExit("FAIL homepage Open Graph image is missing")
+for secret_name in ("DATABASE_URL", "AUTH_SECRET", "EMAIL_API_KEY", "STORAGE_SECRET_ACCESS_KEY"):
+    if secret_name in html:
+        raise SystemExit("FAIL server-only variable name appears in public HTML: " + secret_name)
+print("PASS homepage title, description, canonical, OG image, indexability and no secret-name leakage")
+PY
+
+# A deliberately unknown route must return the branded custom 404 and be noindex.
+not_found_code="$(curl --silent --show-error --output "$TMP/not-found.html" --write-out '%{http_code}' "$SITE/__nexora-smoke-test-page-not-found")"
+[[ "$not_found_code" == "404" ]] || { echo "FAIL custom 404 route returned HTTP $not_found_code"; exit 1; }
+python3 - "$TMP/not-found.html" <<'PY'
+import sys
+from html.parser import HTMLParser
+
+class NotFoundCheck(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.noindex = False
+        self.heading = False
+        self.in_heading = False
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "meta" and (attrs.get("name") or "").lower() == "robots":
+            self.noindex = "noindex" in (attrs.get("content") or "").lower()
+        if tag == "h1":
+            self.in_heading = True
+    def handle_endtag(self, tag):
+        if tag == "h1":
+            self.in_heading = False
+    def handle_data(self, data):
+        if self.in_heading and "This page is off the map." in data:
+            self.heading = True
+
+html = open(sys.argv[1], encoding="utf-8").read()
+check = NotFoundCheck()
+check.feed(html)
+if not check.noindex:
+    raise SystemExit("FAIL custom 404 is missing noindex metadata")
+if not check.heading:
+    raise SystemExit("FAIL custom 404 branded heading is missing")
+print("PASS branded custom 404 returns noindex")
+PY
+
 echo "NEXORA production smoke tests completed successfully."
