@@ -16,8 +16,8 @@ export const metadata: Metadata = buildMetadata({
 	type: "article",
 })
 
-const publishedAt = "2026-12-20T12:00:00.000Z"
-const modifiedAt = "2026-12-20T12:00:00.000Z"
+const publishedAt = "2026-12-20"
+const modifiedAt = "2026-12-20"
 
 const structuredData = {
 	"@context": "https://schema.org",
@@ -28,6 +28,7 @@ const structuredData = {
 	dateModified: modifiedAt,
 	inLanguage: "en",
 	articleSection: "AI Research and Safety",
+	image: siteConfig.seoDefaults.defaultOgImage ? [siteConfig.seoDefaults.defaultOgImage] : undefined,
 	author: {
 		"@type": "Organization",
 		name: "NEXORA Editorial Desk",
