@@ -3,11 +3,9 @@
 
 import { useEffect, useState } from "react"
 import Link from "next/link"
+import { CONSENT_STORAGE_KEY, CONSENT_VERSION } from "@/lib/consent"
 
 type ConsentChoice = "accepted" | "rejected"
-
-const CONSENT_KEY = "nexora_cookie_consent"
-const CONSENT_VERSION = "1.1"
 
 export default function CookieConsent() {
 	const [visible, setVisible] = useState(false)
@@ -15,7 +13,7 @@ export default function CookieConsent() {
 
 	useEffect(() => {
 		try {
-			const saved = localStorage.getItem(CONSENT_KEY)
+			const saved = localStorage.getItem(CONSENT_STORAGE_KEY)
 
 			if (!saved) {
 				setVisible(true)
@@ -39,7 +37,7 @@ export default function CookieConsent() {
 		let savedSuccessfully = false
 
 		try {
-			const previous = localStorage.getItem(CONSENT_KEY)
+			const previous = localStorage.getItem(CONSENT_STORAGE_KEY)
 			if (previous) {
 				const parsed = JSON.parse(previous)
 				if (
@@ -51,7 +49,7 @@ export default function CookieConsent() {
 			}
 
 			localStorage.setItem(
-				CONSENT_KEY,
+				CONSENT_STORAGE_KEY,
 				JSON.stringify({
 					choice,
 					version: CONSENT_VERSION,
