@@ -57,7 +57,7 @@ export default function AnthropicPretrainingSafeguardsNews() {
 			<nav aria-label="Breadcrumb" className="mb-7 text-caption text-nexora-muted">
 				<Link href="/" className="hover:text-nexora-turquoise">Home</Link>
 				<span aria-hidden="true"> / </span>
-				<span>AI News</span>
+				<Link href="/news" className="hover:text-nexora-turquoise">AI News</Link>
 			</nav>
 
 			<p className="mb-3 text-caption font-semibold uppercase tracking-[0.12em] text-nexora-turquoise">
