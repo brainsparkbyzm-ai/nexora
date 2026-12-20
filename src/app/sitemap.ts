@@ -68,9 +68,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 		{ url: new URL("/compare", siteConfig.url).toString(), lastModified: latestComparisonUpdate, changeFrequency: "weekly", priority: 0.7 },
 		{ url: new URL("/ai-agent-builders", siteConfig.url).toString(), changeFrequency: "weekly", priority: 0.85 },
 		{ url: new URL("/articles", siteConfig.url).toString(), lastModified: latestDate([latestDirectoryArticleUpdate, archiveMarkupLastModified]), changeFrequency: "daily", priority: 0.8 },
-		{ url: new URL("/about", siteConfig.url).toString(), changeFrequency: "yearly", priority: 0.3 },
+		{ url: new URL("/about", siteConfig.url).toString(), lastModified: new Date("2026-12-20T00:00:00.000Z"), changeFrequency: "yearly", priority: 0.3 },
 		{ url: new URL("/affiliate-disclosure", siteConfig.url).toString(), changeFrequency: "yearly", priority: 0.2 },
-		{ url: new URL("/editorial-policy", siteConfig.url).toString(), changeFrequency: "yearly", priority: 0.2 },
+		{ url: new URL("/editorial-policy", siteConfig.url).toString(), lastModified: new Date("2026-12-20T00:00:00.000Z"), changeFrequency: "yearly", priority: 0.2 },
 		// Legal policy and newsletter utility pages remain linked for visitors but are intentionally not sitemap/index candidates.
 	]
 
