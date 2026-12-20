@@ -2,7 +2,6 @@ import { prisma } from "@/lib/prisma"
 import { Prisma } from "@prisma/client"
 import type { ArticleCardData } from "@/types/content"
 import { canonicalArticleRedirectSlugs } from "@/lib/articleRedirects"
-import { quarantinedArticleSlugs } from "@/lib/editorialIndexPolicy"
 
 type ArticleStatus = NonNullable<Prisma.ArticleWhereInput["status"]>
 
@@ -137,7 +136,7 @@ export async function listArticles(
 	const where: Prisma.ArticleWhereInput = {
 		status: filter.status ?? "PUBLISHED",
 		...((filter.status ?? "PUBLISHED") === "PUBLISHED"
-			? { slug: { notIn: [...canonicalArticleRedirectSlugs, ...quarantinedArticleSlugs] } }
+			? { slug: { notIn: canonicalArticleRedirectSlugs } }
 			: {}),
 	}
 
