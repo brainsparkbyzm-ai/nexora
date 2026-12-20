@@ -42,7 +42,7 @@ export async function GET() {
     newsroomPublishedAt,
   )
 
-  const feed = `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>NEXORA — AI, Agents &amp; Automation</title><link>${xml(siteConfig.url)}</link><description>Practical AI agent, automation, software and productivity guides from NEXORA.</description><language>en</language><atom:link href="${xml(feedUrl)}" rel="self" type="application/rss+xml"/><atom:link href="${xml(webSubHubUrl)}" rel="hub"/><lastBuildDate>${latestUpdatedAt.toUTCString()}</lastBuildDate>${newsroomItem}${items}</channel></rss>`
+  const feed = `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>NEXORA — AI, Agents &amp; Automation</title><link>${xml(siteConfig.url)}</link><description>Source-verified AI news, practical AI agent and automation coverage, software research and productivity guides from NEXORA.</description><language>en</language><atom:link href="${xml(feedUrl)}" rel="self" type="application/rss+xml"/><atom:link href="${xml(webSubHubUrl)}" rel="hub"/><lastBuildDate>${latestUpdatedAt.toUTCString()}</lastBuildDate>${newsroomItem}${items}</channel></rss>`
 
   return new Response(feed, {
     headers: {
