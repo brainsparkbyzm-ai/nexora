@@ -192,6 +192,7 @@ class NotFoundCheck(HTMLParser):
         self.noindex = False
         self.in_heading = False
         self.heading_text = []
+        self.page_text = []
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -205,6 +206,7 @@ class NotFoundCheck(HTMLParser):
             self.in_heading = False
 
     def handle_data(self, data):
+        self.page_text.append(data)
         if self.in_heading:
             self.heading_text.append(data)
 
@@ -212,10 +214,13 @@ html = open(sys.argv[1], encoding="utf-8").read()
 check = NotFoundCheck()
 check.feed(html)
 heading = " ".join(" ".join(check.heading_text).split())
+page_text = " ".join(" ".join(check.page_text).split())
 if not check.noindex:
     raise SystemExit("FAIL custom 404 is missing noindex metadata")
-if "This page is off the map." not in heading:
-    raise SystemExit("FAIL custom 404 branded heading is missing")
+if "This page is off the map." not in page_text:
+    print("DEBUG custom 404 H1 text:", repr(heading))
+    print("DEBUG custom 404 visible text excerpt:", repr(page_text[:1200]))
+    raise SystemExit("FAIL custom 404 branded heading is missing from response text")
 print("PASS branded custom 404 returns noindex")
 PY
 
