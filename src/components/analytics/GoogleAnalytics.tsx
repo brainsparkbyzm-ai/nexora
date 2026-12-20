@@ -2,9 +2,8 @@
 
 import { useEffect, useState } from "react"
 import { usePathname } from "next/navigation"
+import { CONSENT_STORAGE_KEY, hasAnalyticsConsent } from "@/lib/consent"
 
-const CONSENT_KEY = "nexora_cookie_consent"
-const CONSENT_VERSION = "1.0"
 const measurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID
 
 declare global {
@@ -18,13 +17,7 @@ type ConsentEvent = CustomEvent<{ choice?: string }>
 
 function readAnalyticsConsent(): boolean {
 	try {
-		const saved = localStorage.getItem(CONSENT_KEY)
-		if (!saved) return false
-		const parsed = JSON.parse(saved) as {
-			version?: string
-			choice?: string
-		}
-		return parsed.version === CONSENT_VERSION && parsed.choice === "accepted"
+		return hasAnalyticsConsent(localStorage.getItem(CONSENT_STORAGE_KEY))
 	} catch {
 		return false
 	}
