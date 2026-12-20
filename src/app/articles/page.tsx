@@ -88,6 +88,9 @@ export default async function ArticlesPage({ searchParams }: Props) {
 							<Link href="/tools" className="font-semibold text-nexora-turquoise underline underline-offset-4 transition-colors hover:text-nexora-text">
 								Browse all AI tools
 							</Link>
+							<Link href="/news" className="font-semibold text-nexora-turquoise underline underline-offset-4 transition-colors hover:text-nexora-text">
+								Latest AI news
+							</Link>
 							<Link href="/compare" className="font-semibold text-nexora-turquoise underline underline-offset-4 transition-colors hover:text-nexora-text">
 								Compare AI tools
 							</Link>
