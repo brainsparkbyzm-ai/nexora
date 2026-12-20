@@ -190,6 +190,14 @@ export default async function ToolsDirectoryPage({
 								Plans and pricing can change, so confirm current details with each provider.
 							</p>
 
+							<p className="mx-auto mt-4 max-w-2xl text-small leading-6 text-nexora-muted">
+								Learn how NEXORA researches product details, records review freshness,
+								and distinguishes hands-on testing from source-led coverage in our{" "}
+								<Link href="/editorial-policy" className="font-semibold text-nexora-turquoise underline underline-offset-4 hover:text-nexora-yellow">
+									Editorial Policy
+								</Link>.
+							</p>
+
 							<Link href="/compare" className="mt-4 inline-flex font-semibold text-nexora-turquoise underline underline-offset-4 transition-colors hover:text-nexora-yellow">
 								Compare AI tools side by side
 							</Link>
