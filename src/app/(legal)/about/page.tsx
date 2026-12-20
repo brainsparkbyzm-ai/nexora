@@ -67,6 +67,17 @@ export default function AboutPage() {
 				rather than present a universal winner.
 			</p>
 
+			<h2>How We Cover AI and Technology News</h2>
+			<p>
+				When we cover a development, we distinguish the date it happened from the
+				date a source published or updated its report. We prioritise original
+				announcements, documentation, research, and other primary evidence, then
+				seek independent reporting where it is available. Our reporting should
+				explain what changed, who may be affected, what is confirmed, and what
+				remains uncertain. We do not publish feed summaries as finished articles
+				or create a story simply to meet a daily quota.
+			</p>
+
 			<h2>Editorial Independence and Affiliate Disclosure</h2>
 			<p>
 				Our editorial decisions are independent of advertisers, sponsors,
