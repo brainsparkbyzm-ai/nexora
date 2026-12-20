@@ -35,7 +35,7 @@ export function buildMetadata(input: SeoInput): Metadata {
 		title: pageTitle,
 		description: input.description,
 		alternates: { canonical: canonicalUrl },
-		robots: input.noindex ? { index: false, follow: false } : { index: true, follow: true },
+		robots: input.noindex ? { index: false, follow: true } : { index: true, follow: true },
 		openGraph: {
 			title: pageTitle,
 			description: input.description,

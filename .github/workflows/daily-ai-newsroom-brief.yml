@@ -1,0 +1,99 @@
+name: Daily AI newsroom source brief
+
+on:
+  schedule:
+    # 08:00 Pakistan Standard Time (UTC+5).
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: nexora-daily-newsroom
+  cancel-in-progress: false
+
+jobs:
+  build-editorial-brief:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the newsroom source collector
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Collect recent items from primary AI and research feeds
+        run: python scripts/build-daily-news-brief.py --hours 36 --output daily-news-brief.json
+
+      - name: Create a public source-only editorial queue (never auto-publish)
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require("node:fs");
+            const report = JSON.parse(fs.readFileSync("daily-news-brief.json", "utf8"));
+            if (report.successfulFeeds === 0) {
+              core.setFailed("All newsroom feeds failed. No editorial issue was created.");
+              return;
+            }
+            if (report.items.length === 0) {
+              core.notice("No qualifying recent items. No article should be published just to meet a daily quota.");
+              return;
+            }
+
+            const { owner, repo } = context.repo;
+            const title = `[Newsroom] Daily AI news brief — ${report.generatedDate}`;
+            const openIssues = await github.paginate(github.rest.issues.listForRepo, {
+              owner,
+              repo,
+              state: "open",
+              per_page: 100,
+            });
+            if (openIssues.some((issue) => issue.title === title)) {
+              core.notice("Today's newsroom brief already exists.");
+              return;
+            }
+
+            const rows = report.items.map((item, index) => [
+              `### ${index + 1}. ${item.title}`,
+              `- **Source:** ${item.source} (${item.domain})`,
+              `- **Feed publication date:** ${item.publishedAt}`,
+              `- **Original item:** ${item.url}`,
+              item.summary ? `- **Feed summary (unverified):** ${item.summary}` : "",
+            ].filter(Boolean).join("\n")).join("\n\n");
+
+            const body = [
+              "> Public automated source-discovery queue. Nothing in this issue is approved for publication.",
+              "",
+              `**Generated:** ${report.generatedAt}`,
+              `**Freshness window:** last ${report.windowHours} hours`,
+              `**Feeds read successfully:** ${report.successfulFeeds}/${report.totalFeeds}`,
+              "",
+              "## Candidate source items",
+              rows,
+              "",
+              "## Required checks before writing",
+              "1. Open every original source; do not cite this feed summary as evidence.",
+              "2. Verify the date the event actually happened separately from each source's publication/update date.",
+              "3. Confirm material claims against primary sources and at least one independent reliable report where available.",
+              "4. Write the original angle: what changed, who is affected, practical implications, limitations, and what remains unknown.",
+              "5. Link directly to evidence, label company claims as company claims, and do not invent tests, numbers, quotes, or expert comments.",
+              "6. Publish only if the development is genuinely useful and sufficiently verified. A quiet news day means no article.",
+              "",
+              "The newsroom workflow never creates or publishes a public article automatically.",
+              "",
+              "## Feed collection notes",
+              ...report.errors.map((error) => `- ${error}`),
+            ].join("\n");
+
+            const issue = await github.rest.issues.create({
+              owner,
+              repo,
+              title,
+              body,
+            });
+            core.notice(`Created editorial queue: ${issue.data.html_url}`);

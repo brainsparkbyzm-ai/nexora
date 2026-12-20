@@ -13,7 +13,7 @@ export default function EditorialPolicyPage() {
 	return (
 		<div className="prose-nexora mx-auto w-full max-w-article px-4 py-16">
 			<h1>Editorial Policy</h1>
-			<p><strong>Last updated: December 11, 2026</strong></p>
+			<p><strong>Last updated: December 20, 2026</strong></p>
 			<p>
 				NEXORA publishes explainers, software profiles, comparisons, and practical guides
 				about AI and technology. Our goal is to help readers make informed decisions by
@@ -94,6 +94,22 @@ export default function EditorialPolicyPage() {
 				Compensation does not purchase coverage, a positive review, a rating, or a
 				position in a comparison. We disclose affiliate relationships near relevant
 				content and on our <Link href="/affiliate-disclosure">Affiliate Disclosure</Link> page.
+			</p>
+
+			<h2>News coverage and dates</h2>
+			<p>
+				For news, we record the date the event happened separately from each
+				source's publication or update date. A recently updated page is not
+				automatically treated as a new event. We prioritise primary evidence
+				and use independent reporting for corroboration where available.
+			</p>
+			<p>
+				News coverage should explain what is confirmed, who is affected, why
+				the development matters, and what remains unknown. Company statements
+				are attributed as company statements. We do not republish RSS summaries,
+				stitch together scraped articles, or publish thin stories to maintain
+				a daily schedule. A day without a sufficiently useful development may
+				correctly have no new news article.
 			</p>
 
 			<h2>AI-assisted content</h2>
