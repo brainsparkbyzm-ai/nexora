@@ -3,8 +3,6 @@ import Link from "next/link"
 
 import { JsonLd } from "@/components/seo/JsonLd"
 import { buildMetadata, breadcrumbSchema } from "@/lib/seo"
-import { siteConfig } from "@/config/site"
-
 export const revalidate = 300
 
 export const metadata: Metadata = buildMetadata({
