@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Publish useful, original AI and technology reporting—not a daily quota of rewritten announcements. The scheduled newsroom workflow only collects recent source links and opens an internal editorial issue. It never drafts or publishes a public article automatically.
+Publish useful, original AI and technology reporting—not a daily quota of rewritten announcements. The scheduled newsroom workflow collects recent source links and opens a public source-discovery issue in the public GitHub repository. Feed titles and links are public; nothing in the issue is approved for publication. The workflow never drafts or publishes a public article automatically.
 
 ## Daily decision
 
