@@ -10,7 +10,7 @@ import type { ArticleCardData } from "@/types/content"
  * uses native CSS scroll-snap (no JS-driven layout animation), and the
  * arrow buttons just call scrollBy — both GPU/CPU cheap (§6).
  */
-export function TrendingCarousel({ articles }: { articles: ArticleCardData[] }) {
+export function TrendingCarousel({ articles, priorityFirst = true }: { articles: ArticleCardData[]; priorityFirst?: boolean }) {
 	const scrollerRef = useRef<HTMLDivElement>(null)
 
 	function scrollByCards(direction: 1 | -1) {
@@ -27,7 +27,7 @@ export function TrendingCarousel({ articles }: { articles: ArticleCardData[] }) 
 			>
 				{articles.map((article, index) => (
 					<div key={article.slug} className="w-[280px] shrink-0 snap-start sm:w-[320px]">
-						<ArticleCard article={article} priority={index === 0} />
+						<ArticleCard article={article} priority={priorityFirst && index === 0} />
 					</div>
 				))}
 			</div>
