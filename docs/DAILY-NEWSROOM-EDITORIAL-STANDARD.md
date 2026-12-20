@@ -54,10 +54,3 @@ Before changing a draft to Published, the editor confirms:
 ## Corrections and updates
 
 Correct material errors promptly. Update a page only when there is a real factual or editorial change; do not refresh timestamps to simulate freshness. Preserve the original event date when updating a story.
-
-## Link earning from the tool directory
-
-NEXORA's existing AI tools directory is the natural outreach asset. Before contacting a vendor, make its profile genuinely useful: verify the official product URL, features, current plan/pricing source, limitations, alternatives, and the date checked. Distinguish source-led research from actual hands-on testing.
-
-Then contact the product's official team with a concise note asking them to verify factual details. They may choose to reference the accurate profile from their resources or community pages if it helps their users. Never demand a link, offer payment for a followed link, arrange reciprocal link swaps, use private blog networks, or promise a DR score. Track relevant editorial mentions and referral traffic—not a third-party domain-rating number.
-
