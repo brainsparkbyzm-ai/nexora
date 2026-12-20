@@ -70,7 +70,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 		{ url: new URL("/about", siteConfig.url).toString(), lastModified: new Date("2026-12-20T00:00:00.000Z"), changeFrequency: "yearly", priority: 0.3 },
 		{ url: new URL("/affiliate-disclosure", siteConfig.url).toString(), changeFrequency: "yearly", priority: 0.2 },
 		{ url: new URL("/editorial-policy", siteConfig.url).toString(), lastModified: new Date("2026-12-20T00:00:00.000Z"), changeFrequency: "yearly", priority: 0.2 },
-		{ url: new URL("/news/anthropic-next-opus-pretraining-safeguards", siteConfig.url).toString(), lastModified: new Date("2026-12-20T12:00:00.000Z"), changeFrequency: "monthly", priority: 0.65 },
+		{ url: new URL("/news/anthropic-next-opus-pretraining-safeguards", siteConfig.url).toString(), lastModified: new Date("2026-12-20"), changeFrequency: "monthly", priority: 0.65 },
 		// Legal policy and newsletter utility pages remain linked for visitors but are intentionally not sitemap/index candidates.
 	]
 
