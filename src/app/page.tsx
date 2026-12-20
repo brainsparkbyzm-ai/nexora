@@ -300,7 +300,7 @@ export default async function HomePage() {
 						/>
 
 						<div className="nexora-card nexora-3d overflow-hidden rounded-card border border-white/5 p-2">
-							<TrendingCarousel articles={trending} />
+							<TrendingCarousel articles={trending} priorityFirst={false} />
 						</div>
 					</section>
 				) : null}
@@ -331,7 +331,7 @@ export default async function HomePage() {
 						/>
 
 						<div className="nexora-article-card">
-							<ArticleGrid articles={latest} />
+							<ArticleGrid articles={latest} priorityFirst={false} />
 						</div>
 					</section>
 				) : null}
@@ -357,7 +357,7 @@ export default async function HomePage() {
 							href="/ai-assistants"
 						/>
 
-						<ArticleGrid articles={aiAgents} />
+						<ArticleGrid articles={aiAgents} priorityFirst={false} />
 					</section>
 				) : null}
 
@@ -372,7 +372,7 @@ export default async function HomePage() {
 							href="/automation"
 						/>
 
-						<ArticleGrid articles={automation} />
+						<ArticleGrid articles={automation} priorityFirst={false} />
 					</section>
 				) : null}
 
@@ -387,7 +387,7 @@ export default async function HomePage() {
 							href="/future-of-work"
 						/>
 
-						<ArticleGrid articles={productivity} />
+						<ArticleGrid articles={productivity} priorityFirst={false} />
 					</section>
 				) : null}
 
@@ -456,7 +456,7 @@ export default async function HomePage() {
 							href="/business-ai"
 						/>
 
-						<ArticleGrid articles={businessAI} />
+						<ArticleGrid articles={businessAI} priorityFirst={false} />
 					</section>
 				) : null}
 
@@ -471,7 +471,7 @@ export default async function HomePage() {
 							href="/ai-writing"
 						/>
 
-						<ArticleGrid articles={guides} />
+						<ArticleGrid articles={guides} priorityFirst={false} />
 					</section>
 				) : null}
 
