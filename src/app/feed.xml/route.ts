@@ -26,6 +26,9 @@ export async function GET() {
     select: { title: true, excerpt: true, slug: true, publishedAt: true, updatedAt: true },
   })
 
+  const newsroomPublishedAt = new Date("2026-12-20T00:00:00.000Z")
+  const newsroomUrl = new URL("/news/anthropic-next-opus-pretraining-safeguards", siteConfig.url).toString()
+  const newsroomItem = `<item><title>${xml("Anthropic Will Block Some LLM Pretraining Research in Its Next Opus Model")}</title><link>${xml(newsroomUrl)}</link><guid isPermaLink="true">${xml(newsroomUrl)}</guid><description>${xml("Anthropic says its next Opus model will block selected LLM pretraining research requests. The restriction is planned for a future release, not current models.")}</description><pubDate>${newsroomPublishedAt.toUTCString()}</pubDate><atom:updated>${newsroomPublishedAt.toISOString()}</atom:updated></item>`
   const items = articles.map((article) => {
     const url = new URL(`/articles/${article.slug}`, siteConfig.url).toString()
     const date = (article.publishedAt ?? article.updatedAt).toUTCString()
@@ -36,10 +39,10 @@ export async function GET() {
   const latestUpdatedAt = articles.reduce(
     (latest, article) =>
       article.updatedAt > latest ? article.updatedAt : latest,
-    articles[0]?.updatedAt ?? new Date(),
+    newsroomPublishedAt,
   )
 
-  const feed = `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>NEXORA — AI, Agents &amp; Automation</title><link>${xml(siteConfig.url)}</link><description>Practical AI agent, automation, software and productivity guides from NEXORA.</description><language>en</language><atom:link href="${xml(feedUrl)}" rel="self" type="application/rss+xml"/><atom:link href="${xml(webSubHubUrl)}" rel="hub"/><lastBuildDate>${latestUpdatedAt.toUTCString()}</lastBuildDate>${items}</channel></rss>`
+  const feed = `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>NEXORA — AI, Agents &amp; Automation</title><link>${xml(siteConfig.url)}</link><description>Practical AI agent, automation, software and productivity guides from NEXORA.</description><language>en</language><atom:link href="${xml(feedUrl)}" rel="self" type="application/rss+xml"/><atom:link href="${xml(webSubHubUrl)}" rel="hub"/><lastBuildDate>${latestUpdatedAt.toUTCString()}</lastBuildDate>${newsroomItem}${items}</channel></rss>`
 
   return new Response(feed, {
     headers: {
