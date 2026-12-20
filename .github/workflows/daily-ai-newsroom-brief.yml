@@ -30,7 +30,7 @@ jobs:
       - name: Collect recent items from primary AI and research feeds
         run: python scripts/build-daily-news-brief.py --hours 36 --output daily-news-brief.json
 
-      - name: Create a private editorial queue issue (never auto-publish)
+      - name: Create a public source-only editorial queue (never auto-publish)
         uses: actions/github-script@v7
         with:
           script: |
@@ -67,7 +67,7 @@ jobs:
             ].filter(Boolean).join("\n")).join("\n\n");
 
             const body = [
-              "> Automated research queue only. Nothing in this issue is approved for publication.",
+              "> Public automated source-discovery queue. Nothing in this issue is approved for publication.",
               "",
               `**Generated:** ${report.generatedAt}`,
               `**Freshness window:** last ${report.windowHours} hours`,
