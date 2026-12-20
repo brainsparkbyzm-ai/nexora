@@ -65,5 +65,11 @@ jobs:
         run: npm run typecheck
       - name: Run tests
         run: npm test -- --passWithNoTests
+      - name: Validate daily newsroom collector
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check newsroom collector syntax
+        run: python -m py_compile scripts/build-daily-news-brief.py
       - name: Production build
         run: npm run build
