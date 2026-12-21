@@ -144,8 +144,7 @@ const guides: Guide[] = [
       { title: "Microsoft Work Trend Index: Breaking down the infinite workday", url: "https://www.microsoft.com/en-us/worklab/work-trend-index/breaking-down-infinite-workday", relevance: "Research and recommendations on meeting, message and attention overload." },
       { title: "NIST AI Risk Management Framework", url: "https://www.nist.gov/itl/ai-risk-management-framework", relevance: "A framework for evaluating and managing risk when integrating AI into workflows." },
     ],
-  },,
-
+  },
   {
     slug: "10-ai-workflows-that-can-save-you-hours-every-week",
     seoTitle: "10 AI Workflows That Can Save Time Every Week | NEXORA",
