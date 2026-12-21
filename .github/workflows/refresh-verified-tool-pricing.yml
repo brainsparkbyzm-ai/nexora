@@ -1,0 +1,49 @@
+name: Refresh three verified NEXORA tool prices
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/refresh-verified-tool-pricing.yml"
+      - "scripts/refresh-verified-tool-pricing.ts"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nexora-verified-tool-pricing-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      EXPECTED_DATABASE_HOST: ep-soft-night-axzqf4t8-pooler.c-4.us-east-2.aws.neon.tech
+      NEXORA_VERIFIED_PRICING_REFRESH_CONFIRM: "YES"
+      NODE_ENV: production
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Generate Prisma Client
+        run: npx prisma generate
+      - name: Back up and refresh verified pricing records
+        run: npx tsx scripts/refresh-verified-tool-pricing.ts --apply --outdir=reports
+      - name: Upload verification and pre-update backup
+        uses: actions/upload-artifact@v4
+        with:
+          name: nexora-three-verified-tool-prices
+          path: |
+            reports/verified-tool-pricing-refresh.json
+            backups/nexora-three-verified-pricing-before-refresh-*.json
+          if-no-files-found: error
+          retention-days: 30
