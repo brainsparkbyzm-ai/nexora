@@ -1,4 +1,4 @@
-name: Refresh Grok Build and legacy Cursor profiles
+name: Refresh and verify Grok Build and legacy Cursor profiles
 
 on:
   push:
