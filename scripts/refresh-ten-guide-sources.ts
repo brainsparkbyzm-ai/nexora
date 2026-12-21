@@ -297,7 +297,7 @@ async function main() {
     }
   })
 
-  console.log(apply ? "APPROVED TEN-GUIDE SOURCE UPDATE" : "DRY RUN ONLY")
+  console.log(apply ? "APPROVED SIXTEEN-GUIDE SOURCE UPDATE" : "DRY RUN ONLY")
   console.log("Exact published records matched:", existing.length)
   console.log("Records requiring change:", preview.filter((item) => item.changes).length)
   for (const item of preview) console.log(JSON.stringify(item))
@@ -389,12 +389,12 @@ async function main() {
     }),
     backupPath,
     notes: [
-      "Ten existing published article bodies were retained and supplemented with relevant official sources.",
+      "Sixteen existing published article bodies were retained and supplemented with relevant official sources.",
       "The side-hustle guide now explicitly labels example prices and income figures as illustrative, not verified earnings or guarantees.",
       "The image-generator guide clarifies that commercial use depends on provider, plan, feature, beta status and local law; the category labels are not a controlled benchmark.",
       "The future-of-work and job-impact guides distinguish task exposure from guaranteed job displacement.",
       "The productivity framework is labelled an editorial plan, not a controlled productivity trial.",
-      "SEO titles and descriptions were set for all ten targets; original titles, excerpts, slugs, authors and publication dates were preserved.",
+      "SEO titles and descriptions were set for all sixteen targets; original titles, excerpts, slugs, authors and publication dates were preserved.",
       "A Revision row was created before each content change; no pages were deleted, unpublished or noindexed by this script.",
     ],
   }
