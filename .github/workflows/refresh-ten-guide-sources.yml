@@ -1,4 +1,4 @@
-name: Refresh ten NEXORA borderline guides with official sources
+name: Refresh sixteen NEXORA guides with official sources
 
 on:
   push:
@@ -12,7 +12,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: nexora-ten-guide-source-refresh
+  group: nexora-sixteen-guide-source-refresh
   cancel-in-progress: false
 
 jobs:
@@ -22,7 +22,7 @@ jobs:
     env:
       DATABASE_URL: ${{ secrets.DATABASE_URL }}
       EXPECTED_DATABASE_HOST: ep-soft-night-axzqf4t8-pooler.c-4.us-east-2.aws.neon.tech
-      NEXORA_TEN_GUIDE_SOURCE_REFRESH_CONFIRM: "YES"
+      NEXORA_SIXTEEN_GUIDE_SOURCE_REFRESH_CONFIRM: "YES"
       NODE_ENV: production
     steps:
       - name: Check out repository
@@ -36,14 +36,14 @@ jobs:
         run: npm ci
       - name: Generate Prisma Client
         run: npx prisma generate
-      - name: Back up and refresh ten published guides
+      - name: Back up and refresh sixteen published guides
         run: npx tsx scripts/refresh-ten-guide-sources.ts --apply --outdir=reports
       - name: Upload verification and pre-update backup
         uses: actions/upload-artifact@v4
         with:
-          name: nexora-ten-guide-source-refresh
+          name: nexora-sixteen-guide-source-refresh
           path: |
-            reports/ten-guides-source-refresh.json
-            backups/nexora-ten-guides-before-source-refresh-*.json
+            reports/sixteen-guides-source-refresh.json
+            backups/nexora-sixteen-guides-before-source-refresh-*.json
           if-no-files-found: error
           retention-days: 30
