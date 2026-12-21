@@ -88,6 +88,7 @@ const guides: Guide[] = [
       { title: "Perplexity: What is Pro Search?", url: "https://www.perplexity.ai/help-center/en/articles/10352903-what-is-pro-search", relevance: "How Perplexity searches, synthesises and cites sources, plus plan-dependent limits." },
       { title: "OpenAI: Deep research in ChatGPT", url: "https://help.openai.com/en/articles/10500283-deep-research-in-chatgpt", relevance: "How Deep Research uses selected sources and produces a report with citations." },
       { title: "Anthropic: Use Research on Claude", url: "https://support.claude.com/en/articles/11088861-use-research-on-claude", relevance: "How Claude Research explores multiple searches and connected sources." },
+      { title: "You.com: Research API overview", url: "https://you.com/docs/guides/research", relevance: "How You.com's research product reads and synthesises sources into cited answers." },
     ],
   },
   {
