@@ -20,8 +20,8 @@ const prisma = new PrismaClient({ adapter: new PrismaNeon({ connectionString: DA
 
 function stripHtml(value: string): string {
   return value
-    .replace(/<script[\\s\\S]*?<\\/script>/gi, " ")
-    .replace(/<style[\\s\\S]*?<\\/style>/gi, " ")
+    .replace(/<script[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style[\s\S]*?<\/style>/gi, " ")
     .replace(/<[^>]+>/g, " ")
     .replace(/&nbsp;/gi, " ")
     .replace(/&amp;/gi, "&")
@@ -29,7 +29,7 @@ function stripHtml(value: string): string {
     .replace(/&#39;/gi, "'")
     .replace(/&lt;/gi, "<")
     .replace(/&gt;/gi, ">")
-    .replace(/\\s+/g, " ")
+    .replace(/\s+/g, " ")
     .trim()
 }
 
@@ -42,7 +42,7 @@ function wordCount(value: string): number {
 }
 
 function externalLinks(value: string): string[] {
-  const hrefs = [...value.matchAll(/href\\s*=\\s*["'](https?:\\/\\/[^"'#]+)["']/gi)].map((match) => match[1]!)
+  const hrefs = [...value.matchAll(/href\s*=\s*["'](https?:\/\/[^"'#]+)["']/gi)].map((match) => match[1]!)
   return [...new Set(hrefs.filter((href) => {
     try { return new URL(href).hostname !== "www.nexorahub.space" && new URL(href).hostname !== "nexorahub.space" }
     catch { return false }
@@ -111,7 +111,7 @@ async function main() {
       author: article.author.name,
       wordCount: count,
       excerptWordCount: wordCount(article.excerpt),
-      h2Count: (article.content.match(/<h2\\b/gi) ?? []).length,
+      h2Count: (article.content.match(/<h2\b/gi) ?? []).length,
       externalSourceLinkCount: links.length,
       externalSourceHosts: [...new Set(links.map((link) => { try { return new URL(link).hostname } catch { return "" } }).filter(Boolean))],
       hasSeoTitle: Boolean(article.seoTitle?.trim()),
@@ -270,10 +270,10 @@ async function main() {
     "",
     ...report.notes.map((note) => `- ${note}`),
     "",
-  ].join("\\n")
+  ].join("\n")
 
   await mkdir(outputDirectory, { recursive: true })
-  await writeFile(resolve(outputDirectory, "production-content-quality-audit.json"), JSON.stringify(report, null, 2) + "\\n", { flag: "w" })
+  await writeFile(resolve(outputDirectory, "production-content-quality-audit.json"), JSON.stringify(report, null, 2) + "\n", { flag: "w" })
   await writeFile(resolve(outputDirectory, "production-content-quality-audit.md"), markdown, { flag: "w" })
   console.log(JSON.stringify({ status: "success", mode: "READ_ONLY", outputDirectory, summary: report.summary }, null, 2))
 }
