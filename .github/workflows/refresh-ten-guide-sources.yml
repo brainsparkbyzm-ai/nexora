@@ -1,4 +1,4 @@
-name: Refresh sixteen NEXORA guides with official sources
+name: Refresh and verify sixteen NEXORA guides with official sources
 
 on:
   push:
