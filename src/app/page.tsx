@@ -68,13 +68,10 @@ const quickLinks: QuickLink[] = [
 
 const priorityGuideLinks: PriorityGuideLink[] = [
 	{ articleSlug: "ai-automation-small-business", label: "AI automation ideas for small businesses", href: "/articles/ai-automation-small-business" },
-	{ articleSlug: "small-business-ai-customer-support-workflow", label: "Build a practical AI customer support workflow", href: "/articles/small-business-ai-customer-support-workflow" },
 	{ articleSlug: "zapier-vs-make-vs-n8n", label: "Choose between Zapier, Make and n8n", href: "/articles/zapier-vs-make-vs-n8n" },
-	{ articleSlug: "evaluate-ai-tools-before-paying", label: "Use a checklist before paying for AI tools", href: "/articles/evaluate-ai-tools-before-paying" },
 	{ articleSlug: "ai-roi-how-to-measure-whether-your-ai-investment-is-paying-off", label: "Measure the productivity ROI of AI", href: "/articles/ai-roi-how-to-measure-whether-your-ai-investment-is-paying-off" },
 	{ articleSlug: "build-ai-workflow-from-scratch", label: "Build an AI workflow step by step", href: "/articles/build-ai-workflow-from-scratch" },
 	{ label: "Compare AI tools side by side", href: "/compare" },
-	{ articleSlug: "n8n-first-workflow-beginners", label: "Build your first n8n workflow", href: "/articles/n8n-first-workflow-beginners" },
 	{ label: "Compare AI agent builder approaches", href: "/ai-agent-builders" },
 ]
 
