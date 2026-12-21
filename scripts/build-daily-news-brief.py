@@ -24,6 +24,77 @@ FEEDS = [
     ("arXiv CS.AI", "https://rss.arxiv.org/rss/cs.AI"),
 ]
 
+# Keep the public editorial queue balanced: arXiv can publish many items at once,
+# and broad CS.AI feed entries are not always relevant to practical AI coverage.
+MAX_CANDIDATE_ITEMS = 12
+MAX_ITEMS_PER_SOURCE = 3
+ARXIV_RELEVANCE_PHRASES = (
+    "artificial intelligence",
+    "ai agent",
+    "agents",
+    "agentic",
+    "llm",
+    "large language",
+    "language model",
+    "foundation model",
+    "generative",
+    "transformer",
+    "neural",
+    "machine learning",
+    "deep learning",
+    "reinforcement learning",
+    "model alignment",
+    "robotics",
+    "multimodal",
+    "diffusion",
+    "inference",
+    "fine-tun",
+    "pretrain",
+    "computer vision",
+    "speech recognition",
+    "retrieval",
+    "reasoning",
+)
+
+
+def is_relevant_candidate(item: dict) -> bool:
+    """Keep arXiv items tied to an identifiable AI/ML topic; other feeds are curated."""
+    if item.get("source") != "arXiv CS.AI":
+        return True
+    text = f"{item.get('title', '')} {item.get('summary', '')}".casefold()
+    return bool(re.search(r"\bai\b", text)) or any(
+        phrase in text for phrase in ARXIV_RELEVANCE_PHRASES
+    )
+
+
+def select_candidates(
+    items: list[dict],
+    max_items: int = MAX_CANDIDATE_ITEMS,
+    max_per_source: int = MAX_ITEMS_PER_SOURCE,
+) -> list[dict]:
+    """De-duplicate recent feed items and stop one source crowding out the rest."""
+    seen_urls: set[str] = set()
+    seen_titles: set[str] = set()
+    source_counts: dict[str, int] = {}
+    selected: list[dict] = []
+    for item in sorted(items, key=lambda row: row["publishedAt"], reverse=True):
+        if not is_relevant_candidate(item):
+            continue
+        source = item["source"]
+        if source_counts.get(source, 0) >= max_per_source:
+            continue
+        normalized_url = item["url"].split("#", 1)[0].rstrip("/")
+        normalized_title = item["title"].casefold()
+        if normalized_url in seen_urls or normalized_title in seen_titles:
+            continue
+        seen_urls.add(normalized_url)
+        seen_titles.add(normalized_title)
+        source_counts[source] = source_counts.get(source, 0) + 1
+        selected.append(item)
+        if len(selected) >= max_items:
+            break
+    return selected
+
 
 def local_name(tag: str) -> str:
     return tag.rsplit("}", 1)[-1].split(":")[-1].lower()
@@ -134,19 +205,7 @@ def main() -> int:
         print("All newsroom source feeds failed.", file=sys.stderr)
         return 1
 
-    seen_urls: set[str] = set()
-    seen_titles: set[str] = set()
-    unique: list[dict] = []
-    for item in sorted(items, key=lambda row: row["publishedAt"], reverse=True):
-        normalized_url = item["url"].split("#", 1)[0].rstrip("/")
-        normalized_title = item["title"].casefold()
-        if normalized_url in seen_urls or normalized_title in seen_titles:
-            continue
-        seen_urls.add(normalized_url)
-        seen_titles.add(normalized_title)
-        unique.append(item)
-        if len(unique) >= 12:
-            break
+    unique = select_candidates(items)
 
     report = {
         "generatedAt": now.isoformat().replace("+00:00", "Z"),
