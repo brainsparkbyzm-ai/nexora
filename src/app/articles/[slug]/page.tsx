@@ -29,6 +29,7 @@ import { JsonLd } from "@/components/seo/JsonLd"
 
 import { siteConfig } from "@/config/site"
 import { sanitizeHtml } from "@/lib/sanitize"
+import { isArticleIndexable } from "@/lib/editorialIndexPolicy"
 
 export const revalidate = 60
 
@@ -123,6 +124,7 @@ export async function generateMetadata({
 		image: article.heroImage || undefined,
 		canonicalUrl: article.canonicalUrl || undefined,
 		type: "article",
+		noindex: !isArticleIndexable(article.content),
 	})
 }
 
