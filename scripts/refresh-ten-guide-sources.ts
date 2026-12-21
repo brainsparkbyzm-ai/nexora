@@ -8,7 +8,7 @@ const connectionString = process.env.DATABASE_URL
 const expectedHost = process.env.EXPECTED_DATABASE_HOST ??
   "ep-soft-night-axzqf4t8-pooler.c-4.us-east-2.aws.neon.tech"
 const apply = process.argv.includes("--apply")
-const confirmed = process.env.NEXORA_TEN_GUIDE_SOURCE_REFRESH_CONFIRM === "YES"
+const confirmed = process.env.NEXORA_SIXTEEN_GUIDE_SOURCE_REFRESH_CONFIRM === "YES"
 const checkedAt = new Date("2026-12-21T00:00:00.000Z")
 const marker = "<!-- NEXORA-EDITORIAL-SOURCES-2026-12-21 -->"
 const outputDirectory = resolve(process.argv.find((arg) => arg.startsWith("--outdir="))?.split("=")[1] ?? "reports")
@@ -19,7 +19,7 @@ if (actualHost !== expectedHost.toLowerCase()) {
   throw new Error("Unexpected database host. No database operation was attempted.")
 }
 if (apply && !confirmed) {
-  throw new Error("Refusing to write. Set NEXORA_TEN_GUIDE_SOURCE_REFRESH_CONFIRM=YES and pass --apply.")
+  throw new Error("Refusing to write. Set NEXORA_SIXTEEN_GUIDE_SOURCE_REFRESH_CONFIRM=YES and pass --apply.")
 }
 
 const prisma = new PrismaClient({ adapter: new PrismaNeon({ connectionString }) })
@@ -405,7 +405,7 @@ async function main() {
 
 main()
   .catch((error: unknown) => {
-    console.error("Ten-guide source refresh failed:", error)
+    console.error("Sixteen-guide source refresh failed:", error)
     process.exitCode = 1
   })
   .finally(async () => {
