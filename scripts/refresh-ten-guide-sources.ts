@@ -144,7 +144,82 @@ const guides: Guide[] = [
       { title: "Microsoft Work Trend Index: Breaking down the infinite workday", url: "https://www.microsoft.com/en-us/worklab/work-trend-index/breaking-down-infinite-workday", relevance: "Research and recommendations on meeting, message and attention overload." },
       { title: "NIST AI Risk Management Framework", url: "https://www.nist.gov/itl/ai-risk-management-framework", relevance: "A framework for evaluating and managing risk when integrating AI into workflows." },
     ],
+  },,
+
+  {
+    slug: "10-ai-workflows-that-can-save-you-hours-every-week",
+    seoTitle: "10 AI Workflows That Can Save Time Every Week | NEXORA",
+    seoDescription: "Explore ten practical AI-assisted workflows for research, email, meetings and operations, with implementation and approval safeguards.",
+    editorialNote: "Time-saving examples in this guide are workflow ideas, not measured performance claims. Actual effort saved depends on integrations, data quality, exception handling and human review. Pilot one low-risk process, measure the before-and-after workload and keep approval for sensitive or irreversible actions.",
+    sources: [
+      { title: "Zapier Help Centre", url: "https://help.zapier.com/", relevance: "Provider documentation for triggers, actions, workflow tasks and error handling." },
+      { title: "Make Help Centre", url: "https://help.make.com/", relevance: "Scenario design, operations and workflow error handling." },
+      { title: "Microsoft Learn: Get started with approvals in Power Automate", url: "https://learn.microsoft.com/en-us/power-automate/get-started-approvals", relevance: "Human sign-off patterns for business processes and approvals." },
+      { title: "n8n Documentation", url: "https://docs.n8n.io/", relevance: "Official workflow automation and integration documentation." },
+    ],
   },
+  {
+    slug: "how-to-automate-your-business-without-breaking-your-workflow",
+    seoTitle: "Automate Your Business Without Breaking Workflows | NEXORA",
+    seoDescription: "Plan business automation around existing processes, exception paths, approvals, monitoring and safe rollbacks.",
+    editorialNote: "Automation should preserve accountability and provide a safe path for exceptions. A successful test on normal inputs does not prove that a workflow is reliable under duplicates, missing data, API limits or downstream outages. Keep approval for money movement, customer commitments, account changes and destructive actions.",
+    sources: [
+      { title: "Zapier Help Centre", url: "https://help.zapier.com/", relevance: "Triggers, actions, task usage and workflow error-handling guidance." },
+      { title: "Make Help Centre", url: "https://help.make.com/", relevance: "Scenario design, operation usage and route/error handling." },
+      { title: "n8n Documentation", url: "https://docs.n8n.io/", relevance: "Workflow nodes, execution behaviour, credentials and deployment guidance." },
+      { title: "Microsoft Learn: Get started with approvals in Power Automate", url: "https://learn.microsoft.com/en-us/power-automate/get-started-approvals", relevance: "Combining automation with human decisions and formal sign-off." },
+    ],
+  },
+  {
+    slug: "how-to-build-an-ai-agent-a-beginner-s-step-by-step-guide",
+    seoTitle: "How to Build an AI Agent: Beginner's Step-by-Step Guide | NEXORA",
+    seoDescription: "Learn how to scope an AI agent, connect tools, add guardrails and human approval, then test it before deployment.",
+    editorialNote: "An agent is not automatically more reliable than a deterministic workflow. Begin with the smallest task that benefits from model-led decisions, restrict its tools and permissions, log actions, test failure cases and require human approval before side effects.",
+    sources: [
+      { title: "OpenAI: Building agents", url: "https://developers.openai.com/tracks/building-agents", relevance: "Official guidance on agent instructions, guardrails, tools and implementation." },
+      { title: "OpenAI: Guardrails and human review", url: "https://developers.openai.com/api/docs/guides/agents/guardrails-approvals", relevance: "Input/output validation and human approval before sensitive actions." },
+      { title: "Anthropic: Building effective agents", url: "https://www.anthropic.com/research/building-effective-agents", relevance: "Patterns and trade-offs for simple composable workflows and agents; the article notes that some tooling details have since changed." },
+      { title: "n8n Documentation", url: "https://docs.n8n.io/", relevance: "Workflow and tool integration documentation for agent implementations." },
+      { title: "NIST: Generative AI Profile", url: "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence", relevance: "Risk-management considerations for generative AI systems." },
+    ],
+  },
+  {
+    slug: "best-free-ai-tools-2026",
+    seoTitle: "The Best Free AI Tools in 2026: 12 Options Compared | NEXORA",
+    seoDescription: "Compare free AI tool options for chat, research, writing, images and coding, with provider-plan links and usage caveats.",
+    editorialNote: "A free tier is not the same as unlimited or permanently free access. Allowances, model access, trial rules and regional availability can change. The categories in this guide are editorial shortlists, not the result of a controlled head-to-head accuracy or productivity benchmark. Check each provider's current plan page before relying on a free allowance.",
+    sources: [
+      { title: "ChatGPT plans and pricing", url: "https://chatgpt.com/pricing/", relevance: "Official free and paid ChatGPT plan comparison." },
+      { title: "Claude plans and pricing", url: "https://claude.com/pricing", relevance: "Official Claude plan access and subscription comparison." },
+      { title: "Google AI plans", url: "https://gemini.google/us/subscriptions/?hl=en", relevance: "Google's plan and regional access details for Gemini." },
+      { title: "GitHub Copilot plans", url: "https://github.com/features/copilot/plans", relevance: "Official Free and paid coding-assistant allowances." },
+      { title: "Perplexity Pro", url: "https://www.perplexity.ai/pro", relevance: "Official Perplexity plan features and subscription information." },
+    ],
+  },
+  {
+    slug: "ai-automation-small-business",
+    seoTitle: "AI Automation for Small Business: 8 Tasks to Start | NEXORA",
+    seoDescription: "Find practical small-business automation opportunities in customer support, scheduling, invoices and reporting, with safeguards.",
+    editorialNote: "Automation candidates should be chosen by repeatability, business impact and risk—not by how many tasks can be automated. Keep people responsible for customer-sensitive decisions, payment approvals and exceptions. Test permissions, duplicates and failure recovery before connecting a workflow to production systems.",
+    sources: [
+      { title: "Microsoft Learn: Get started with approvals in Power Automate", url: "https://learn.microsoft.com/en-us/power-automate/get-started-approvals", relevance: "Human sign-off for business requests, expenses and document approvals." },
+      { title: "Zapier Help Centre", url: "https://help.zapier.com/", relevance: "Documentation for app integrations, triggers, task limits and errors." },
+      { title: "Make Help Centre", url: "https://help.make.com/", relevance: "Scenario design, operation usage and workflow error-handling." },
+      { title: "NIST AI Risk Management Framework", url: "https://www.nist.gov/itl/ai-risk-management-framework", relevance: "Voluntary guidance on identifying and managing AI risks in business use." },
+    ],
+  },
+  {
+    slug: "how-to-use-ai-like-a-pro",
+    seoTitle: "How to Use AI Like a Pro: 10 Practical Habits | NEXORA",
+    seoDescription: "Improve everyday AI use with clear context, examples, verification, reusable workflows and data-safety habits.",
+    editorialNote: "The habits in this article are practical recommendations, not a standardized certification or a promise of productivity gains. Prompting patterns differ between models and tasks. Review important answers against primary sources, test reusable prompts on representative examples and avoid sharing confidential data without an approved account and policy.",
+    sources: [
+      { title: "OpenAI: Prompt engineering best practices for ChatGPT", url: "https://help.openai.com/en/articles/10032626-prompt-engineering-best-practices-for-chatgpt", relevance: "Official guidance on context, clear instructions and iterative prompting." },
+      { title: "Anthropic: Prompting best practices", url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices", relevance: "Prompt design, examples, structured inputs and model-specific evaluation." },
+      { title: "NIST AI Risk Management Framework", url: "https://www.nist.gov/itl/ai-risk-management-framework", relevance: "A voluntary framework for trustworthy AI use and risk management." },
+    ],
+  },
+
 ]
 
 function escapeHtml(value: string): string {
@@ -238,17 +313,17 @@ async function main() {
       current.seoDescription !== guide.seoDescription
   })
   if (!changed.length) {
-    console.log("All ten guides already have the source update and SEO metadata. No write needed.")
+    console.log("All sixteen guides already have the source update and SEO metadata. No write needed.")
     return
   }
 
   const backupDirectory = resolve(process.cwd(), "backups")
   const timestamp = new Date().toISOString().replace(/[:.]/g, "-")
-  const backupPath = resolve(backupDirectory, "nexora-ten-guides-before-source-refresh-" + timestamp + ".json")
+  const backupPath = resolve(backupDirectory, "nexora-sixteen-guides-before-source-refresh-" + timestamp + ".json")
   await mkdir(backupDirectory, { recursive: true })
   await writeFile(backupPath, JSON.stringify({
     createdAt: new Date().toISOString(),
-    purpose: "Pre-update snapshot of ten published borderline guides, including full article content and SEO metadata.",
+    purpose: "Pre-update snapshot of sixteen published guides, including full article content and SEO metadata.",
     records: changed.map((guide) => bySlug.get(guide.slug)),
   }, null, 2) + "\n", { encoding: "utf8", flag: "wx" })
   console.log("Pre-update backup saved:", backupPath)
@@ -293,7 +368,7 @@ async function main() {
           article.seoTitle !== guide.seoTitle ||
           article.seoDescription !== guide.seoDescription
       })) {
-    throw new Error("Post-update verification failed for one or more ten-guide records.")
+    throw new Error("Post-update verification failed for one or more sixteen-guide records.")
   }
 
   const report = {
@@ -325,7 +400,7 @@ async function main() {
   }
 
   await mkdir(outputDirectory, { recursive: true })
-  await writeFile(resolve(outputDirectory, "ten-guides-source-refresh.json"), JSON.stringify(report, null, 2) + "\n", { encoding: "utf8", flag: "w" })
+  await writeFile(resolve(outputDirectory, "sixteen-guides-source-refresh.json"), JSON.stringify(report, null, 2) + "\n", { encoding: "utf8", flag: "w" })
   console.log(JSON.stringify(report, null, 2))
 }
 
