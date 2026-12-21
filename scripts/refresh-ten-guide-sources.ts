@@ -312,7 +312,37 @@ async function main() {
       current.seoDescription !== guide.seoDescription
   })
   if (!changed.length) {
-    console.log("All sixteen guides already have the source update and SEO metadata. No write needed.")
+    const verifiedExisting = await prisma.article.findMany({
+      where: { slug: { in: slugs } },
+      select: { slug: true, status: true, content: true, seoTitle: true, seoDescription: true, updatedAt: true },
+      orderBy: { slug: "asc" },
+    })
+    const report = {
+      generatedAt: new Date().toISOString(),
+      sourceCheckedAt: checkedAt.toISOString(),
+      mode: "NO_CHANGES_ALREADY_APPLIED",
+      updatedGuides: verifiedExisting.map((article) => {
+        const guide = guides.find((item) => item.slug === article.slug)!
+        return {
+          slug: article.slug,
+          seoTitle: article.seoTitle,
+          seoDescription: article.seoDescription,
+          sourceCount: guide.sources.length,
+          wordCount: countWords(article.content),
+          updatedAt: article.updatedAt.toISOString(),
+          sourceUrls: guide.sources.map((source) => source.url),
+        }
+      }),
+      backupPath: null,
+      notes: [
+        "All sixteen guide source and SEO updates were already present and verified.",
+        "No database write was performed in this idempotent run, so no new backup was necessary.",
+        "The original pre-update backup remains in the successful first-run artifact.",
+      ],
+    }
+    await mkdir(outputDirectory, { recursive: true })
+    await writeFile(resolve(outputDirectory, "sixteen-guides-source-refresh.json"), JSON.stringify(report, null, 2) + "\\n", { encoding: "utf8", flag: "w" })
+    console.log(JSON.stringify(report, null, 2))
     return
   }
 
