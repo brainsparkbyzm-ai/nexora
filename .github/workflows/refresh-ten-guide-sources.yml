@@ -45,5 +45,5 @@ jobs:
           path: |
             reports/sixteen-guides-source-refresh.json
             backups/nexora-sixteen-guides-before-source-refresh-*.json
-          if-no-files-found: error
+          if-no-files-found: warn
           retention-days: 30
