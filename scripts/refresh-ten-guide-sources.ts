@@ -1,7 +1,7 @@
 import "dotenv/config"
 import { mkdir, writeFile } from "node:fs/promises"
 import { resolve } from "node:path"
-import { Prisma, PrismaClient } from "@prisma/client"
+import { PrismaClient } from "@prisma/client"
 import { PrismaNeon } from "@prisma/adapter-neon"
 
 const connectionString = process.env.DATABASE_URL
@@ -298,6 +298,7 @@ async function main() {
 
   const report = {
     generatedAt: new Date().toISOString(),
+    sourceCheckedAt: checkedAt.toISOString(),
     mode: "APPLIED_AND_VERIFIED",
     updatedGuides: verified.map((article) => {
       const guide = guides.find((item) => item.slug === article.slug)!
