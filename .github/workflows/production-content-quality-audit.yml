@@ -1,0 +1,45 @@
+name: Read-only production content quality audit
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 4 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nexora-production-content-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      EXPECTED_DATABASE_HOST: ep-soft-night-axzqf4t8-pooler.c-4.us-east-2.aws.neon.tech
+      NODE_ENV: production
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Generate Prisma Client
+        run: npx prisma generate
+      - name: Run read-only production audit
+        run: npx tsx scripts/audit-production-content.ts --outdir=reports
+      - name: Upload audit report
+        uses: actions/upload-artifact@v4
+        with:
+          name: nexora-production-content-quality-audit
+          path: |
+            reports/production-content-quality-audit.json
+            reports/production-content-quality-audit.md
+          if-no-files-found: error
+          retention-days: 30
