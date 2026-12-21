@@ -1,6 +1,12 @@
 name: Read-only production content quality audit
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/production-content-quality-audit.yml"
+      - "scripts/audit-production-content.ts"
+      - "prisma/schema.prisma"
   workflow_dispatch:
   schedule:
     - cron: "0 4 * * 1"
