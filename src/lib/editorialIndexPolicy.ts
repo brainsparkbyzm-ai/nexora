@@ -10,8 +10,8 @@ export const MIN_INDEXABLE_ARTICLE_WORDS = 250
 
 export function countArticleWords(content: string): number {
   const text = content
-    .replace(/<script[\\s\\S]*?<\\/script>/gi, " ")
-    .replace(/<style[\\s\\S]*?<\\/style>/gi, " ")
+    .replace(/<script[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style[\s\S]*?<\/style>/gi, " ")
     .replace(/<[^>]+>/g, " ")
     .replace(/&nbsp;/gi, " ")
     .replace(/&amp;/gi, "&")
@@ -19,10 +19,10 @@ export function countArticleWords(content: string): number {
     .replace(/&#39;/gi, "'")
     .replace(/&lt;/gi, "<")
     .replace(/&gt;/gi, ">")
-    .replace(/\\s+/g, " ")
+    .replace(/\s+/g, " ")
     .trim()
 
-  return text.match(/[\\p{L}\\p{N}][\\p{L}\\p{N}'’-]*/gu)?.length ?? 0
+  return text.match(/[A-Za-z0-9][A-Za-z0-9'’-]*/g)?.length ?? 0
 }
 
 export function isArticleIndexable(content: string): boolean {
