@@ -2,6 +2,7 @@ import { prisma } from "@/lib/prisma"
 import { Prisma } from "@prisma/client"
 import type { ArticleCardData } from "@/types/content"
 import { canonicalArticleRedirectSlugs } from "@/lib/articleRedirects"
+import { isArticleIndexable } from "@/lib/editorialIndexPolicy"
 
 type ArticleStatus = NonNullable<Prisma.ArticleWhereInput["status"]>
 
@@ -60,6 +61,7 @@ const relatedArticleSelect = {
 	author: { select: { name: true, slug: true } },
 	category: { select: { name: true, slug: true } },
 	tags: { select: { tagId: true } },
+	content: true,
 } satisfies Prisma.ArticleSelect
 
 type RelatedArticleCandidate = Prisma.ArticleGetPayload<{
@@ -133,62 +135,57 @@ export async function listArticles(
 		Math.max(1, filter.pageSize ?? 12)
 	)
 
+	const isPublicPublishedQuery = (filter.status ?? "PUBLISHED") === "PUBLISHED"
 	const where: Prisma.ArticleWhereInput = {
 		status: filter.status ?? "PUBLISHED",
-		...((filter.status ?? "PUBLISHED") === "PUBLISHED"
+		...(isPublicPublishedQuery
 			? { slug: { notIn: canonicalArticleRedirectSlugs } }
 			: {}),
 	}
 
 	if (filter.categorySlug) {
-		where.category = {
-			slug: filter.categorySlug,
-		}
+		where.category = { slug: filter.categorySlug }
 	}
-
 	if (filter.tagSlug) {
-		where.tags = {
-			some: {
-				tag: {
-					slug: filter.tagSlug,
-				},
-			},
-		}
+		where.tags = { some: { tag: { slug: filter.tagSlug } } }
 	}
-
 	if (filter.authorSlug) {
-		where.author = {
-			slug: filter.authorSlug,
-		}
+		where.author = { slug: filter.authorSlug }
 	}
-
 	if (filter.authorId) {
 		where.authorId = filter.authorId
 	}
-
 	if (filter.featured !== undefined) {
 		where.featured = filter.featured
 	}
-
 	if (filter.trending !== undefined) {
 		where.trending = filter.trending
 	}
-
 	if (filter.search) {
 		where.OR = [
-			{
-				title: {
-					contains: filter.search,
-					mode: "insensitive",
-				},
-			},
-			{
-				excerpt: {
-					contains: filter.search,
-					mode: "insensitive",
-				},
-			},
+			{ title: { contains: filter.search, mode: "insensitive" } },
+			{ excerpt: { contains: filter.search, mode: "insensitive" } },
 		]
+	}
+
+	if (isPublicPublishedQuery) {
+		// Only substantive published guides appear in public grids and archives.
+		// The production article set is intentionally bounded and filtered before
+		// pagination so archive totals and page counts remain correct.
+		const candidates = await prisma.article.findMany({
+			where,
+			include: articleWithRelations,
+			orderBy: [{ publishedAt: "desc" }, { id: "desc" }],
+		})
+		const eligible = candidates.filter((article) =>
+			isArticleIndexable(article.content),
+		)
+		const total = eligible.length
+		const totalPages = Math.max(1, Math.ceil(total / pageSize))
+		const page = Math.min(requestedPage, totalPages)
+		const items = eligible.slice((page - 1) * pageSize, page * pageSize)
+
+		return { items, total, page, pageSize }
 	}
 
 	const total = await prisma.article.count({ where })
@@ -197,20 +194,12 @@ export async function listArticles(
 	const items = await prisma.article.findMany({
 		where,
 		include: articleWithRelations,
-		orderBy: [
-			{ publishedAt: "desc" },
-			{ id: "desc" },
-		],
+		orderBy: [{ publishedAt: "desc" }, { id: "desc" }],
 		skip: (page - 1) * pageSize,
 		take: pageSize,
 	})
 
-	return {
-		items,
-		total,
-		page,
-		pageSize,
-	}
+	return { items, total, page, pageSize }
 }
 
 export async function listRelatedTools(
@@ -261,6 +250,7 @@ export async function listRelatedArticles(
 	const currentTagIds = new Set(tagIds)
 
 	return candidates
+		.filter((candidate) => isArticleIndexable(candidate.content))
 		.map((candidate) => {
 			const sharedTags = candidate.tags.reduce(
 				(count, relation) =>
