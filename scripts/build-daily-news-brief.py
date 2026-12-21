@@ -62,7 +62,7 @@ def is_relevant_candidate(item: dict) -> bool:
     if item.get("source") != "arXiv CS.AI":
         return True
     text = f"{item.get('title', '')} {item.get('summary', '')}".casefold()
-    return bool(re.search(r"\\bai\\b", text)) or any(
+    return bool(re.search(r"\bai\b", text)) or any(
         phrase in text for phrase in ARXIV_RELEVANCE_PHRASES
     )
 
