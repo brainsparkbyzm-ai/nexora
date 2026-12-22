@@ -157,6 +157,7 @@ const nextConfig = {
 			// Consolidate thin or overlapping pages into the most relevant canonical guide/profile.
 			{ source: "/articles/25-ai-automation-ideas-that-can-save-hours-every-week", destination: "/articles/ai-automation-in-2026-the-complete-guide-for-beginners", permanent: true },
 			{ source: "/articles/ai-in-customer-support-what-companies-should-automate-first", destination: "/articles/best-ai-agents-for-customer-support", permanent: true },
+			{ source: "/articles/ai-workflow-automation-a-practical-framework-that-actually-works", destination: "/articles/build-ai-workflow-from-scratch", permanent: true },
 			{ source: "/articles/ai-productivity-in-2026-how-to-get-more-done-with-less-work", destination: "/articles/ai-tools-for-productivity-2026", permanent: true },
 			{ source: "/articles/ai-productivity-mistakes-that-are-actually-making-you-slower", destination: "/articles/ai-tools-for-productivity-2026", permanent: true },
 			{ source: "/articles/best-ai-agents-in-2026-10-systems-worth-trying-right-now", destination: "/ai-assistants", permanent: true },
