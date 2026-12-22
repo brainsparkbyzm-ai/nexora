@@ -98,10 +98,9 @@ export function sanitizeHtml(html: string): string {
 			"span", "div",
 		],
 		allowedAttributes: {
+			"*": ["class"],
 			a: ["href", "target", "rel", "title"],
 			img: ["src", "alt", "title", "width", "height", "loading"],
-			span: ["class"],
-			div: ["class"],
 		},
 		allowedSchemes: ["http", "https", "mailto"],
 		allowedSchemesByTag: {
