@@ -9,7 +9,7 @@ const expectedHost = process.env.EXPECTED_DATABASE_HOST ??
   "ep-soft-night-axzqf4t8-pooler.c-4.us-east-2.aws.neon.tech"
 const apply = process.argv.includes("--apply")
 const confirmed = process.env.NEXORA_MISSING_TOOL_REVIEWS_CONFIRM === "YES"
-const reviewDate = new Date("2026-12-21T00:00:00.000Z")
+const reviewDate = new Date("2026-12-22T00:00:00.000Z")
 const outputDirectory = resolve(process.argv.find((arg) => arg.startsWith("--outdir="))?.split("=")[1] ?? "reports")
 
 if (!connectionString) throw new Error("DATABASE_URL is missing. No database operation was attempted.")
@@ -41,7 +41,7 @@ const reviews: ReviewInput[] = [
     sourceUrl: "https://chatgpt.com/pricing/",
     description: "OpenAI's general-purpose assistant for writing, research, file analysis, image creation, voice and coding workflows. Product capabilities, model access and usage allowances differ by plan, account and region.",
     summary: "A source-led overview of ChatGPT's individual plans, model and tool access, practical workflows and usage boundaries. It is not a controlled benchmark of model accuracy or speed.",
-    content: `<p><strong>Editorial method:</strong> This is a source-led product overview based on OpenAI's public pricing and help documentation checked December 21, 2026. NEXORA has not run a controlled benchmark of model quality, speed or reliability for this profile.</p>
+    content: `<p><strong>Editorial method:</strong> This is a source-led product overview based on OpenAI's public pricing and help documentation checked December 22, 2026. NEXORA has not run a controlled benchmark of model quality, speed or reliability for this profile.</p>
 <h2>What ChatGPT is for</h2>
 <p>ChatGPT is a general-purpose assistant that can help with writing, research, planning, file analysis, data exploration, image creation and coding. The available models, tools and usage limits depend on the subscription tier, account, region and the product surface being used. A feature appearing in the product does not mean every plan receives the same allowance.</p>
 <h2>Plan and pricing context</h2>
@@ -78,7 +78,7 @@ const reviews: ReviewInput[] = [
     sourceUrl: "https://claude.com/pricing",
     description: "Anthropic's assistant for writing, document analysis, research and coding. Projects, Claude Code, connectors, usage allowances and model access vary by subscription and billing country.",
     summary: "A source-led review of Claude's current individual plans, coding and research features, usage limits and account considerations. It is not a hands-on model-quality benchmark.",
-    content: `<p><strong>Editorial method:</strong> This is a source-led product overview based on Anthropic's current pricing and product documentation checked December 21, 2026. NEXORA has not performed a controlled head-to-head model benchmark.</p>
+    content: `<p><strong>Editorial method:</strong> This is a source-led product overview based on Anthropic's current pricing and product documentation checked December 22, 2026. NEXORA has not performed a controlled head-to-head model benchmark.</p>
 <h2>What Claude is for</h2>
 <p>Claude is Anthropic's general-purpose assistant for conversation, writing, analysis, research and software work. It is available on web, desktop and mobile. The provider also offers features such as Projects, Research, connectors and Claude Code, with eligibility depending on the plan and product surface.</p>
 <h2>Current individual plan context</h2>
@@ -115,7 +115,7 @@ const reviews: ReviewInput[] = [
     sourceUrl: "https://docs.github.com/en/copilot/get-started/plans",
     description: "GitHub Copilot Free provides entry-level AI coding assistance in supported editors and GitHub surfaces. Inline completion, chat, models and agent allowances are subject to the current Free plan rules.",
     summary: "A source-led look at Copilot Free's coding assistance and monthly limits for individual developers. It is not an independent code-quality or productivity benchmark.",
-    content: `<p><strong>Editorial method:</strong> This profile uses GitHub's public plan and billing documentation checked December 21, 2026. It is not a report of independent code-quality testing.</p>
+    content: `<p><strong>Editorial method:</strong> This profile uses GitHub's public plan and billing documentation checked December 22, 2026. It is not a report of independent code-quality testing.</p>
 <h2>What Copilot Free provides</h2>
 <p>GitHub Copilot Free is an entry-level plan for individual developers who want to try AI coding assistance without a paid subscription. It provides inline code suggestions and limited access to chat and agent capabilities in supported development environments. GitHub's public plan page lists up to 2,000 code completions per month for the Free offer, alongside limited AI chat and agent usage. Model and feature availability can change as GitHub updates the plan.</p>
 <h2>What it is useful for</h2>
@@ -150,7 +150,7 @@ const reviews: ReviewInput[] = [
     sourceUrl: "https://docs.github.com/en/copilot/get-started/plans",
     description: "GitHub Copilot Business is an organisation-focused coding assistant plan with centralised seat management, policy controls and 1,900 AI Credits per granted user each month.",
     summary: "A source-led overview of Copilot Business licensing, pooled AI credits and organisation controls. It is not an independent security or productivity benchmark.",
-    content: `<p><strong>Editorial method:</strong> This is a source-led overview based on GitHub's current plan and billing documentation checked December 21, 2026. NEXORA has not conducted a controlled organisational deployment or security benchmark for this profile.</p>
+    content: `<p><strong>Editorial method:</strong> This is a source-led overview based on GitHub's current plan and billing documentation checked December 22, 2026. NEXORA has not conducted a controlled organisational deployment or security benchmark for this profile.</p>
 <h2>What Copilot Business is</h2>
 <p>GitHub Copilot Business is designed for organisations that want AI coding assistance with centralised seat administration and policy control. It extends the supported Copilot workflows used in IDEs and GitHub, while allowing organisation administrators to manage access, model eligibility and spending controls.</p>
 <h2>Current price and AI-credit allowance</h2>
