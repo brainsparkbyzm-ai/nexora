@@ -1,4 +1,4 @@
-import sanitizeHtml from "sanitize-html"
+import sanitizeHtmlLib from "sanitize-html"
 
 function decodeHeadingText(value: string): string {
 	return value
@@ -86,7 +86,7 @@ function addSafeHeadingIds(html: string, sourceHtml: string): string {
 export function sanitizeHtml(html: string): string {
 	if (!html) return ""
 
-	const sanitized = sanitizeHtml(html, {
+	const sanitized = sanitizeHtmlLib(html, {
 		allowedTags: [
 			"p", "br", "hr",
 			"h2", "h3", "h4",
