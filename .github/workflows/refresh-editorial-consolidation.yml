@@ -7,9 +7,6 @@ on:
       - ".github/workflows/refresh-editorial-consolidation.yml"
       - "scripts/refresh-editorial-consolidation.ts"
       - "prisma/editorial-consolidation-refresh.ts"
-  pull_request:
-    types: [closed]
-  workflow_dispatch:
 
 permissions:
   contents: read
@@ -20,12 +17,7 @@ concurrency:
 
 jobs:
   refresh:
-    if: >-
-      ${{ github.event_name == 'push' &&
-          contains(github.event.head_commit.message, '[NEXORA_EDITORIAL_REFRESH_APPLY]')
-          || (github.event_name == 'pull_request' &&
-              github.event.pull_request.merged == true &&
-              github.event.pull_request.title == 'Consolidate thin Nexora content into stronger canonical guides') }}
+    if: contains(github.event.head_commit.message, '[NEXORA_EDITORIAL_REFRESH_APPLY]')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
