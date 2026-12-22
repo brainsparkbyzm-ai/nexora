@@ -12,8 +12,8 @@ const OUTPUT_DIR = resolve(process.argv.find((arg) => arg.startsWith("--outdir="
 
 function countWords(html: string): number {
   const plain = html
-    .replace(/<script[\\s\\S]*?<\\/script>/gi, " ")
-    .replace(/<style[\\s\\S]*?<\\/style>/gi, " ")
+    .replace(/<script[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style[\s\S]*?<\/style>/gi, " ")
     .replace(/<[^>]+>/g, " ")
     .replace(/&nbsp;/gi, " ")
     .replace(/&amp;/gi, "&")
@@ -21,18 +21,18 @@ function countWords(html: string): number {
     .replace(/&#39;/gi, "'")
     .replace(/&lt;/gi, "<")
     .replace(/&gt;/gi, ">")
-    .replace(/\\s+/g, " ")
+    .replace(/\s+/g, " ")
     .trim()
   return plain.match(/[A-Za-z0-9][A-Za-z0-9'’-]*/g)?.length ?? 0
 }
 
 function renderContent(article: (typeof EDITORIAL_REFRESHES)[number]): string {
   const sections = article.sections.map(([heading, paragraphs]) => {
-    return `<h2>${heading}</h2>\\n${paragraphs.map((paragraph) => `<p>${paragraph}</p>`).join("\\n")}\\n`
-  }).join("\\n")
+    return `<h2>${heading}</h2>\n${paragraphs.map((paragraph) => `<p>${paragraph}</p>`).join("\n")}\n`
+  }).join("\n")
   const checklist = `<h2>Practical checklist</h2><ul>${article.takeaways.map((item) => `<li>${item}</li>`).join("")}</ul>`
   const sources = `<h2>Official sources and further reading</h2><p>The following primary sources provide additional documentation for the practices discussed above. Capabilities, policies and guidance can change; check the current source before making a decision.</p><ul>${article.sources.map(([label, url]) => `<li><a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a></li>`).join("")}</ul>`
-  return `<p>${article.intro}</p>\\n${sections}\\n${checklist}\\n${sources}`
+  return `<p>${article.intro}</p>\n${sections}\n${checklist}\n${sources}`
 }
 
 async function main() {
@@ -113,7 +113,7 @@ async function main() {
     generatedAt,
     purpose: "Pre-update revision snapshot for eight source-led NEXORA editorial guides.",
     records: changed.map(({ current }) => current),
-  }, null, 2) + "\\n", { encoding: "utf8", flag: "wx" })
+  }, null, 2) + "\n", { encoding: "utf8", flag: "wx" })
   console.log("Pre-update backup:", backupPath)
 
   await prisma.$transaction(async (tx) => {
@@ -170,7 +170,7 @@ async function main() {
     throw new Error("Post-update verification failed. Check backup before any rollback.")
   }
   await mkdir(OUTPUT_DIR, { recursive: true })
-  await writeFile(resolve(OUTPUT_DIR, "editorial-consolidation-refresh.json"), JSON.stringify(report, null, 2) + "\\n", { encoding: "utf8", flag: "w" })
+  await writeFile(resolve(OUTPUT_DIR, "editorial-consolidation-refresh.json"), JSON.stringify(report, null, 2) + "\n", { encoding: "utf8", flag: "w" })
   console.log("Updated and verified:", updated.length)
   console.log("Report saved: reports/editorial-consolidation-refresh.json")
 }
