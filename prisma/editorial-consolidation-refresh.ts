@@ -570,5 +570,241 @@ export const EDITORIAL_REFRESHES:EditorialRefresh[]=[
         "https://www.nist.gov/itl/ai-risk-management-framework"
       ]
     ]
+  },
+  {
+    "slug": "semrush-vs-surfer-seo-ai",
+    "title": "Semrush vs Surfer SEO: Which Platform Fits Your Content and SEO Workflow?",
+    "excerpt": "A source-led comparison of Semrush and Surfer for keyword research, technical audits, content briefs, optimisation and AI visibility—with a framework for choosing by task.",
+    "seoTitle": "Semrush vs Surfer SEO: Compare SEO Workflows",
+    "seoDescription": "Compare Semrush and Surfer for keyword research, competitor analysis, technical audits, content optimisation, AI visibility and SEO reporting.",
+    "intro": "Semrush and Surfer overlap in search and content workflows, but they are not interchangeable in every team. A useful comparison starts with the work you need to do: discover opportunities, diagnose technical problems, plan content, improve an existing page or report on search performance. This is a source-led feature comparison, not a controlled product benchmark.",
+    "sections": [
+      [
+        "1. Understand the different centres of gravity",
+        [
+          "Semrush is a broad digital-marketing suite. Its public feature catalogue includes keyword research, competitor analysis, rank tracking, backlink analysis, site audits, content features and AI visibility reporting. That breadth can help teams that want several research and monitoring workflows in one place, but it also means the team should identify which toolkits are actually included in its plan.",
+          "Surfer is more concentrated on content planning and optimisation. Its current documentation describes Content Editor workflows for researching competitor pages, preparing article structure, suggesting relevant terms and tracking content-related scores. Its documentation also describes keyword research, topical maps, content audits and AI visibility tools. Treat these features as product guidance rather than proof that a higher content score causes a higher Google ranking."
+        ]
+      ],
+      [
+        "2. Compare keyword research and competitor discovery",
+        [
+          "For keyword research, check country and language targeting, search-volume estimates, keyword difficulty, SERP context, clustering and the ability to export or map terms to existing pages. Semrush documents keyword and competitor research across its wider suite. Surfer documents keyword discovery and topic clustering that can feed its Content Editor workflow.",
+          "Use both tools to answer the same question: which search intent should one specific page satisfy? Compare suggested topics against actual search results, your own Search Console queries and the pages you already have. A tool may surface a keyword opportunity that is irrelevant to your audience or too similar to an existing page."
+        ]
+      ],
+      [
+        "3. Compare technical SEO with editorial optimisation",
+        [
+          "Semrush Site Audit is designed to crawl pages and highlight technical issues such as crawlability, broken links, indexability and performance-related problems. This makes it relevant when the problem is that search engines cannot reliably access or understand a site. The tool's issue list still needs a developer or SEO specialist to decide which findings are real and how to fix them.",
+          "Surfer Content Editor is designed to support a writer while planning or improving an article. Its documentation describes competitor-informed guidance, relevant terms, outline and writing workflows, internal-link suggestions and pre-publish checks. That can help structure an editorial review, but it cannot replace fact-checking, source quality, originality or a clear answer to the reader's question."
+        ]
+      ],
+      [
+        "4. Treat scores and AI visibility as diagnostics",
+        [
+          "Content scores, site-health scores and AI-visibility reports are vendor metrics. They may help teams prioritise research or compare changes inside the same platform, but they are not Google ranking factors and should not become the goal of an article. Adding terms only to raise a score can make a page repetitive or less useful.",
+          "Use Google Search Console for your site's own clicks, impressions, queries and page performance. Use a crawl to investigate technical issues and a content editor to assist with research and revision, then evaluate whether the published page actually satisfies the search intent. Keep screenshots or reports from the tools as working notes, not as proof of ranking improvement."
+        ]
+      ],
+      [
+        "5. Choose by workflow, total cost and team responsibilities",
+        [
+          "Choose Semrush when the team needs broad keyword, competitor, backlink, rank-tracking and technical-audit workflows across multiple domains or clients. Choose Surfer when the priority is a focused process for content briefs, editing, topical planning and page refreshes. A team may need only one; another may justify both if the functions are distinct.",
+          "Before purchase, confirm the current plan, user seats, tracked projects, keyword or content limits, AI visibility allowances, export options and integrations. Run a small pilot with the same topic and existing article in each product. Record research time, useful findings, editorial corrections and how often the tool recommends something that conflicts with the reader's needs. Select the platform that improves the real workflow rather than the one with the highest dashboard score."
+        ]
+      ]
+    ],
+    "takeaways": [
+      "Use Semrush for broader research and technical SEO workflows where its suite matches the team.",
+      "Use Surfer when content planning and on-page editorial optimisation are the central job.",
+      "Compare the same topic and page in both products.",
+      "Treat content and visibility scores as diagnostics, not ranking guarantees.",
+      "Use Search Console to measure your own site's actual search performance."
+    ],
+    "sources": [
+      [
+        "Semrush feature overview",
+        "https://www.semrush.com/features/"
+      ],
+      [
+        "Semrush Site Audit",
+        "https://www.semrush.com/features/site-audit/"
+      ],
+      [
+        "Surfer Content Editor overview",
+        "https://docs.surferseo.com/en/articles/5700347-content-editor-overview"
+      ],
+      [
+        "Surfer dashboard overview",
+        "https://docs.surferseo.com/en/articles/11687720-surfer-dashboard-explained"
+      ],
+      [
+        "Google Search Central documentation",
+        "https://developers.google.com/search/docs"
+      ]
+    ]
+  },
+  {
+    "slug": "adobe-firefly-review-2026",
+    "title": "Adobe Firefly Review 2026: Creative Workflows, Commercial Use and Limitations",
+    "excerpt": "A source-led review of Adobe Firefly for image generation and editing, including commercial-use conditions, Content Credentials, partner models and human review.",
+    "seoTitle": "Adobe Firefly Review 2026: Features and Rights",
+    "seoDescription": "Review Adobe Firefly for image generation and editing, and check commercial-use conditions, generative credits, Content Credentials and partner-model caveats.",
+    "intro": "Adobe Firefly is a generative-creative platform that brings image generation and editing workflows into Adobe's wider creative environment. It may fit teams that already use Photoshop, Illustrator or Adobe Express, but a commercially useful asset still needs quality checks, rights review and an approval process. This is a source-led product overview, not an independent image-quality benchmark.",
+    "sections": [
+      [
+        "1. Understand the main creative workflow",
+        [
+          "Firefly's public product information describes text-to-image generation and editing capabilities such as adding or removing objects, expanding an image and creating variations. Adobe also presents Firefly features inside parts of its Creative Cloud and Express ecosystem. The exact tools and export options depend on the selected feature, model, account and plan.",
+          "For a marketing team, the workflow may start with a concept or moodboard, continue through image generation and editing, and finish with a designer refining typography, layout and brand details in a conventional editor. For product work, test whether generated imagery preserves the real product shape, packaging, label and colour accurately enough for the intended use."
+        ]
+      ],
+      [
+        "2. Evaluate prompt control and editing quality",
+        [
+          "Test Firefly with one representative brief containing subject, composition, lighting, brand colours, aspect ratio and required negative space. Generate several outputs and record how often the result follows the important constraints. Then test editing: can a designer remove an unwanted object, expand the canvas or refine a background without damaging details that must remain unchanged?",
+          "Check small text, logos, faces, hands, reflections and repeated patterns at the final size. Adobe itself notes that generated text accuracy can vary by model; verify spelling and any product or legal text manually. If exact brand marks, labels or regulated disclosures are required, place them in a design tool rather than trusting image generation."
+        ]
+      ],
+      [
+        "3. Understand commercial-use language and beta conditions",
+        [
+          "Adobe's current Firefly FAQ says outputs generated by Firefly models may be used in commercial projects, while feature-specific conditions apply and beta features can have different terms unless the product explicitly says otherwise. Adobe's business guidance also distinguishes eligible enterprise IP indemnification, which requires the appropriate contractual entitlement and is subject to terms, exclusions and covered features.",
+          "Do not turn that provider statement into a blanket guarantee that every asset is risk-free. You remain responsible for the images and references you upload, trademarks and likenesses in the output, the context in which the image is used, and any rules that apply in your market. Check the exact model, feature label, plan terms and contract before launching a high-value campaign."
+        ]
+      ],
+      [
+        "4. Use Content Credentials and keep an asset trail",
+        [
+          "Adobe describes Content Credentials as metadata that can record information about how a digital asset was created or edited. Its Firefly help documentation says credentials are automatically applied to assets where all pixels are generated using Adobe Firefly, such as text-to-image outputs. Other workflows and editing steps may have different provenance behaviour, so inspect the exported file and the current feature documentation.",
+          "Keep the prompt, input reference, chosen model, generated output, human edits and final approval with the campaign asset. Content Credentials can add useful provenance context, but they do not replace a legal rights check, a fact check or an editor's decision about whether the image is appropriate."
+        ]
+      ],
+      [
+        "5. Check plan limits, credits and workflow fit",
+        [
+          "Adobe's generative-credit documentation describes plan-specific allowances and how some features behave after credits are exhausted. Limits and eligible features can change, and some plans distinguish standard from premium generations. Before buying, check the current account's credit allowance, supported models, export resolution and whether the needed feature is included.",
+          "Firefly is most attractive when its generation and editing capabilities fit the team's Adobe workflow. Compare it with other image tools using the same brief and measure the time to an approved asset, not just the number of images generated. A tool that produces many variations but requires extensive correction may not improve the production process."
+        ]
+      ],
+      [
+        "6. Who should evaluate it—and who should be cautious",
+        [
+          "Designers, marketers and content teams already using Adobe's creative products may value having generation and editing steps close to existing assets. Teams that need exact product photography, repeatable branded templates or strict visual consistency should test those requirements carefully before adopting the tool for production.",
+          "Organisations working with client IP, regulated products or identifiable people should define what reference material may be uploaded, who can approve outputs and how provenance is recorded. Treat every generated image as a draft until a human reviewer confirms its accuracy, rights and suitability for the campaign."
+        ]
+      ]
+    ],
+    "takeaways": [
+      "Test Firefly on a realistic brand or product brief, not only a generic image prompt.",
+      "Verify text, logos, product details and output size manually.",
+      "Read the exact feature and plan terms for commercial use, especially beta or partner models.",
+      "Check Content Credentials on exported assets and keep an approval trail.",
+      "Do not treat a vendor's commercial-use statement as a legal guarantee for every output."
+    ],
+    "sources": [
+      [
+        "Adobe Firefly text-to-image overview",
+        "https://www.adobe.com/products/firefly/features/text-to-image.html"
+      ],
+      [
+        "Adobe Firefly FAQ",
+        "https://helpx.adobe.com/ee/firefly/web/get-started/learn-the-basics/adobe-firefly-faq.html"
+      ],
+      [
+        "Adobe generative-credit FAQ",
+        "https://helpx.adobe.com/creative-cloud/apps/generative-ai/generative-credits-faq.html"
+      ],
+      [
+        "Adobe Content Credentials overview",
+        "https://helpx.adobe.com/ca/firefly/web/get-started/learn-the-basics/content-credentials-overview.html"
+      ],
+      [
+        "U.S. Copyright Office: Artificial Intelligence",
+        "https://www.copyright.gov/ai/"
+      ]
+    ]
+  },
+  {
+    "slug": "elevenlabs-review-2026",
+    "title": "ElevenLabs Review 2026: Voice Generation, Cloning and Production Checks",
+    "excerpt": "A source-led review of ElevenLabs for text-to-speech, multilingual narration and voice workflows, with safeguards for consent, pronunciation and commercial production.",
+    "seoTitle": "ElevenLabs Review 2026: Voice Features and Safeguards",
+    "seoDescription": "Review ElevenLabs voice workflows for text-to-speech, narration and voice cloning, while checking consent, pronunciation, model limits and human approval.",
+    "intro": "ElevenLabs provides AI voice and audio tools for creators and developers. Its documentation covers text-to-speech, speech-to-text, voice cloning, voice agents and audio generation. Whether it is a good fit depends on the intended production: a short social voice-over has different requirements from an audiobook, multilingual course or customer-facing voice agent. This source-led review does not claim independent audio benchmark testing.",
+    "sections": [
+      [
+        "1. Understand the main voice workflows",
+        [
+          "Text-to-speech turns a written script into spoken audio. It can support narration, product explainers, accessibility and localisation when the voice, pronunciation and delivery are suitable. ElevenLabs documents several speech models and workflows with different trade-offs for quality, speed, languages and input limits; those specifications change and should be checked in the current model documentation.",
+          "ElevenLabs also documents voice cloning and voice design, speech-to-text and voice-agent workflows. These are distinct capabilities: generating a narration file is not the same as operating a live conversational agent. Choose the smallest workflow that solves the actual production problem instead of buying a broader platform by default."
+        ]
+      ],
+      [
+        "2. Test pronunciation and consistency with your own script",
+        [
+          "Prepare a test script that includes brand names, names of people, numbers, dates, acronyms, abbreviations and local expressions. Listen for wrong pronunciation, unnatural emphasis, pacing, pauses and inconsistent delivery. A short sample can sound convincing while a longer narration exposes fatigue, repeated phrasing or changes in tone.",
+          "For multilingual work, ask a fluent reviewer to check the script and audio in each target language. Do not assume that a model that supports a language will handle every regional accent, specialist term or cultural nuance equally well. Edit the source script for spoken delivery, then compare the audio against the approved version."
+        ]
+      ],
+      [
+        "3. Treat voice cloning as an identity and consent issue",
+        [
+          "Voice cloning can create a realistic representation of a person's voice, so ownership, permission and intended use matter. ElevenLabs' documentation distinguishes Instant Voice Cloning from Professional Voice Cloning and describes verification for the professional workflow. It states that a Professional Voice Clone must be of the account holder's own voice; another person can create and verify their own clone and share it.",
+          "Do not imitate a colleague, customer, public figure or family member in a way that suggests they personally recorded or endorsed a message. Keep written permission and a record of scope, channels, duration and revocation for any voice use that is permitted. Review local laws and platform terms before making a clone or distributing synthetic speech."
+        ]
+      ],
+      [
+        "4. Review data, content rights and disclosure",
+        [
+          "Check what audio samples, scripts, voice profiles and generated files are stored, who can access them, how deletion works and whether connected workflows expose the material to other services. Limit access to the minimum people and systems needed for production. Never upload a private recording just because it is available on a device.",
+          "Check rights to the script, background music, sound effects and voice used. A licence for the voice platform does not grant rights to third-party scripts or recordings. Where listeners could mistake generated audio for a real person's statement, endorsement or live customer service, use clear disclosure when law, platform rules or context require it."
+        ]
+      ],
+      [
+        "5. Build a human quality-assurance workflow",
+        [
+          "Have an editor compare the final audio with the approved script and listen to the complete export. Check pronunciations, cut points, clipping, volume, timing, names, numbers and whether the audio communicates the intended meaning. Keep a version of the source text and generation settings so a correction can be reproduced.",
+          "For high-impact or customer-facing content, include a second review for identity, consent and factual claims. A voice-agent deployment also needs conversation tests, escalation rules, logging and a reliable handoff to a person. Do not let a synthetic voice invent prices, legal commitments or account information."
+        ]
+      ],
+      [
+        "6. Decide whether it fits your production team",
+        [
+          "ElevenLabs may be worth evaluating when voice production, multilingual narration or speech interfaces are recurring tasks. Compare model quality on your own script, the editing workflow, language requirements, API or editor access, usage limits and the level of post-production needed.",
+          "Calculate total cost using the current plan, generation volume, seats, API usage and review time. Keep the approved voice assets, source scripts and permission records in a controlled library. The tool should be selected on accepted audio and safe operations—not on how realistic one short demonstration sounds."
+        ]
+      ]
+    ],
+    "takeaways": [
+      "Test real scripts with names, dates and technical vocabulary.",
+      "Check current model language, input and usage limits in official docs.",
+      "Use voice cloning only with appropriate ownership, verification and consent.",
+      "Review source scripts, rights, disclosure and final audio before release.",
+      "Keep a human owner for customer-facing voice agents and escalation."
+    ],
+    "sources": [
+      [
+        "ElevenLabs documentation overview",
+        "https://elevenlabs.io/docs/overview/intro"
+      ],
+      [
+        "ElevenLabs Text to Speech documentation",
+        "https://elevenlabs.io/docs/overview/capabilities/text-to-speech"
+      ],
+      [
+        "ElevenLabs voice cloning documentation",
+        "https://elevenlabs.io/docs/eleven-creative/voices/voice-cloning"
+      ],
+      [
+        "ElevenLabs safety",
+        "https://elevenlabs.io/safety"
+      ],
+      [
+        "NIST AI Risk Management Framework",
+        "https://www.nist.gov/itl/ai-risk-management-framework"
+      ]
+    ]
   }
 ]
