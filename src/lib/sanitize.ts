@@ -1,4 +1,4 @@
-import DOMPurify from "isomorphic-dompurify"
+import sanitizeHtml from "sanitize-html"
 
 function decodeHeadingText(value: string): string {
 	return value
@@ -76,19 +76,18 @@ function addSafeHeadingIds(html: string, sourceHtml: string): string {
 }
 
 /**
- * Sanitizes editorial/CMS-authored HTML before it is rendered via
- * `dangerouslySetInnerHTML`. Content is sanitized on the server as well as
- * in the browser-compatible DOMPurify implementation.
+ * Server-side editorial HTML sanitizer.
  *
- * Heading IDs are generated only after sanitization. This keeps IDs
- * deterministic and safe without allowing arbitrary CMS-provided id
- * attributes to create DOM-clobbering or duplicate-anchor problems.
+ * sanitize-html uses a Node-native parser rather than a DOM implementation,
+ * avoiding jsdom's ESM loader path in Vercel's Node 24 Lambda runtime.
+ * The allow-list is intentionally explicit; unsafe tags, attributes, URL
+ * schemes, inline styles and third-party embeds are not retained.
  */
 export function sanitizeHtml(html: string): string {
 	if (!html) return ""
 
-	const sanitized = DOMPurify.sanitize(html, {
-		ALLOWED_TAGS: [
+	const sanitized = sanitizeHtml(html, {
+		allowedTags: [
 			"p", "br", "hr",
 			"h2", "h3", "h4",
 			"strong", "b", "em", "i", "u", "s", "mark", "sub", "sup",
@@ -98,11 +97,20 @@ export function sanitizeHtml(html: string): string {
 			"table", "thead", "tbody", "tr", "th", "td",
 			"span", "div",
 		],
-		ALLOWED_ATTR: [
-			"href", "target", "rel", "src", "alt", "title", "width", "height",
-			"class", "loading",
-		],
-		ALLOWED_URI_REGEXP: /^(?:(?:https?|mailto):|[^a-z]|[a-z+.-]+(?:[^a-z+.:-]|$))/i,
+		allowedAttributes: {
+			a: ["href", "target", "rel", "title"],
+			img: ["src", "alt", "title", "width", "height", "loading"],
+			span: ["class"],
+			div: ["class"],
+		},
+		allowedSchemes: ["http", "https", "mailto"],
+		allowedSchemesByTag: {
+			a: ["http", "https", "mailto"],
+			img: ["http", "https"],
+		},
+		allowedSchemesAppliedToAttributes: ["href", "src"],
+		allowProtocolRelative: false,
+		disallowedTagsMode: "discard",
 	})
 
 	return addSafeHeadingIds(sanitized, html)
