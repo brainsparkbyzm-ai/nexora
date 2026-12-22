@@ -111,7 +111,7 @@ async function main() {
   await mkdir(resolve(process.cwd(), "backups"), { recursive: true })
   await writeFile(backupPath, JSON.stringify({
     generatedAt,
-    purpose: "Pre-update revision snapshot for eight source-led NEXORA editorial guides.",
+    purpose: "Pre-update revision snapshot for eleven source-led NEXORA editorial guides.",
     records: changed.map(({ current }) => current),
   }, null, 2) + "\n", { encoding: "utf8", flag: "wx" })
   console.log("Pre-update backup:", backupPath)
@@ -160,7 +160,7 @@ async function main() {
     })),
     backupPath,
     notes: [
-      "Eight canonical guide records were refreshed with practical, source-linked material.",
+      "Eleven canonical guide records were refreshed with practical, source-linked material.",
       "Each original record was copied to the revision table before its content was changed.",
       "Publication dates, authors, categories, tags, relationships, feature flags and status were not changed.",
       "This refresh improves editorial completeness; it does not guarantee search ranking or indexing.",
