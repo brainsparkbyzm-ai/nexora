@@ -38,4 +38,5 @@ export const canonicalArticleRedirectSlugs: string[] = [
 	"remote-work-ai-tools-2026",
 	"grammarly-review-2026",
 	"n8n-review-2026",
+	"ai-workflow-automation-a-practical-framework-that-actually-works",
 ]
