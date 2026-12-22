@@ -6,6 +6,8 @@ on:
     paths:
       - ".github/workflows/refresh-short-tool-descriptions.yml"
       - "scripts/refresh-short-tool-descriptions.ts"
+  pull_request:
+    types: [closed]
   workflow_dispatch:
 
 permissions:
@@ -17,6 +19,10 @@ concurrency:
 
 jobs:
   refresh:
+    if: >-
+      ${{ github.event_name != 'pull_request' ||
+          (github.event.pull_request.merged == true &&
+           github.event.pull_request.title == 'Enable guarded NEXORA tool-description refresh') }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
