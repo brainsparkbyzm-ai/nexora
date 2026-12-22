@@ -216,7 +216,7 @@ const updates = [
 const prisma = new PrismaClient({ adapter: new PrismaNeon({ connectionString }) })
 
 function countWords(value: string): number {
-  return value.trim().split(/\\s+/).filter(Boolean).length
+  return value.trim().split(/\s+/).filter(Boolean).length
 }
 
 async function main() {
@@ -237,7 +237,7 @@ async function main() {
   const mismatches = updates.flatMap((item) => {
     const tool = bySlug.get(item.slug)
     if (!tool) return [{ slug: item.slug, reason: "missing" }]
-    if (tool.websiteUrl.replace(/\\/$/, "") !== item.websiteUrl.replace(/\\/$/, "")) {
+    if (tool.websiteUrl.replace(/\/$/, "") !== item.websiteUrl.replace(/\/$/, "")) {
       return [{ slug: item.slug, reason: "official website mismatch", actual: tool.websiteUrl, expected: item.websiteUrl }]
     }
     return []
@@ -274,7 +274,7 @@ async function main() {
     createdAt: new Date().toISOString(),
     purpose: "Pre-update snapshot of all 39 short tool descriptions before editorial expansion.",
     tools: existing,
-  }, null, 2) + "\\n", { encoding: "utf8", flag: "wx" })
+  }, null, 2) + "\n", { encoding: "utf8", flag: "wx" })
   console.log("Pre-update backup saved:", backupPath)
 
   await prisma.$transaction(async (tx) => {
@@ -314,7 +314,7 @@ async function main() {
       "No claim of hands-on product testing or provider endorsement was added.",
     ],
   }
-  await writeFile(resolve(outputDirectory, "short-tool-descriptions-refresh.json"), JSON.stringify(report, null, 2) + "\\n", { encoding: "utf8", flag: "w" })
+  await writeFile(resolve(outputDirectory, "short-tool-descriptions-refresh.json"), JSON.stringify(report, null, 2) + "\n", { encoding: "utf8", flag: "w" })
   console.log(JSON.stringify(report, null, 2))
 }
 
