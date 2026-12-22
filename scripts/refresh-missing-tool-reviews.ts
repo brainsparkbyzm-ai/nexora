@@ -37,7 +37,7 @@ type ReviewInput = {
 const reviews: ReviewInput[] = [
   {
     slug: "chatgpt",
-    pricing: "Free; Go from US$8/mo; Plus US$20/mo; Pro US$100, US$200 or US$500/mo (US list; regional billing varies)",
+    pricing: "Free; Go from US$8/mo; Plus US$20/mo; Pro from US$100/mo with three usage tiers (US list; regional billing varies)",
     sourceUrl: "https://chatgpt.com/pricing/",
     description: "OpenAI's general-purpose assistant for writing, research, file analysis, image creation, voice and coding workflows. Product capabilities, model access and usage allowances differ by plan, account and region.",
     summary: "A source-led overview of ChatGPT's individual plans, model and tool access, practical workflows and usage boundaries. It is not a controlled benchmark of model accuracy or speed.",
@@ -45,7 +45,7 @@ const reviews: ReviewInput[] = [
 <h2>What ChatGPT is for</h2>
 <p>ChatGPT is a general-purpose assistant that can help with writing, research, planning, file analysis, data exploration, image creation and coding. The available models, tools and usage limits depend on the subscription tier, account, region and the product surface being used. A feature appearing in the product does not mean every plan receives the same allowance.</p>
 <h2>Plan and pricing context</h2>
-<p>OpenAI's US pricing page lists Free at no cost, Go from US$8 per month, Plus at US$20 per month and several Pro tiers at US$100, US$200 and US$500 per month. Localized billing can show different currency and amounts, and taxes or app-store billing may affect the final charge. Go expands eligible usage for tools, images, uploads and data analysis beyond Free. Plus adds broader access to advanced reasoning and tools. Pro tiers primarily differ in weekly usage allowances and access to faster model options. Check the current plan shown in your own account before purchase.</p>
+<p>OpenAI's US pricing page lists Free at no cost, Go from US$8 per month and Plus at US$20 per month. Pro starts from US$100 per month and offers a choice of three usage tiers; confirm the tier and exact price shown in the account or checkout before purchase. Localized billing can show a different currency and amount, and taxes or app-store billing may affect the final charge. Go expands eligible usage for tools, images, uploads and data analysis beyond Free. Plus adds broader access to advanced reasoning and tools. Pro provides higher usage allowances, with the selected tier determining the available capacity.</p>
 <p>ChatGPT subscriptions do not include OpenAI API usage. API consumption is billed separately under the developer platform's pricing and terms.</p>
 <h2>Where it can help</h2>
 <ul>
