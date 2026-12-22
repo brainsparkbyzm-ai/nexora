@@ -7,6 +7,7 @@ describe("sanitizeHtml", () => {
 		const html = sanitizeHtml("<script>alert(1)</script><p><strong>Safe copy</strong></p>")
 
 		expect(html).not.toContain("<script")
+		expect(html).not.toContain("alert(1)")
 		expect(html).toContain("<strong>Safe copy</strong>")
 	})
 
@@ -30,6 +31,13 @@ describe("sanitizeHtml", () => {
 
 		expect(html).not.toContain("javascript:")
 		expect(html).toContain("Open link")
+	})
+
+	it("rejects data and protocol-relative media URLs", () => {
+		const html = sanitizeHtml('<img src="data:text/html,<script>alert(1)</script>"><img src="//attacker.example/image.png">')
+
+		expect(html).not.toContain("data:")
+		expect(html).not.toContain("//attacker.example")
 	})
 
 	it("generates safe heading IDs and keeps in-page links working", () => {
